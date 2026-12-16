@@ -463,7 +463,7 @@
         }
       }
 
-      .nav-group{display:grid;gap:5px}.nav-toggle{display:flex;justify-content:space-between;align-items:center;border:0;text-align:left;padding:12px 13px;border-radius:10px;background:#ffffff12;color:#fff;font-weight:800}.nav-submenu{display:grid;gap:4px;padding-left:13px}.nav-submenu button{font-size:12px;padding:9px 12px}.nav-submenu button.active{background:#ffffff20;color:#fff}.auth-screen{position:fixed;inset:0;z-index:100;background:#f7f3ee;display:grid;place-items:center;padding:20px}.auth-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;width:min(430px,100%);box-shadow:var(--shadow)}.auth-card h2{margin:22px 0 14px}.auth-card .field{margin:12px 0}.auth-card input{padding:12px;border:1px solid #ddcfc2;border-radius:8px;width:100%}.auth-tabs{display:flex;gap:8px;margin-top:18px}.auth-tabs button{flex:1}.auth-card [hidden]{display:none!important}.nav button:disabled{opacity:.4;cursor:not-allowed}
+      .nav-group{display:grid;gap:5px}.nav-toggle{display:flex;justify-content:space-between;align-items:center;border:0;text-align:left;padding:12px 13px;border-radius:10px;background:#ffffff12;color:#fff;font-weight:800}.nav-submenu{display:grid;gap:4px;padding-left:13px}.nav-submenu[hidden]{display:none}.nav-toggle .nav-chevron{width:16px;height:16px;flex-shrink:0;transition:transform .15s ease}.nav-toggle[aria-expanded="false"] .nav-chevron{transform:rotate(-90deg)}.nav-submenu button{font-size:12px;padding:9px 12px}.nav-submenu button.active{background:#ffffff20;color:#fff}.auth-screen{position:fixed;inset:0;z-index:100;background:#f7f3ee;display:grid;place-items:center;padding:20px}.auth-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;width:min(430px,100%);box-shadow:var(--shadow)}.auth-card h2{margin:22px 0 14px}.auth-card .field{margin:12px 0}.auth-card input{padding:12px;border:1px solid #ddcfc2;border-radius:8px;width:100%}.auth-tabs{display:flex;gap:8px;margin-top:18px}.auth-tabs button{flex:1}.auth-card [hidden]{display:none!important}.nav button:disabled{opacity:.4;cursor:not-allowed}
     </style>
   </head>
   <body>
@@ -477,7 +477,7 @@
           <button class="active" data-page="overview">
             ▦ &nbsp; Overview
           </button>
-          <div class="nav-group"><button type="button" class="nav-toggle" id="salesToggle" aria-expanded="true">▣ &nbsp; Sales <span>⌄</span></button>
+          <div class="nav-group"><button type="button" class="nav-toggle" id="salesToggle" aria-expanded="true" aria-controls="salesSubmenu">▣ &nbsp; Sales <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <div class="nav-submenu" id="salesSubmenu">
               <button class="active" data-page="sales">All sales</button>
               <button data-page="salesField">Field monitoring</button>
