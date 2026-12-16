@@ -1,0 +1,1547 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CoCrave | Sales CRM & Field Portal</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+      :root {
+        --terra: #b85f45;
+        --dark: #241713;
+        --cocoa: #4a2c24;
+        --cream: #f3e6d6;
+        --ivory: #fbf8f3;
+        --muted: #76665e;
+        --line: #eadfd5;
+        --green: #245d4b;
+        --red: #a33a2b;
+        --shadow: 0 12px 35px #442b1c0d;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f3ee;
+        color: #30231f;
+        font: 14px/1.5 'DM Sans',Arial,sans-serif;
+      }
+      button,input,select,textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        min-height: 100vh;
+      }
+      .side {
+        background: var(--dark);
+        color: #f8eee4;
+        padding: 25px 17px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .logo {
+        width: 190px;
+        height: 62px;
+      }
+      .brand {
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -.7px;
+        padding: 0 10px;
+      }
+      .brand small {
+        display: block;
+        color: #d8bba7;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      .nav {
+        display: grid;
+        gap: 6px;
+      }
+      .nav button {
+        border: 0;
+        text-align: left;
+        padding: 12px 13px;
+        border-radius: 10px;
+        background: transparent;
+        color: #d7c7bd;
+        font-weight: 600;
+      }
+      .nav button.active,.nav button:hover {
+        background: #ffffff16;
+        color: white;
+      }
+      .side-note {
+        margin-top: auto;
+        color: #bca99d;
+        font-size: 11px;
+        padding: 10px;
+      }
+      .main {
+        min-width: 0;
+      }
+      .top {
+        height: 72px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 32px;
+        gap: 15px;
+      }
+      .top a {
+        color: var(--terra);
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .wrap {
+        max-width: 1440px;
+        margin: auto;
+        padding: 30px 32px;
+      }
+      .heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+        margin-bottom: 24px;
+      }
+      .eyebrow {
+        color: var(--terra);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+      }
+      .heading h1 {
+        font-size: 29px;
+        letter-spacing: -1px;
+        margin: 5px 0;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .btn {
+        border: 0;
+        border-radius: 9px;
+        padding: 10px 15px;
+        background: var(--terra);
+        color: white;
+        font-weight: 700;
+      }
+      .btn.secondary {
+        background: #f0e4d9;
+        color: var(--cocoa);
+      }
+      .btn.dark {
+        background: var(--dark);
+      }
+      .btn.small {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(5,minmax(130px,1fr));
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+      .card,.panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+      }
+      .metric {
+        padding: 17px;
+      }
+      .metric span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .metric strong {
+        display: block;
+        font-size: 25px;
+        margin: 8px 0 2px;
+        letter-spacing: -.7px;
+      }
+      .metric small {
+        color: var(--green);
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1.3fr .9fr;
+        gap: 17px;
+      }
+      .panel {
+        padding: 19px;
+        margin-bottom: 17px;
+        min-width: 0;
+      }
+      .panel h3 {
+        margin: 0 0 15px;
+        font-size: 16px;
+      }
+      .toolbar {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .toolbar input,.toolbar select,.field input,.field select,.field textarea {
+        padding: 10px 11px;
+        border: 1px solid #ddcfc2;
+        border-radius: 8px;
+        background: #fffdfa;
+        min-width: 0;
+      }
+      .toolbar input {
+        flex: 1;
+        min-width: 180px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px;
+      }
+      th,td {
+        text-align: left;
+        padding: 11px 9px;
+        border-bottom: 1px solid #f0e8e0;
+        font-size: 12px;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 700;
+        background: #fcfaf7;
+      }
+      td {
+        color: #493a33;
+      }
+      .table-wrap {
+        overflow: auto;
+      }
+      .pill {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 99px;
+        background: #f3e6d6;
+        color: #75442f;
+        font-size: 10px;
+        font-weight: 800;
+      }
+      .pill.green {
+        background: #e4f1e8;
+        color: #245d4b;
+      }
+      .pill.red {
+        background: #fbe8e4;
+        color: #a33a2b;
+      }
+      .bars {
+        display: grid;
+        gap: 12px;
+      }
+      .barrow {
+        display: grid;
+        grid-template-columns: 130px 1fr 35px;
+        gap: 10px;
+        align-items: center;
+        font-size: 12px;
+      }
+      .track {
+        height: 9px;
+        background: #f0e7df;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      .fill {
+        height: 100%;
+        background: var(--terra);
+        border-radius: 20px;
+      }
+      .section {
+        display: none;
+      }
+      .section.active {
+        display: block;
+      }
+      .kanban {
+        display: grid;
+        grid-template-columns: repeat(6,minmax(180px,1fr));
+        gap: 10px;
+        overflow: auto;
+        padding-bottom: 8px;
+      }
+      .lane {
+        background: #f6f0e9;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px;
+        min-height: 230px;
+      }
+      .lane h4 {
+        font-size: 11px;
+        margin: 3px 2px 10px;
+        color: var(--cocoa);
+      }
+      .lead {
+        background: white;
+        border: 1px solid var(--line);
+        padding: 11px;
+        border-radius: 9px;
+        margin-bottom: 8px;
+        cursor: grab;
+      }
+      .lead b {
+        display: block;
+        font-size: 12px;
+      }
+      .lead small {
+        color: var(--muted);
+      }
+      .lead select {
+        width: 100%;
+        margin-top: 8px;
+        padding: 6px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-size: 11px;
+      }
+      .formgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .field {
+        display: grid;
+        gap: 5px;
+      }
+      .field label {
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--cocoa);
+      }
+      .field.full {
+        grid-column: 1/-1;
+      }
+      .field textarea {
+        min-height: 75px;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: #170e0bcc;
+        display: none;
+        place-items: center;
+        padding: 18px;
+        z-index: 10;
+      }
+      .modal.open {
+        display: grid;
+      }
+      .dialog {
+        background: white;
+        border-radius: 16px;
+        padding: 22px;
+        width: min(620px,100%);
+        max-height: 90vh;
+        overflow: auto;
+      }
+      .dialog-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+      .dialog-head h2 {
+        margin: 0;
+        font-size: 20px;
+      }
+      .close {
+        border: 0;
+        background: #f2e9e1;
+        border-radius: 8px;
+        padding: 6px 10px;
+      }
+      .notice {
+        background: #fff3df;
+        border: 1px solid #efd7ae;
+        color: #76502b;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 12px;
+        margin-bottom: 16px;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .empty {
+        padding: 22px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .foot {
+        padding: 20px 32px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .mobile-menu {
+        display: none;
+      }
+      @media(max-width:1000px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .side {
+          padding: 12px;
+          gap: 10px;
+        }
+        .brand {
+          padding: 5px;
+        }
+        .nav {
+          display: flex;
+          overflow: auto;
+        }
+        .nav button {
+          white-space: nowrap;
+        }
+        .side-note {
+          display: none;
+        }
+        .cards {
+          grid-template-columns: repeat(2,1fr);
+        }
+        .grid2 {
+          grid-template-columns: 1fr;
+        }
+        .top {
+          padding: 0 18px;
+        }
+        .wrap {
+          padding: 22px 18px;
+        }
+        .heading {
+          flex-direction: column;
+        }
+        .foot {
+          padding: 20px 18px;
+        }
+      }
+      @media(max-width:560px) {
+        .cards {
+          grid-template-columns: 1fr 1fr;
+        }
+        .metric {
+          padding: 12px;
+        }
+        .metric strong {
+          font-size: 20px;
+        }
+        .formgrid {
+          grid-template-columns: 1fr;
+        }
+        .field.full {
+          grid-column: auto;
+        }
+        .top {
+          height: 60px;
+        }
+      }
+
+      .nav-group{display:grid;gap:5px}.nav-toggle{display:flex;justify-content:space-between;align-items:center;border:0;text-align:left;padding:12px 13px;border-radius:10px;background:#ffffff12;color:#fff;font-weight:800}.nav-submenu{display:grid;gap:4px;padding-left:13px}.nav-submenu button{font-size:12px;padding:9px 12px}.nav-submenu button.active{background:#ffffff20;color:#fff}.auth-screen{position:fixed;inset:0;z-index:100;background:#f7f3ee;display:grid;place-items:center;padding:20px}.auth-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;width:min(430px,100%);box-shadow:var(--shadow)}.auth-card h2{margin:22px 0 14px}.auth-card .field{margin:12px 0}.auth-card input{padding:12px;border:1px solid #ddcfc2;border-radius:8px;width:100%}.auth-tabs{display:flex;gap:8px;margin-top:18px}.auth-tabs button{flex:1}.auth-card [hidden]{display:none!important}.nav button:disabled{opacity:.4;cursor:not-allowed}
+    </style>
+  </head>
+  <body>
+    <div id="authScreen" class="auth-screen"><div class="auth-card"><div class="brand" style="padding:0;color:var(--dark)"><img class="logo" src="https://res.cloudinary.com/krxfps0z/image/upload/v1797265512/Cocrave_logo-dark_background.png" alt="CoCrave Foods"><small style="color:var(--terra)">Sales workspace access</small></div><div class="auth-tabs"><button type="button" class="btn" id="loginTab">Log in</button><button type="button" class="btn secondary" id="signupTab">Create account</button></div><form id="loginForm"><h2>Welcome back</h2><div class="field"><label>Email</label><input id="loginEmail" type="email" required></div><div class="field"><label>Password</label><input id="loginPassword" type="password" required></div><button class="btn" style="width:100%;margin-top:16px">Log in</button><p id="authError" class="muted"></p></form><form id="signupForm" hidden><h2>Create your account</h2><div class="field"><label>Full name</label><input id="signupName" required></div><div class="field"><label>Email</label><input id="signupEmail" type="email" required></div><div class="field"><label>Password (minimum 6 characters)</label><input id="signupPassword" type="password" minlength="6" required></div><p class="muted" id="signupRoleHint">The first account becomes Command (C.E.O). Subsequent accounts join as Territory (Sales representative) and can be assigned to a supervisor.</p><button class="btn" style="width:100%;margin-top:16px">Create account</button><p id="signupError" class="muted"></p></form></div></div>
+    <div class="layout" id="crmLayout" style="display:none">
+      <aside class="side">
+        <div class="brand">
+          <a href="#home" aria-label="CoCrave-crm home"><img class="logo" src="https://res.cloudinary.com/krxfps0z/image/upload/v1797265512/Cocrave_logo-dark_background.png" alt="CoCrave Foods logo"></a><small>Commercial control tower</small>
+        </div>
+        <nav class="nav" id="nav">
+          <button class="active" data-page="overview">
+            ▦ &nbsp; Overview
+          </button>
+          <div class="nav-group"><button type="button" class="nav-toggle" id="salesToggle" aria-expanded="true">▣ &nbsp; Sales <span>⌄</span></button>
+            <div class="nav-submenu" id="salesSubmenu">
+              <button class="active" data-page="sales">All sales</button>
+              <button data-page="salesField">Field monitoring</button>
+              <button data-page="salesQuiz">Sales quiz</button>
+              <button data-page="delegate">Delegate task</button>
+            </div>
+          </div>
+          <button data-page="leads">
+            ◎ &nbsp; Lead pipeline
+          </button>
+          <button data-page="accounts">
+            ▣ &nbsp; Business accounts
+          </button>
+          <button data-page="orders">
+            ▤ &nbsp; Orders
+          </button>
+          <button data-page="field">
+            ⌖ &nbsp; CRM field activity
+          </button>
+          <button data-page="feedback">
+            ✳ &nbsp; Product feedback
+          </button>
+          <button data-page="tickets">
+            ◷ &nbsp; Support tickets
+          </button>
+        </nav>
+        <div class="side-note">
+          Fillicious Snacks<br>Ado-Odo/Ota · Ogun State<br>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="top">
+          <strong id="topTitle">Sales overview</strong><div style="display:flex;gap:14px;align-items:center"><span id="signedInAs" class="muted"></span><button class="btn secondary small" id="logoutBtn">Sign out</button></div>
+        </header>
+        <div class="wrap">
+          <section class="section active" id="overview">
+            <div class="heading">
+              <div>
+                <span class="eyebrow">Commercial performance</span>
+                <h1>
+                  Sales overview
+                </h1>
+                <div class="muted">
+                  A snapshot of your leads, customers, orders and field execution.
+                </div>
+              </div>
+              <button class="btn" onclick="openModal('lead')">
+                ＋ Add new lead
+              </button>
+            </div>
+            <div class="cards" id="metrics">
+            </div>
+            <div class="grid2">
+              <div class="panel">
+                <h3>
+                  Lead pipeline
+                </h3>
+                <div id="pipelineBars" class="bars">
+                </div>
+              </div>
+              <div class="panel">
+                <h3>
+                  Fillicious product mix
+                </h3>
+                <div class="bars">
+                  <div class="barrow">
+                    <span>Peanuts</span>
+                    <div class="track">
+                      <div class="fill" style="width:75%">
+                      </div>
+                    </div>
+                    <b>—</b>
+                  </div>
+                  <div class="barrow">
+                    <span>Ripe plantain</span>
+                    <div class="track">
+                      <div class="fill" style="width:62%">
+                      </div>
+                    </div>
+                    <b>—</b>
+                  </div>
+                  <div class="barrow">
+                    <span>Unripe plantain</span>
+                    <div class="track">
+                      <div class="fill" style="width:58%">
+                      </div>
+                    </div>
+                    <b>—</b>
+                  </div>
+                  <div class="barrow">
+                    <span>Potato chips</span>
+                    <div class="track">
+                      <div class="fill" style="width:45%">
+                      </div>
+                    </div>
+                    <b>—</b>
+                  </div>
+                </div>
+                <p class="muted" style="font-size:11px">
+                  Illustrative visual only. Connect order data to calculate actual SKU demand.
+                </p>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>
+                Recent activity
+              </h3>
+              <div id="recent">
+              </div>
+            </div>
+          </section>
+          <section class="section" id="sales">
+            <div class="heading"><div><span class="eyebrow">People & reporting structure</span><h1>Sales team</h1><div class="muted">Command → Region → Sectors → Territory. Team visibility follows the reporting line.</div></div><button class="btn" id="addMemberBtn" onclick="openMemberForm()">＋ Add sales member</button></div>
+            <div class="cards" id="salesMetrics"></div>
+            <div class="panel"><h3>Sales hierarchy & team</h3><div class="toolbar"><input id="salesSearch" placeholder="Search name, email or area…" oninput="renderSalesTeam()"><select id="salesRoleFilter" onchange="renderSalesTeam()"><option value="">All levels</option><option>Command</option><option>Region</option><option>Sectors</option><option>Territory</option></select></div><div class="table-wrap"><table><thead><tr><th>Member</th><th>Level / Position</th><th>Area of responsibility</th><th>Reports to</th><th>Team size</th><th>Status</th></tr></thead><tbody id="salesTeamRows"></tbody></table></div></div>
+            <div class="panel"><h3>Team activity & reporting</h3><div class="muted" id="salesScopeNote"></div><div class="table-wrap"><table><thead><tr><th>Activity</th><th>When</th><th>Recorded by</th></tr></thead><tbody id="salesActivityRows"></tbody></table></div></div>
+          </section>
+          <section class="section" id="salesField"><div class="heading"><div><span class="eyebrow">Sales execution</span><h1>Field monitoring</h1><div class="muted">Monitor attendance, client visits and territory execution within your reporting scope.</div></div></div><div class="cards" id="fieldMetrics"></div><div class="panel"><h3>Attendance & visit records</h3><div class="table-wrap"><table><thead><tr><th>Representative</th><th>Territory</th><th>Clock in</th><th>Clock out</th></tr></thead><tbody id="salesAttendanceRows"></tbody></table></div></div><div class="panel"><h3>Client visits</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Business</th><th>Representative</th><th>Location status</th><th>Notes</th></tr></thead><tbody id="salesVisitRows"></tbody></table></div></div></section>
+          <section class="section" id="salesQuiz"><div class="heading"><div><span class="eyebrow">Learning & assessment</span><h1>Sales quiz</h1><div class="muted">Complete the sales knowledge check. Supervisors can review submitted scores.</div></div></div><div class="panel"><form id="quizForm"><div class="field"><label>1. What should be captured after a field visit?</label><select required name="q1"><option value="">Choose answer</option><option value="1">Visit notes, business and location</option><option value="0">Only the representative's name</option></select></div><div class="field" style="margin-top:14px"><label>2. Who does a Sales representative report to?</label><select required name="q2"><option value="">Choose answer</option><option value="1">Business development executive (Sectors)</option><option value="0">Directly to CEO</option></select></div><div class="field" style="margin-top:14px"><label>3. What is the correct escalation path?</label><select required name="q3"><option value="">Choose answer</option><option value="1">Territory → Sectors → Region → Command</option><option value="0">Region → Territory → Command → Sectors</option></select></div><button class="btn" style="margin-top:18px" type="submit">Submit quiz</button></form><p id="quizResult" class="muted"></p></div><div class="panel"><h3>Quiz submissions</h3><div class="table-wrap"><table><thead><tr><th>Member</th><th>Score</th><th>Submitted</th></tr></thead><tbody id="quizRows"></tbody></table></div></div></section>
+          <section class="section" id="delegate"><div class="heading"><div><span class="eyebrow">Work allocation</span><h1>Delegate task</h1><div class="muted">Assign work down the reporting structure. Notes are mandatory.</div></div></div><div class="panel"><h3>Create task</h3><form id="taskForm" class="formgrid"><div class="field"><label for="taskTitle">Task title</label><input id="taskTitle" required></div><div class="field"><label for="taskAssignee">Assign to</label><select id="taskAssignee" required></select></div><div class="field"><label for="taskDue">Due date</label><input id="taskDue" type="date" required></div><div class="field"><label for="taskPriority">Priority</label><select id="taskPriority"><option>Normal</option><option>High</option><option>Urgent</option></select></div><div class="field full"><label for="taskNote">Note (mandatory)</label><textarea id="taskNote" required placeholder="Provide instructions and expected outcome…"></textarea></div><div class="field full"><button class="btn" type="submit">Assign task</button></div></form></div><div class="panel"><h3>Delegated tasks</h3><div class="table-wrap"><table><thead><tr><th>Task</th><th>Assigned to</th><th>Due</th><th>Priority</th><th>Note</th><th>Status</th><th>Update</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></section>
+          <section class="section" id="leads">
+            <div class="heading">
+              <div>
+                <span class="eyebrow">Prospect management</span>
+                <h1>
+                  Lead pipeline
+                </h1>
+                <div class="muted">
+                  Move prospects through the six commercial stages.
+                </div>
+              </div>
+              <button class="btn" onclick="openModal('lead')">
+                ＋ Add lead
+              </button>
+            </div>
+            <div class="notice">
+              Lead scoring is a manual preview score (0–100). The PRD's automated scoring requires connected territory, volume and engagement data.
+            </div>
+            <div class="kanban" id="kanban">
+            </div>
+          </section>
+          <section class="section" id="accounts">
+            <div class="heading">
+              <div>
+                <span class="eyebrow">Customer 360°</span>
+                <h1>
+                  Business accounts
+                </h1>
+                <div class="muted">
+                  Retailers, distributors and institutional buyers.
+                </div>
+              </div>
+              <button class="btn" onclick="openModal('account')">
+                ＋ Add account
+              </button>
+            </div>
+            <div class="panel">
+              <div class="toolbar">
+                <input id="accountSearch" placeholder="Search business, owner or phone…" oninput="renderAccounts()">
+                <select id="accountType" onchange="renderAccounts()">
+                  <option value="">All outlet types</option><option>Supermarket</option><option>Wholesaler</option><option>Retailer</option><option>School Canteen</option><option>Office Hub</option><option>Transit Point</option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>
+                        Business
+                      </th>
+                      <th>
+                        Outlet type
+                      </th>
+                      <th>
+                        Contact
+                      </th>
+                      <th>
+                        Territory
+                      </th>
+                      <th>
+                        Credit status
+                      </th>
+                      <th>
+                        Outstanding
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="accountRows">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+          <section class="section" id="orders">
+            <div class="heading">
+              <div>
+                <span class="eyebrow">B2B order management</span>
+                <h1>
+                  Orders
+                </h1>
+                <div class="muted">
+                  Track submitted orders through fulfilment and delivery.
+                </div>
+              </div>
+              <button class="btn" onclick="openModal('order')">
+                ＋ Create order
+              </button>
+            </div>
+            <div class="panel">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>
+                        Order
+                      </th>
+                      <th>
+                        Business
+                      </th>
+                      <th>
+                        Product
+                      </th>
+                      <th>
+                        Quantity
+                      </th>
+                      <th>
+                        Value
+                      </th>
+                      <th>
+                        Status
+                      </th>
+                      <th>
+                        Update
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="orderRows">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+          <section class="section" id="field">
+            <div class="heading">
+              <div>
+                <span class="eyebrow">Field sales administration</span>
+                <h1>
+                  Field activity
+                </h1>
+                <div class="muted">
+                  Attendance and visit log for field representatives.
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>
+                Field attendance
+              </h3>
+              <p class="muted">
+                Representative: <b>Demo Sales Representative</b> · Territory: Sango Ota Market
+              </p>
+              <div class="actions">
+                <button class="btn" id="clockIn" onclick="clock('in')">
+                  Clock in with GPS
+                </button>
+                <button class="btn secondary" id="clockOut" onclick="clock('out')">
+                  Clock out
+                </button>
+              </div>
+              <p id="clockState" class="muted">
+              </p>
+            </div>
+            <div class="panel">
+              <h3>
+                Attendance history
+              </h3>
+              <p class="muted" style="font-size:12px">
+                Every clock-in and clock-out is saved with its GPS coordinates, capture accuracy and timestamp.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>
+                        Event
+                      </th>
+                      <th>
+                        Date & time
+                      </th>
+                      <th>
+                        Representative
+                      </th>
+                      <th>
+                        GPS coordinates
+                      </th>
+                      <th>
+                        Accuracy
+                      </th>
+                      <th>
+                        Territory
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="attendanceRows">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="heading">
+                <div>
+                  <h3>
+                    Log a client visit
+                  </h3>
+                  <div class="muted">
+                    Capture visit notes and device location.
+                  </div>
+                </div>
+                <button class="btn" onclick="openModal('visit')">
+                  ＋ Log visit
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>
+                        Date
+                      </th>
+                      <th>
+                        Business
+                      </th>
+                      <th>
+                        Rep
+                      </th>
+                      <th>
+                        Location status
+                      </th>
+                      <th>
+                        Notes
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="visitRows">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+          <section class="section" id="feedback">
+            <div class="heading">
+              <div>
+                <span class="eyebrow">Quality & service intelligence</span>
+                <h1>
+                  Product feedback
+                </h1>
+                <div class="muted">
+                  Record product, packaging and commercial service feedback.
+                </div>
+              </div>
+              <button class="btn" onclick="openModal('feedback')">
+                ＋ Add feedback
+              </button>
+            </div>
+            <div class="panel">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>
+                        Date
+                      </th>
+                      <th>
+                        Business
+                      </th>
+                      <th>
+                        SKU
+                      </th>
+                      <th>
+                        Category
+                      </th>
+                      <th>
+                        Rating
+                      </th>
+                      <th>
+                        Severity
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="feedbackRows">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+          <section class="section" id="tickets">
+            <div class="heading">
+              <div>
+                <span class="eyebrow">Customer support</span>
+                <h1>
+                  Support tickets
+                </h1>
+                <div class="muted">
+                  Track delivery, product quality and billing issues.
+                </div>
+              </div>
+              <button class="btn" onclick="openModal('ticket')">
+                ＋ Create ticket
+              </button>
+            </div>
+            <div class="panel">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>
+                        Ticket
+                      </th>
+                      <th>
+                        Business
+                      </th>
+                      <th>
+                        Issue
+                      </th>
+                      <th>
+                        Priority
+                      </th>
+                      <th>
+                        Assigned team
+                      </th>
+                      <th>
+                        Status
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="ticketRows">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="foot">
+          CoCrave Limited · Internal sales workspace.
+        </div>
+      </main>
+    </div>
+    <div class="modal" id="modal">
+      <div class="dialog">
+        <div class="dialog-head">
+          <h2 id="modalTitle">
+            Add record
+          </h2>
+          <button class="close" onclick="closeModal()">
+            ✕
+          </button>
+        </div>
+        <form id="recordForm">
+          <div class="formgrid" id="formFields">
+          </div>
+          <div class="actions" style="margin-top:18px">
+            <button class="btn" type="submit">
+              Save record
+            </button>
+            <button class="btn secondary" type="button" onclick="closeModal()">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script>
+      const KEY='cocraveMiniCRM_v1';
+      const AUTH_KEY='cocraveSalesAuth_v1';
+      const TASK_KEY='cocraveSalesTasks_v1';
+      const QUIZ_KEY='cocraveSalesQuiz_v1';
+      let currentUser=null;
+      const LEVELS={Command:'C.E.O',Region:'Sales lead',Sectors:'Business development executive',Territory:'Sales representative'};
+      const stages=['New Lead',
+      'Contacted / Qualified',
+      'Sampling & Sensory Trial',
+      'Terms & Margin Negotiation',
+      'Closed-Won',
+      'Closed-Lost'];
+      const products=['Fillicious Peanuts 50g',
+      'Fillicious Ripe Plantain Chips 50g',
+      'Fillicious Unripe Plantain Chips 50g',
+      'Fillicious Potato Chips 50g'];
+      const seed= {
+        leads:[ {
+          id:1,
+          name:'Ota Fresh Mart',
+          contact:'Adebayo',
+          phone:'+2348030000001',
+          type:'Supermarket',
+          territory:'Sango Ota Market',
+          volume:35,
+          score:82,
+          stage:stages[1]
+        },
+        {
+          id:2,
+          name:'Agbara Wholesale Hub',
+          contact:'Ngozi',
+          phone:'+2348030000002',
+          type:'Wholesaler',
+          territory:'Agbara Industrial Route',
+          volume:90,
+          score:94,
+          stage:stages[2]
+        },
+        {
+          id:3,
+          name:'Ikeja Corner Store',
+          contact:'Tunde',
+          phone:'+2348030000003',
+          type:'Retailer',
+          territory:'Ikeja Zone',
+          volume:12,
+          score:58,
+          stage:stages[0]
+        }
+        ],
+        accounts:[ {
+          id:1,
+          name:'Ota Fresh Mart',
+          type:'Supermarket',
+          owner:'Adebayo',
+          phone:'+2348030000001',
+          territory:'Sango Ota Market',
+          status:'Current',
+          balance:0,
+          address:'Ota, Ogun State',
+          terms:'Cash on Delivery'
+        },
+        {
+          id:2,
+          name:'Agbara Wholesale Hub',
+          type:'Wholesaler',
+          owner:'Ngozi',
+          phone:'+2348030000002',
+          territory:'Agbara Industrial Route',
+          status:'Overdue',
+          balance:85000,
+          address:'Agbara, Ogun State',
+          terms:'7-Day Net'
+        }
+        ],
+        orders:[],
+        visits:[],
+        feedback:[],
+        tickets:[],
+        attendance:null,
+        attendanceSessions:[],
+        activity:[]
+      };
+      let db=JSON.parse(localStorage.getItem(KEY)||'null')||seed;
+      db.attendanceSessions=db.attendanceSessions||[];
+      if(db.attendance?.in&&!db.attendanceSessions.length) {
+        db.attendanceSessions.push( {
+          id:Date.now(),rep:'Demo Sales Representative',territory:'Sango Ota Market',clockIn: {
+            timestamp:db.attendance.in,coords:db.attendance.location||'Legacy record',accuracy:null
+          },clockOut:db.attendance.out? {
+            timestamp:db.attendance.out,coords:db.attendance.outLocation||'Legacy record',accuracy:null
+          }
+          :null
+        })
+      }
+      function save() {
+        localStorage.setItem(KEY,JSON.stringify(db));
+        renderAll()
+      }
+      function money(n) {
+        return '₦'+Number(n||0).toLocaleString('en-NG')
+      }
+      function date() {
+        return new Date().toLocaleString('en-NG', {
+          dateStyle:'medium',timeStyle:'short'
+        })
+      }
+      function esc(x) {
+        return String(x??'').replace(/[&<>"']/g,c=>( {
+          '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+        }
+        [c]))
+      }
+      function log(msg) {
+        db.activity.unshift( {
+          msg,date:date()
+        });
+        db.activity=db.activity.slice(0,12)
+      }
+      document.getElementById('nav').addEventListener('click',e=> {
+        let b=e.target.closest('button[data-page]');
+        if(!b)return;
+        document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));
+        document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page));
+        document.getElementById('topTitle').textContent=b.textContent.trim().replace(/^\S+\s*/, '')
+      });
+      function renderAll() {
+        renderOverview();
+        renderLeads();
+        renderAccounts();
+        renderOrders();
+        renderVisits();
+        renderFeedback();
+        renderTickets();
+        renderClock();
+        renderAttendance()
+      }
+      function renderOverview() {
+        let revenue=db.orders.reduce((a,o)=>a+Number(o.value||0),0);
+        let won=db.leads.filter(x=>x.stage==='Closed-Won').length;
+        let m=[['Open leads',
+        db.leads.filter(x=>!['Closed-Won','Closed-Lost'].includes(x.stage)).length,
+        'Active pipeline'],
+        ['Business accounts',
+        db.accounts.length,
+        'Registered buyers'],
+        ['Orders booked',
+        db.orders.length,
+        'All order statuses'],
+        ['Order value',
+        money(revenue),
+        'Preview total'],
+        ['Open tickets',
+        db.tickets.filter(x=>x.status!=='Resolved').length,
+        'Needs attention']];
+        document.getElementById('metrics').innerHTML=m.map(x=>`<div class="card metric"><span>${x[0]}</span><strong>${x[1]}</strong><small>${x[2]}</small></div>`).join('');
+        document.getElementById('pipelineBars').innerHTML=stages.map(s=> {
+          let n=db.leads.filter(x=>x.stage===s).length,p=db.leads.length?100*n/db.leads.length:0;
+          return `<div class="barrow"><span>${s}</span><div class="track"><div class="fill" style="width:${p}%"></div></div><b>${n}</b></div>`
+        }).join('');
+        document.getElementById('recent').innerHTML=db.activity.length?db.activity.slice(0,6).map(a=>`<p style="margin:7px 0;border-bottom:1px solid #f1e9e2;padding-bottom:8px"><b>${esc(a.msg)}</b><br><small class="muted">${esc(a.date)}</small></p>`).join(''):'<div class="empty">No activity yet. Add a lead, account or order to get started.</div>'
+      }
+      function renderLeads() {
+        document.getElementById('kanban').innerHTML=stages.map(s=>`<div class="lane"><h4>${s} · ${db.leads.filter(x=>x.stage===s).length}</h4>${db.leads.filter(x=>x.stage===s).map(l=>`<div class="lead"><b>${esc(l.name)}</b><small>${esc(l.type)} · ${esc(l.territory)}</small><p style="margin:6px 0;font-size:11px">Contact: ${esc(l.contact)}<br>Est. cartons/week: ${l.volume} · Score: <b>${l.score}/100</b></p><select onchange="moveLead(${l.id},this.value)">${stages.map(t=>`<option ${t===s?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')||'<small class="muted">No prospects</small>'}</div>`).join('')
+      }
+      function moveLead(id,stage) {
+        let l=db.leads.find(x=>x.id===id);
+        l.stage=stage;
+        if(stage==='Closed-Won'&&!db.accounts.some(a=>a.name===l.name)) {
+          db.accounts.push( {
+            id:Date.now(),name:l.name,type:l.type,owner:l.contact,phone:l.phone,territory:l.territory,status:'Current',balance:0,address:'',terms:'Cash on Delivery'
+          });
+          log(l.name+' converted to business account')
+        }
+        else log(l.name+' moved to '+stage);
+        save()
+      }
+      function renderAccounts() {
+        let q=(document.getElementById('accountSearch')?.value||'').toLowerCase(),
+        t=document.getElementById('accountType')?.value||'';
+        let a=db.accounts.filter(x=>(!t||x.type===t)&&[x.name,x.owner,x.phone].join(' ').toLowerCase().includes(q));
+        document.getElementById('accountRows').innerHTML=a.map(x=>`<tr><td><b>${esc(x.name)}</b><br><small>${esc(x.address||'Address not added')}</small></td><td>${esc(x.type)}</td><td>${esc(x.owner)}<br>${esc(x.phone)}</td><td>${esc(x.territory)}</td><td><span class="pill ${x.status==='Current'?'green':'red'}">${esc(x.status)}</span></td><td>${money(x.balance)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No matching accounts</td></tr>'
+      }
+      function renderOrders() {
+        document.getElementById('orderRows').innerHTML=db.orders.map((o,i)=>`<tr><td>CC-${String(o.id).slice(-5)}</td><td>${esc(o.business)}</td><td>${esc(o.product)}</td><td>${o.qty}</td><td>${money(o.value)}</td><td><span class="pill">${esc(o.status)}</span></td><td><select onchange="updateOrder(${o.id},this.value)">${['Submitted','Credit/Payment Approved','Allocated','Dispatched','Delivered & Confirmed','Cancelled/Returned'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No orders yet</td></tr>'
+      }
+      function updateOrder(id,s) {
+        let o=db.orders.find(x=>x.id===id);
+        o.status=s;
+        log('Order for '+o.business+' updated to '+s);
+        save()
+      }
+      function renderVisits() {
+        document.getElementById('visitRows').innerHTML=db.visits.map(v=> {
+          const loc=v.gpsLocation;
+          const locationStatus=loc?`<span class="pill green">GPS captured</span><br><small>${Number(loc.latitude).toFixed(6)}, ${Number(loc.longitude).toFixed(6)} · ±${Math.round(Number(loc.accuracy)||0)} m</small>${loc.address?`<br><small>${esc(loc.address)}</small>`:''}`:'<span class="pill red">GPS unavailable</span>';
+          return `<tr><td>${esc(v.date)}</td><td>${esc(v.business)}</td><td>${esc(v.rep)}</td><td>${locationStatus}</td><td>${esc(v.notes)}</td></tr>`
+        }).join('')||'<tr><td colspan="5" class="empty">No field visits logged</td></tr>'
+      }
+      function renderFeedback() {
+        document.getElementById('feedbackRows').innerHTML=db.feedback.map(f=>`<tr><td>${esc(f.date)}</td><td>${esc(f.business)}</td><td>${esc(f.sku)}</td><td>${esc(f.category)}</td><td>${f.rating}/5</td><td><span class="pill ${['High','Critical'].includes(f.severity)?'red':''}">${esc(f.severity)}</span></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No feedback recorded</td></tr>'
+      }
+      function renderTickets() {
+        document.getElementById('ticketRows').innerHTML=db.tickets.map(t=>`<tr><td>QA-${String(t.id).slice(-5)}</td><td>${esc(t.business)}</td><td>${esc(t.issue)}</td><td><span class="pill ${['High','Critical'].includes(t.priority)?'red':''}">${esc(t.priority)}</span></td><td>${esc(t.team)}</td><td><select onchange="ticketStatus(${t.id},this.value)">${['Open','In Progress','Resolved'].map(s=>`<option ${t.status===s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No support tickets</td></tr>'
+      }
+      function ticketStatus(id,s) {
+        db.tickets.find(t=>t.id===id).status=s;
+        log('Support ticket status changed to '+s);
+        save()
+      }
+      function formatAttendanceTime(value) {
+        let d=new Date(value);
+        return Number.isNaN(d.getTime())?String(value):d.toLocaleString('en-NG')
+      }
+      function activeAttendance() {
+        return db.attendanceSessions.find(s=>s.clockIn&&!s.clockOut)||null
+      }
+      function renderClock() {
+        let a=activeAttendance();
+        document.getElementById('clockState').textContent=a?'Clocked in at '+formatAttendanceTime(a.clockIn.timestamp)+' · '+a.clockIn.coords:'Not currently clocked in.';
+        document.getElementById('clockIn').disabled=!!a;
+        document.getElementById('clockOut').disabled=!a
+      }
+      function renderAttendance() {
+        let rows=[];
+        db.attendanceSessions.slice().reverse().forEach(s=> {
+          [['Clock in',s.clockIn],['Clock out',s.clockOut]].forEach(([label,event])=> {
+            if(event)rows.push(`<tr><td><span class="pill ${label==='Clock in'?'green':''}">${label}</span></td><td>${esc(formatAttendanceTime(event.timestamp))}</td><td>${esc(s.rep||'Demo Sales Representative')}</td><td>${esc(event.coords)}</td><td>${event.accuracy==null?'Not recorded':Math.round(event.accuracy)+' m'}</td><td>${esc(s.territory||'Sango Ota Market')}</td></tr>`)
+          })
+        });
+        document.getElementById('attendanceRows').innerHTML=rows.join('')||'<tr><td colspan="6" class="empty">No clock-in or clock-out records yet.</td></tr>'
+      }
+      function clock(which) {
+        let active=activeAttendance();
+        if(which==='in'&&active) {
+          alert('You are already clocked in. Clock out before starting another attendance session.');
+          return
+        }
+        if(which==='out'&&!active) {
+          alert('You need an active clock-in session before clocking out.');
+          return
+        }
+        if(!navigator.geolocation) {
+          alert('Geolocation is not supported by this browser.');
+          return
+        }
+        const button=document.getElementById(which==='in'?'clockIn':'clockOut');
+        button.disabled=true;
+        navigator.geolocation.getCurrentPosition(pos=> {
+          let c=pos.coords,coords=c.latitude.toFixed(6)+', '+c.longitude.toFixed(6),event= {
+            timestamp:new Date().toISOString(),coords,latitude:c.latitude,longitude:c.longitude,accuracy:Number.isFinite(c.accuracy)?c.accuracy:null
+          };
+          if(which==='in') {
+            db.attendanceSessions.push( {
+              id:Date.now(),rep:'Demo Sales Representative',territory:'Sango Ota Market',clockIn:event,clockOut:null
+            });
+            log('Demo representative clocked in; GPS '+coords)
+          }
+          else {
+            active.clockOut=event;
+            log('Demo representative clocked out; GPS '+coords)
+          }
+          save()
+        },err=> {
+          button.disabled=false;
+          let message=err.code===1?'Location permission was denied. Allow location access and try again.':err.code===2?'Your location is unavailable. Check your device GPS and try again.':'GPS request timed out. Try again in an area with a clearer GPS signal.';
+          alert(message)
+        }, {
+          enableHighAccuracy:true,timeout:20000,maximumAge:0
+        })
+      }
+      const specs= {
+        lead:['New lead',
+        [['name',
+        'Business / prospect name',
+        'text'],
+        ['contact',
+        'Decision maker',
+        'text'],
+        ['phone',
+        'Phone number',
+        'tel'],
+        ['type',
+        'Outlet type',
+        'select',
+        'Supermarket|Wholesaler|Retailer|School Canteen|Office Hub|Transit Point'],
+        ['territory',
+        'Territory',
+        'select',
+        'Sango Ota Market|Agbara Industrial Route|Ikeja Zone|Victoria Island Supermarkets|Other'],
+        ['volume',
+        'Estimated cartons per week',
+        'number'],
+        ['score',
+        'Lead score (0–100)',
+        'number']]],
+        account:['New business account',
+        [['name',
+        'Business legal / trade name',
+        'text'],
+        ['type',
+        'Outlet type',
+        'select',
+        'Supermarket|Wholesaler|Retailer|School Canteen|Office Hub|Transit Point'],
+        ['owner',
+        'Owner / manager name',
+        'text'],
+        ['phone',
+        'Business phone (+234…)',
+        'tel'],
+        ['address',
+        'Physical address',
+        'text'],
+        ['territory',
+        'Sales territory',
+        'select',
+        'Sango Ota Market|Agbara Industrial Route|Ikeja Zone|Victoria Island Supermarkets|Other'],
+        ['terms',
+        'Payment terms',
+        'select',
+        'Cash on Delivery|7-Day Net|14-Day Net'],
+        ['credit',
+        'Approved credit limit (₦)',
+        'number']]],
+        order:['Create B2B order',
+        [['business',
+        'Business account',
+        'selectAccounts'],
+        ['product',
+        'Fillicious SKU',
+        'select',
+        products.join('|')],
+        ['qty',
+        'Quantity (cartons)',
+        'number'],
+        ['unit',
+        'Unit price per carton (₦)',
+        'number'],
+        ['status',
+        'Order status',
+        'select',
+        'Submitted|Credit/Payment Approved|Allocated|Dispatched|Delivered & Confirmed|Cancelled/Returned']]],
+        visit:['Log client visit',
+        [['business',
+        'Business account',
+        'selectAccounts'],
+        ['rep',
+        'Sales representative',
+        'text',
+        'Demo Sales Representative'],
+        ['notes',
+        'Visit notes',
+        'textarea']]],
+        feedback:['Record product feedback',
+        [['business',
+        'Business account',
+        'selectAccounts'],
+        ['sku',
+        'Product SKU',
+        'select',
+        products.join('|')],
+        ['category',
+        'Feedback category',
+        'select',
+        'Product quality|Packaging & seals|Commercial service'],
+        ['rating',
+        'Rating (1–5)',
+        'number'],
+        ['severity',
+        'Severity',
+        'select',
+        'Low|Medium|High|Critical'],
+        ['notes',
+        'Feedback details',
+        'textarea']]],
+        ticket:['Create support ticket',
+        [['business',
+        'Business account',
+        'selectAccounts'],
+        ['issue',
+        'Issue summary',
+        'text'],
+        ['priority',
+        'Priority',
+        'select',
+        'Low|Medium|High|Critical'],
+        ['team',
+        'Assigned team',
+        'select',
+        'Quality Assurance|Warehouse & Logistics|Finance'],
+        ['status',
+        'Status',
+        'select',
+        'Open|In Progress|Resolved']]]
+      };
+      let current='';
+      function detectAccountGPS() {
+        const status=document.getElementById('accountGpsStatus');
+        if(!navigator.geolocation) {
+          status.textContent='This browser does not support GPS location.';
+          return
+        }
+        navigator.geolocation.getCurrentPosition(async position=> {
+          const lat=position.coords.latitude,lon=position.coords.longitude,accuracy=position.coords.accuracy;
+          document.getElementById('f_latitude').value=lat;
+          document.getElementById('f_longitude').value=lon;
+          document.getElementById('f_accuracy').value=accuracy;
+          status.textContent=`Location captured: ${lat.toFixed(6)}, ${lon.toFixed(6)} (±${Math.round(accuracy)} m)`;
+          try {
+            const url=`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`;
+            const response=await fetch(url);
+            if(response.ok) {
+              const result=await response.json();
+              document.getElementById('f_gpsAddress').value=result.display_name||''
+            }
+          }
+          catch(error) {
+            console.warn('Reverse geocoding unavailable',error)
+          }
+        },error=> {
+          status.textContent=error.code===1?'Location permission denied. Allow location access and reopen Add account.':'Unable to detect location. Check GPS and try again.'
+        }, {
+          enableHighAccuracy:true,timeout:20000,maximumAge:0
+        })
+      }
+      function detectVisitGPS() {
+        const status=document.getElementById('visitGpsStatus');
+        if(!status)return;
+        if(!navigator.geolocation) {
+          status.textContent='This browser does not support GPS location.';
+          status.style.color='var(--red)';
+          return
+        }
+        status.textContent='Requesting device location…';
+        navigator.geolocation.getCurrentPosition(async position=> {
+          const c=position.coords;
+          document.getElementById('f_visitLatitude').value=c.latitude;
+          document.getElementById('f_visitLongitude').value=c.longitude;
+          document.getElementById('f_visitAccuracy').value=c.accuracy;
+          status.textContent=`GPS captured: ${c.latitude.toFixed(6)}, ${c.longitude.toFixed(6)} (±${Math.round(c.accuracy)} m)`;
+          status.style.color='var(--green)';
+          try {
+            const response=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${c.latitude}&lon=${c.longitude}`);
+            if(response.ok) {
+              const result=await response.json();
+              document.getElementById('f_visitAddress').value=result.display_name||'';
+              status.textContent+=result.display_name?` · ${result.display_name}`:''
+            }
+          }
+          catch(error) {
+            console.warn('Visit address lookup unavailable',error)
+          }
+        },error=> {
+          status.textContent=error.code===1?'Location permission denied. Allow location access and reopen Log visit.':error.code===2?'Location unavailable. Check device GPS and try again.':'GPS request timed out. Try again.';
+          status.style.color='var(--red)'
+        }, {
+          enableHighAccuracy:true,timeout:20000,maximumAge:0
+        })
+      }
+      function openModal(type) {
+        current=type;
+        let [title,
+        fields]=specs[type];
+        document.getElementById('modalTitle').textContent=title;
+        document.getElementById('formFields').innerHTML=fields.map(([id,label,kind,opts])=> {
+          let input=kind==='select'||kind==='selectAccounts'?`<select id="f_${id}" required>${(kind==='selectAccounts'?db.accounts.map(a=>a.name):opts.split('|')).map(v=>`<option>${esc(v)}</option>`).join('')}</select>`:kind==='textarea'?`<textarea id="f_${id}" required></textarea>`:`<input id="f_${id}" type="${kind}" ${kind==='number'?'min="0"':''} ${kind==='number'?'step="any"':''} ${opts&&kind!=='number'?'value="'+esc(opts)+'"':''} required>`;
+          return `<div class="field ${kind==='textarea'?'full':''}"><label for="f_${id}">${label}</label>${input}</div>`
+        }).join('');
+        document.getElementById('modal').classList.add('open');
+        if(type==='account') {
+          const gpsBox=document.createElement('div');
+          gpsBox.className='field full';
+          gpsBox.innerHTML='<label>Automatic GPS location</label><div id="accountGpsStatus" class="muted">Requesting location permission…</div><input type="hidden" id="f_latitude"><input type="hidden" id="f_longitude"><input type="hidden" id="f_accuracy"><input type="hidden" id="f_gpsAddress">';
+          document.getElementById('formFields').appendChild(gpsBox);
+          detectAccountGPS()
+        }
+        if(type==='visit') {
+          const gpsBox=document.createElement('div');
+          gpsBox.className='field full';
+          gpsBox.innerHTML='<label>GPS location status</label><div id="visitGpsStatus" class="muted">Detecting current location…</div><input type="hidden" id="f_visitLatitude"><input type="hidden" id="f_visitLongitude"><input type="hidden" id="f_visitAccuracy"><input type="hidden" id="f_visitAddress">';
+          document.getElementById('formFields').appendChild(gpsBox);
+          detectVisitGPS()
+        }
+      }
+      function closeModal() {
+        document.getElementById('modal').classList.remove('open')
+      }
+      document.getElementById('recordForm').addEventListener('submit',e=> {
+        e.preventDefault();
+        let data= {
+          id:Date.now()
+        };
+        specs[current][1].forEach(([id])=>data[id]=document.getElementById('f_'+id).value);
+        if(current==='lead') {
+          data.volume=+data.volume;
+          data.score=Math.max(0,Math.min(100,+data.score));
+          data.stage=stages[0];
+          db.leads.push(data);
+          log('New lead added: '+data.name)
+        }
+        if(current==='account') {
+          data.balance=0;
+          data.status='Current';
+          data.latitude=document.getElementById('f_latitude')?.value||'';
+          data.longitude=document.getElementById('f_longitude')?.value||'';
+          data.gpsAccuracy=document.getElementById('f_accuracy')?.value||'';
+          data.gpsAddress=document.getElementById('f_gpsAddress')?.value||'';
+          data.locationCapturedAt=data.latitude?new Date().toISOString():'';
+          db.accounts.push(data);
+          log('Business account added'+(data.latitude?' with GPS location':' without GPS location')+': '+data.name)
+        }
+        if(current==='order') {
+          data.qty=+data.qty;
+          data.value=data.qty*Number(data.unit);
+          delete data.unit;
+          db.orders.push(data);
+          log('Order created for '+data.business)
+        }
+        if(current==='visit') {
+          data.date=date();
+          data.rep=data.rep||'Field representative';
+          const lat=document.getElementById('f_visitLatitude')?.value||'';
+          const lon=document.getElementById('f_visitLongitude')?.value||'';
+          const accuracy=document.getElementById('f_visitAccuracy')?.value||'';
+          data.gps=!!(lat&&lon);
+          data.gpsLocation=data.gps? {
+            latitude:Number(lat),longitude:Number(lon),accuracy:Number(accuracy),address:document.getElementById('f_visitAddress')?.value||'',capturedAt:new Date().toISOString()
+          }
+          :null;
+          db.visits.unshift(data);
+          log('Client visit logged: '+data.business+(data.gps?' with GPS location':' without GPS location'))
+        }
+        if(current==='feedback') {
+          data.date=date();
+          data.rating=+data.rating;
+          db.feedback.unshift(data);
+          log('Product feedback recorded for '+data.business);
+          if(data.rating<=2) {
+            db.tickets.push( {
+              id:Date.now()+1,business:data.business,issue:'Urgent QA follow-up: '+data.notes,priority:'High',team:'Quality Assurance',status:'Open'
+            });
+            log('QA ticket generated from low product rating')
+          }
+        }
+        if(current==='ticket') {
+          db.tickets.unshift(data);
+          log('Support ticket created for '+data.business)
+        }
+        closeModal();
+        save()
+      });
+      document.getElementById('modal').addEventListener('click',e=> {
+        if(e.target.id==='modal')closeModal()
+      });
+      renderAll();
+      // Sales access, hierarchy, scoped visibility and delegation.
+      const readUsers=()=>JSON.parse(localStorage.getItem(AUTH_KEY)||'[]');
+      const writeUsers=u=>localStorage.setItem(AUTH_KEY,JSON.stringify(u));
+      const readTasks=()=>JSON.parse(localStorage.getItem(TASK_KEY)||'[]');
+      const writeTasks=t=>localStorage.setItem(TASK_KEY,JSON.stringify(t));
+      const readQuiz=()=>JSON.parse(localStorage.getItem(QUIZ_KEY)||'[]');
+      const writeQuiz=q=>localStorage.setItem(QUIZ_KEY,JSON.stringify(q));
+      const userName=id=>readUsers().find(u=>u.id===id)?.name||'Unassigned';
+      function descendants(id){const users=readUsers(),out=[];let frontier=[id];while(frontier.length){let next=users.filter(u=>frontier.includes(u.managerId));out.push(...next);frontier=next.map(u=>u.id)}return out.map(u=>u.id)}
+      function visibleUserIds(){if(!currentUser)return[];return [currentUser.id,...(currentUser.role==='Command'?readUsers().map(u=>u.id):descendants(currentUser.id))]}
+      function canManage(){return currentUser&&['Command','Region','Sectors'].includes(currentUser.role)}
+      function canAssignTo(u){if(!currentUser||!u||u.id===currentUser.id)return false;if(currentUser.role==='Command')return true;return descendants(currentUser.id).includes(u.id)}
+      function showAuth(mode='login'){document.getElementById('authScreen').style.display='grid';document.getElementById('crmLayout').style.display='none';document.getElementById('loginForm').hidden=mode!=='login';document.getElementById('signupForm').hidden=mode!=='signup'}
+      function enterCRM(u){currentUser=u;document.getElementById('authScreen').style.display='none';document.getElementById('crmLayout').style.display='grid';document.getElementById('signedInAs').textContent=u.name+' · '+LEVELS[u.role];applyRoleAccess();renderSalesAll();const first=document.querySelector('.nav button[data-page="sales"]');if(first)first.click()}
+      function applyRoleAccess(){document.getElementById('addMemberBtn').style.display=canManage()?'':'none';document.getElementById('salesScopeNote').textContent=currentUser.role==='Command'?'CEO view: organisation-wide visibility across all sales levels and activities.':'Showing your own activity and the members reporting within your team.';document.querySelectorAll('.nav button[data-page]').forEach(b=>{if(!['sales','salesField','salesQuiz','delegate'].includes(b.dataset.page))b.style.display=currentUser.role==='Command'?'':'none'});document.getElementById('taskAssignee').disabled=false;}
+      function renderSalesAll(){renderSalesTeam();renderSalesActivity();renderSalesField();renderTasks();renderQuiz();}
+      function renderSalesTeam(){if(!currentUser)return;const users=readUsers(),scope=visibleUserIds(),q=(document.getElementById('salesSearch')?.value||'').toLowerCase(),r=document.getElementById('salesRoleFilter')?.value||'';let list=users.filter(u=>scope.includes(u.id)&&(!r||u.role===r)&&[u.name,u.email,u.area||''].join(' ').toLowerCase().includes(q));const direct=users.filter(u=>u.managerId===currentUser.id).length;document.getElementById('salesMetrics').innerHTML=[['Visible members',scope.length],['Direct reports',direct],['Reporting level',LEVELS[currentUser.role]],['Tasks assigned',readTasks().filter(t=>scope.includes(t.assigneeId)).length]].map(x=>`<div class="card metric"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');document.getElementById('salesTeamRows').innerHTML=list.map(u=>`<tr><td><b>${esc(u.name)}</b><br><small>${esc(u.email)}</small></td><td>${u.role} · ${LEVELS[u.role]}</td><td>${esc(u.area||'Not assigned')}</td><td>${esc(userName(u.managerId))}</td><td>${users.filter(x=>x.managerId===u.id).length}</td><td><span class="pill green">Active</span>${canManage()&&u.id!==currentUser.id?` <button class="btn secondary small" onclick="editMember('${u.id}')">Manage</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No sales members in this reporting scope.</td></tr>';}
+      function renderSalesActivity(){let ids=visibleUserIds();let rows=(db.activity||[]).filter(a=>a.userId?ids.includes(a.userId):currentUser.role==='Command').map(a=>({...a,by:a.userId?userName(a.userId):'System'}));document.getElementById('salesActivityRows').innerHTML=rows.map(a=>`<tr><td>${esc(a.msg)}</td><td>${esc(a.date)}</td><td>${esc(a.by)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">No activity recorded yet.</td></tr>'}
+      function renderSalesField(){let ids=visibleUserIds();let sessions=db.attendanceSessions.filter(x=>x.userId?ids.includes(x.userId):currentUser.role==='Command');document.getElementById('fieldMetrics').innerHTML=[['Attendance sessions',sessions.length],['Client visits',db.visits.filter(v=>v.userId?ids.includes(v.userId):currentUser.role==='Command').length],['Active clock-ins',sessions.filter(x=>!x.clockOut).length]].map(x=>`<div class="card metric"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');document.getElementById('salesAttendanceRows').innerHTML=sessions.map(x=>`<tr><td>${esc(x.rep||userName(x.userId))}</td><td>${esc(x.territory||'—')}</td><td>${esc(x.clockIn?.timestamp||'—')}</td><td>${esc(x.clockOut?.timestamp||'—')}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No attendance records.</td></tr>';let visits=db.visits.filter(v=>v.userId?ids.includes(v.userId):currentUser.role==='Command');document.getElementById('salesVisitRows').innerHTML=visits.map(v=>`<tr><td>${esc(v.date)}</td><td>${esc(v.business)}</td><td>${esc(v.rep)}</td><td>${v.gps?'GPS captured':'GPS unavailable'}</td><td>${esc(v.notes)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">No visits recorded.</td></tr>'}
+      function renderTasks(){let ids=visibleUserIds(),tasks=readTasks().filter(t=>ids.includes(t.assigneeId)||t.assignerId===currentUser.id);document.getElementById('taskAssignee').innerHTML=readUsers().filter(u=>canAssignTo(u)).map(u=>`<option value="${u.id}">${esc(u.name)} · ${u.role}</option>`).join('')||'<option value="">No eligible direct reports</option>';document.getElementById('taskRows').innerHTML=tasks.map(t=>`<tr><td>${esc(t.title)}</td><td>${esc(userName(t.assigneeId))}</td><td>${esc(t.due)}</td><td>${esc(t.priority)}</td><td>${esc(t.note)}</td><td><span class="pill">${esc(t.status)}</span></td><td>${t.assigneeId===currentUser.id?`<select onchange="updateTask('${t.id}',this.value)"><option ${t.status==='Assigned'?'selected':''}>Assigned</option><option ${t.status==='In progress'?'selected':''}>In progress</option><option ${t.status==='Completed'?'selected':''}>Completed</option></select>`:'—'}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">No delegated tasks.</td></tr>'}
+      function renderQuiz(){let ids=visibleUserIds();document.getElementById('quizRows').innerHTML=readQuiz().filter(x=>ids.includes(x.userId)).map(x=>`<tr><td>${esc(x.name)}</td><td>${x.score}/3</td><td>${esc(x.date)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">No quiz submissions yet.</td></tr>'}
+      function openMemberForm(){if(!canManage())return alert('Only supervisors can add members.');let users=readUsers();let roles=currentUser.role==='Command'?['Region','Sectors','Territory']:currentUser.role==='Region'?['Sectors','Territory']:['Territory'];let role=prompt('Member level: '+roles.join(', '),roles[0]);if(!roles.includes(role))return;let name=prompt('Full name:');if(!name)return;let email=prompt('Email address:');if(!email)return;let area=prompt('Area / region / sector / territory:')||'';let password=prompt('Temporary password (minimum 6 characters):');if(!password||password.length<6)return alert('Password must be at least 6 characters.');let u={id:'u'+Date.now(),name,email,password,role,area,managerId:currentUser.id};users.push(u);writeUsers(users);log('Sales team member added: '+name);save();renderSalesAll();}
+      function editMember(id){let users=readUsers(),u=users.find(x=>x.id===id);if(!u||!canManage())return;let roles=currentUser.role==='Command'?['Region','Sectors','Territory']:currentUser.role==='Region'?['Sectors','Territory']:['Territory'];let role=prompt('Set level ('+roles.join(', ')+')',u.role);if(!roles.includes(role))return;let area=prompt('Area of responsibility',u.area||'')??u.area;u.role=role;u.area=area;writeUsers(users);renderSalesAll();}
+      window.editMember=editMember;window.updateTask=(id,status)=>{let t=readTasks();let x=t.find(x=>x.id===id);if(x&&x.assigneeId===currentUser.id){x.status=status;writeTasks(t);renderTasks();}};
+      document.getElementById('loginTab').onclick=()=>showAuth('login');document.getElementById('signupTab').onclick=()=>showAuth('signup');
+      document.getElementById('signupForm').addEventListener('submit',e=>{e.preventDefault();let users=readUsers(),email=document.getElementById('signupEmail').value.trim().toLowerCase();if(users.some(u=>u.email.toLowerCase()===email)){document.getElementById('signupError').textContent='An account with this email already exists.';return}let u={id:'u'+Date.now(),name:document.getElementById('signupName').value.trim(),email,password:document.getElementById('signupPassword').value,role:users.length?'Territory':'Command',area:users.length?'Unassigned':'All company operations',managerId:null};users.push(u);writeUsers(users);enterCRM(u);});
+      document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();let email=document.getElementById('loginEmail').value.trim().toLowerCase(),password=document.getElementById('loginPassword').value,u=readUsers().find(x=>x.email.toLowerCase()===email&&x.password===password);if(!u){document.getElementById('authError').textContent='Incorrect email or password.';return}enterCRM(u)});
+      document.getElementById('logoutBtn').onclick=()=>{currentUser=null;showAuth('login')};
+      document.getElementById('salesToggle').onclick=()=>{let el=document.getElementById('salesSubmenu');el.hidden=!el.hidden;document.getElementById('salesToggle').setAttribute('aria-expanded',String(!el.hidden))};
+      document.getElementById('taskForm').addEventListener('submit',e=>{e.preventDefault();let assigneeId=document.getElementById('taskAssignee').value,note=document.getElementById('taskNote').value.trim();if(!assigneeId||!note)return alert('Select a team member and provide the mandatory note.');let tasks=readTasks();tasks.unshift({id:'t'+Date.now(),title:document.getElementById('taskTitle').value,assigneeId,assignerId:currentUser.id,due:document.getElementById('taskDue').value,priority:document.getElementById('taskPriority').value,note,status:'Assigned'});writeTasks(tasks);log('Task delegated to '+userName(assigneeId));e.target.reset();renderTasks();});
+      document.getElementById('quizForm').addEventListener('submit',e=>{e.preventDefault();let fd=new FormData(e.target),score=['q1','q2','q3'].reduce((n,k)=>n+(fd.get(k)==='1'?1:0),0),q=readQuiz();q.unshift({userId:currentUser.id,name:currentUser.name,score,date:date()});writeQuiz(q);document.getElementById('quizResult').textContent='You scored '+score+' out of 3.';renderQuiz();});
+      // Attach identity to new CRM activity and field records.
+      const originalLog=log;log=function(msg){originalLog(msg);if(db.activity[0])db.activity[0].userId=currentUser?.id||null};
+      const originalSubmit=document.getElementById('recordForm');originalSubmit.addEventListener('submit',()=>{setTimeout(()=>{let collection=current==='lead'?'leads':current==='account'?'accounts':current==='order'?'orders':current==='visit'?'visits':current==='feedback'?'feedback':'tickets';let arr=db[collection];if(arr?.length)arr[arr.length-1].userId=currentUser?.id||null;localStorage.setItem(KEY,JSON.stringify(db));renderSalesAll()},0)});
+      const originalClock=clock;clock=function(which){originalClock(which);setTimeout(()=>{let a=activeAttendance();if(a){a.userId=currentUser?.id||null;a.rep=currentUser?.name||a.rep;a.territory=currentUser?.area||a.territory;localStorage.setItem(KEY,JSON.stringify(db));renderSalesAll()}},100)};
+      if(readUsers().length){showAuth('login')}else{showAuth('signup')}
+    </script>
+  </body>
+</html>
