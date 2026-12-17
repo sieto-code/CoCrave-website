@@ -1631,23 +1631,25 @@
       function areaUsers(role){return readUsers().filter(u=>u.role===role&&visibleUserIds().includes(u.id))}
       function areaTypeChanged(){
         let type=document.getElementById('areaType').value,region=document.getElementById('areaRegion'),sector=document.getElementById('areaSector');
-        region.disabled=!(type==='Sector'||type==='Territory');sector.disabled=type!=='Territory';
+        document.getElementById('areaRegionWrap').style.display=(type==='Sector'||type==='Territory')?'':'none';
+        document.getElementById('areaSectorWrap').style.display=(type==='Sector'||type==='Territory')?'':'none';
+        region.disabled=!(type==='Sector'||type==='Territory');sector.disabled=true;
         region.innerHTML='<option value="">Select a region</option>'+areaUsers('Region').map(u=>`<option value="${esc(u.id)}">${esc(u.name)}</option>`).join('');
         sector.innerHTML='<option value="">Select a sector</option>';
-        if(type!=='Territory')sector.value='';
-        if(type==='Region'){region.value='';sector.value=''}
+        if(type==='Region'||type===''){region.value='';sector.value=''}
         areaValidateForm()
       }
       function areaRegionChanged(){
         let rid=document.getElementById('areaRegion').value,sector=document.getElementById('areaSector');
         const sectors=areaUsers('Sectors').filter(u=>String(u.managerId||u.regionId||u.parentId||'')===String(rid));
         sector.innerHTML='<option value="">Select a sector</option>'+sectors.map(u=>`<option value="${esc(u.id)}">${esc(u.name)}</option>`).join('');
-        sector.disabled=document.getElementById('areaType').value!=='Territory'||!rid;
+        let type=document.getElementById('areaType').value;
+        sector.disabled=(type!=='Sector'&&type!=='Territory')||!rid;
         areaValidateForm()
       }
       function areaValidateForm(){
         let type=document.getElementById('areaType').value,region=document.getElementById('areaRegion').value,sector=document.getElementById('areaSector').value;
-        let ok=!!document.getElementById('areaName').value.trim()&&!!type&&!!areaGeometry&&(type==='Region'||!!region)&&(type!=='Territory'||!!sector);
+        let ok=!!document.getElementById('areaName').value.trim()&&!!type&&!!areaGeometry&&(type==='Region'||!!region)&&((type!=='Sector'&&type!=='Territory')||!!sector);
         document.getElementById('areaSaveBtn').disabled=!ok
       }
       const AREA_STATE_LGAS={
