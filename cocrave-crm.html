@@ -1637,7 +1637,7 @@
       function areaUsers(role){return readUsers().filter(u=>u.role===role&&visibleUserIds().includes(u.id))}
       function savedCoverageRegionOptions(){
         const seen=new Set();
-        return fmData.areas.map(a=>String(a.name||'').trim()).filter(name=>{
+        return fmData.areas.filter(a=>a.type==='Region').map(a=>String(a.name||'').trim()).filter(name=>{
           if(!name||seen.has(name.toLowerCase()))return false;
           seen.add(name.toLowerCase());
           return true
