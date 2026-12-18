@@ -1900,9 +1900,9 @@
       function enterCRM(u){currentUser=u;document.getElementById('authScreen').style.display='none';document.getElementById('crmLayout').style.display='grid';document.getElementById('signedInAs').textContent=u.name+' · '+LEVELS[u.role];applyRoleAccess();renderSalesAll();renderFieldMonitor();renderTaskNotifications();renderTodoPanel();const firstPage=u.role==='Territory'?'overview':'sales';const first=document.querySelector('.nav button[data-page="'+firstPage+'"]');if(first)first.click()}
       function applyRoleAccess(){
         document.getElementById('addMemberBtn').style.display=canManage()?'':'none';
-        document.getElementById('salesScopeNote').textContent=currentUser.role==='Command'?'CEO view: organisation-wide visibility across all sales levels and activities.':'Showing your own activity and the members reporting within your team.';
+        document.getElementById('salesScopeNote').textContent=currentUser.role==='Command'?'CEO view: organisation-wide visibility across all sales levels and activities.':'Showing your reporting scope and the members reporting within your team.';
         const rep=currentUser.role==='Territory';
-        document.querySelectorAll('.nav button[data-page]').forEach(b=>{b.style.display=rep?(SALES_REP_PAGES.includes(b.dataset.page)?'':'none'):((!['sales','salesField','salesQuiz','delegate'].includes(b.dataset.page)||currentUser.role==='Command')?'':'none')});
+        document.querySelectorAll('.nav button[data-page]').forEach(b=>{b.style.display=rep?(SALES_REP_PAGES.includes(b.dataset.page)?'':'none'):''});
         document.querySelector('.nav-group').style.display=rep?'none':'';
         document.querySelectorAll('.section').forEach(section=>{if(rep&&!SALES_REP_PAGES.includes(section.id)){section.classList.remove('active');section.style.display='none'}else{section.style.display=''}});
         document.getElementById('taskAssignee').disabled=false;
