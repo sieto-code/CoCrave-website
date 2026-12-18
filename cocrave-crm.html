@@ -1655,10 +1655,7 @@
       }
       function areaRegionChanged(){
         let rid=document.getElementById('areaRegion').value,sector=document.getElementById('areaSector');
-        const sectors=areaUsers('Sectors');
-        const seen=new Set();
-        const sectorOptions=sectors.filter(u=>{const label=String(u.area||u.name||'').trim();if(!label||seen.has(label.toLowerCase()))return false;seen.add(label.toLowerCase());return true});
-        sector.innerHTML='<option value="">Select a sector</option>'+sectorOptions.map(u=>`<option value="${esc(u.id)}">${esc(u.area||u.name)}</option>`).join('');
+        sector.innerHTML='<option value="">Select a sector</option>'+savedCoverageRegionOptions().filter(name=>name!==rid).map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
         let type=document.getElementById('areaType').value;
         sector.disabled=(type!=='Sector'&&type!=='Territory')||!rid;
         areaValidateForm()
@@ -1746,8 +1743,8 @@
         if(!canManage())return alert('Only supervisors can create coverage areas.');
         areaValidateForm();
         if(document.getElementById('areaSaveBtn').disabled)return alert('Complete the required fields and select the area boundary on the map.');
-        let type=document.getElementById('areaType').value,regionName=document.getElementById('areaRegion').value,region=readUsers().find(u=>(u.area||u.name||'')===regionName),sector=readUsers().find(u=>u.id===document.getElementById('areaSector').value),g=areaGeometry,name=document.getElementById('areaName').value.trim(),sectorName=sector?.area||sector?.name||'';
-        let area={id:'a'+Date.now(),name,type,regionId:region?.id||'',region:regionName,sectorId:sector?.id||'',sector:sectorName,state:document.getElementById('areaState').value||'',lgaPlace:document.getElementById('areaLgaPlace').value||'',lat:g.lat??'',lon:g.lon??'',radius:g.radius||(g.type==='lga'?10000:0),shape:g.type,polygon:g.points||[],lga:g.lga||''};
+        let type=document.getElementById('areaType').value,regionName=document.getElementById('areaRegion').value,sectorName=document.getElementById('areaSector').value,g=areaGeometry,name=document.getElementById('areaName').value.trim();
+        let area={id:'a'+Date.now(),name,type,regionId:'',region:regionName,sectorId:'',sector:sectorName,state:document.getElementById('areaState').value||'',lgaPlace:document.getElementById('areaLgaPlace').value||'',lat:g.lat??'',lon:g.lon??'',radius:g.radius||(g.type==='lga'?10000:0),shape:g.type,polygon:g.points||[],lga:g.lga||''};
         try{
           fmData.areas.push(area);
           fmSave();
