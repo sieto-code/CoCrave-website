@@ -735,7 +735,7 @@
       .area-form .field>label{color:var(--cocoa)}
       @media(max-width:520px){.area-location-selects{grid-template-columns:1fr}}
 
-      .crm-logo-mobile,.crm-menu-btn,.mobile-account-actions{display:none}
+      .crm-logo-mobile,.crm-menu-btn,.mobile-account-actions,.nav-mobile-icon{display:none}
       @media(max-width:1000px){
         .side{
           display:block;
@@ -795,6 +795,14 @@
         .side .nav button,.side .nav-toggle{
           color:var(--cocoa);
           background:transparent;
+        }
+        .side .nav-desktop-icon{display:none}
+        .side .nav-mobile-icon{
+          display:inline-block;
+          width:18px;
+          height:18px;
+          margin-right:8px;
+          vertical-align:-.22em;
         }
         .side .nav button.active,.side .nav button:hover,.side .nav-toggle:hover{
           background:#f3e6d6;
@@ -870,7 +878,7 @@
             ⌖ &nbsp; CRM field activity
           </button>
           <button data-page="feedback">
-            ✳ &nbsp; Product feedback
+            <span class="nav-desktop-icon" aria-hidden="true">✳ &nbsp;</span><svg class="nav-mobile-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Product feedback
           </button>
           <button data-page="tickets">
             ◷ &nbsp; Support tickets
