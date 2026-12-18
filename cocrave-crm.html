@@ -341,6 +341,39 @@
       .field textarea {
         min-height: 75px;
       }
+      .task-coverage-picker {
+        display: grid;
+        gap: 7px;
+        max-height: 176px;
+        overflow: auto;
+        padding: 10px;
+        border: 1px solid #ddcfc2;
+        border-radius: 8px;
+        background: #fffdfa;
+      }
+      .task-coverage-picker label {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .task-coverage-picker input {
+        margin-top: 3px;
+      }
+      .task-area-list {
+        display: grid;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .task-area-list li {
+        padding: 10px 12px;
+        border: 1px solid #ead9cd;
+        border-radius: 8px;
+        background: #fff8f3;
+      }
       .modal {
         position: fixed;
         inset: 0;
@@ -352,6 +385,9 @@
       }
       .modal.open {
         display: grid;
+      }
+      #taskDialog {
+        z-index: 300;
       }
       .dialog {
         background: white;
@@ -666,7 +702,7 @@
             <div class="panel"><div class="heading"><div><h3>Admin action history</h3><div class="muted">Every decision taken on this page: who did it, when, and what changed. Entries cannot be edited or deleted.</div></div><div class="toolbar"><select id="fmActionFilter" onchange="renderFMHistory()"><option value="">All actions</option><option>Profile changed</option><option>Submission approved</option><option>Submission flagged</option><option>Coverage area created</option><option>Location decision</option></select><button class="btn secondary" onclick="exportFMCSV('history')">Export CSV</button></div></div><div class="table-wrap"><table><thead><tr><th>Date & time</th><th>Admin</th><th>Action</th><th>Details</th></tr></thead><tbody id="fmHistoryRows"></tbody></table></div><p class="muted" id="fmHistoryCount"></p></div>
           </section>
           <section class="section" id="salesQuiz"><div class="heading"><div><span class="eyebrow">Learning & assessment</span><h1>Sales quiz</h1><div class="muted">Complete the sales knowledge check. Supervisors can review submitted scores.</div></div></div><div class="panel"><form id="quizForm"><div class="field"><label>1. What should be captured after a field visit?</label><select required name="q1"><option value="">Choose answer</option><option value="1">Visit notes, business and location</option><option value="0">Only the representative's name</option></select></div><div class="field" style="margin-top:14px"><label>2. Who does a Sales representative report to?</label><select required name="q2"><option value="">Choose answer</option><option value="1">Business development executive (Sectors)</option><option value="0">Directly to CEO</option></select></div><div class="field" style="margin-top:14px"><label>3. What is the correct escalation path?</label><select required name="q3"><option value="">Choose answer</option><option value="1">Territory → Sectors → Region → Command</option><option value="0">Region → Territory → Command → Sectors</option></select></div><button class="btn" style="margin-top:18px" type="submit">Submit quiz</button></form><p id="quizResult" class="muted"></p></div><div class="panel"><h3>Quiz submissions</h3><div class="table-wrap"><table><thead><tr><th>Member</th><th>Score</th><th>Submitted</th></tr></thead><tbody id="quizRows"></tbody></table></div></div></section>
-          <section class="section" id="delegate"><div class="heading"><div><span class="eyebrow">Work allocation</span><h1>Delegate task</h1><div class="muted">Assign work down the reporting structure. Notes are mandatory.</div></div></div><div class="panel"><h3>Create task</h3><form id="taskForm" class="formgrid"><div class="field"><label for="taskTitle">Task title</label><input id="taskTitle" required></div><div class="field"><label for="taskAssignee">Assign to</label><select id="taskAssignee" required></select></div><div class="field"><label for="taskDue">Due date</label><input id="taskDue" type="date" required></div><div class="field"><label for="taskPriority">Priority</label><select id="taskPriority"><option>Normal</option><option>High</option><option>Urgent</option></select></div><div class="field full"><label for="taskNote">Note (mandatory)</label><textarea id="taskNote" required placeholder="Provide instructions and expected outcome…"></textarea></div><div class="field full"><button class="btn" type="submit">Assign task</button></div></form></div><div class="panel"><h3>Delegated tasks</h3><div class="table-wrap"><table><thead><tr><th>Task</th><th>Assigned to</th><th>Due</th><th>Priority</th><th>Note</th><th>Status</th><th>Update</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></section>
+          <section class="section" id="delegate"><div class="heading"><div><span class="eyebrow">Work allocation</span><h1>Delegate task</h1><div class="muted">Assign work down the reporting structure. Notes are mandatory.</div></div></div><div class="panel"><h3>Create task</h3><form id="taskForm" class="formgrid"><div class="field"><label for="taskTitle">Task title</label><input id="taskTitle" required></div><div class="field"><label for="taskAssignee">Assign to</label><select id="taskAssignee" required></select></div><div class="field"><label for="taskDue">Due date</label><input id="taskDue" type="date" required></div><div class="field"><label for="taskPriority">Priority</label><select id="taskPriority"><option>Normal</option><option>High</option><option>Urgent</option></select></div><div class="field full"><label>Saved coverage areas <span class="muted">(optional)</span></label><div id="taskCoverageAreas" class="task-coverage-picker" aria-describedby="taskCoverageHelp"></div><small class="muted" id="taskCoverageHelp">Select every saved coverage area this member should cover for this task. This does not change their permanent coverage area.</small></div><div class="field full"><label for="taskNote">Note (mandatory)</label><textarea id="taskNote" required placeholder="Provide instructions and expected outcome…"></textarea></div><div class="field full"><button class="btn" type="submit">Assign task</button></div></form></div><div class="panel"><h3>Delegated tasks</h3><div class="table-wrap"><table><thead><tr><th>Task</th><th>Assigned to</th><th>Coverage areas</th><th>Due</th><th>Priority</th><th>Note</th><th>Status</th><th>Update</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></section>
           <section class="section" id="leads">
             <div class="heading">
               <div>
@@ -1018,6 +1054,15 @@
         </form>
       </div>
     </div>
+    <div class="modal" id="taskDialog" role="dialog" aria-modal="true" aria-labelledby="taskDialogTitle">
+      <div class="dialog">
+        <div class="dialog-head">
+          <h2 id="taskDialogTitle">Task details</h2>
+          <button class="close" type="button" onclick="closeTaskDialog()" aria-label="Close task details">✕</button>
+        </div>
+        <div id="taskDialogContent"></div>
+      </div>
+    </div>
     <script>
       const KEY='cocraveMiniCRM_v1';
       const AUTH_KEY='cocraveSalesAuth_v1';
@@ -1149,6 +1194,7 @@
         document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page));
         document.getElementById('topTitle').textContent=b.textContent.trim().replace(/^\S+\s*/, '');
         if(b.dataset.page==='salesField'&&currentUser)renderFieldMonitor()
+        if(b.dataset.page==='delegate'&&currentUser)renderTasks()
       });
       function renderAll() {
         renderOverview();
@@ -1822,7 +1868,10 @@
       function renderSalesTeam(){if(!currentUser)return;const users=readUsers(),scope=visibleUserIds(),q=(document.getElementById('salesSearch')?.value||'').toLowerCase(),r=document.getElementById('salesRoleFilter')?.value||'';let list=users.filter(u=>scope.includes(u.id)&&(!r||u.role===r)&&[u.name,u.email,u.area||''].join(' ').toLowerCase().includes(q));const direct=users.filter(u=>u.managerId===currentUser.id).length;document.getElementById('salesMetrics').innerHTML=[['Visible members',scope.length],['Direct reports',direct],['Reporting level',LEVELS[currentUser.role]],['Tasks assigned',readTasks().filter(t=>scope.includes(t.assigneeId)).length]].map(x=>`<div class="card metric"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');document.getElementById('salesTeamRows').innerHTML=list.map(u=>`<tr><td><b>${esc(u.name)}</b><br><small>${esc(u.email)}</small></td><td>${u.role} · ${LEVELS[u.role]}</td><td>${esc(u.area||'Not assigned')}</td><td>${esc(userName(u.managerId))}</td><td>${users.filter(x=>x.managerId===u.id).length}</td><td><span class="pill green">Active</span>${canManage()&&u.id!==currentUser.id?` <button class="btn secondary small" onclick="editMember('${u.id}')">Manage</button> <button class="btn small member-remove-btn" style="background:var(--red);color:#fff" onclick="removeMember('${u.id}')">Remove</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No sales members in this reporting scope.</td></tr>';}
       function renderSalesActivity(){let ids=visibleUserIds();let rows=(db.activity||[]).filter(a=>a.userId?ids.includes(a.userId):currentUser.role==='Command').map(a=>({...a,by:a.userId?userName(a.userId):'System'}));document.getElementById('salesActivityRows').innerHTML=rows.map(a=>`<tr><td>${esc(a.msg)}</td><td>${esc(a.date)}</td><td>${esc(a.by)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">No activity recorded yet.</td></tr>'}
       function renderSalesField(){let ids=visibleUserIds(),sessions=db.attendanceSessions.filter(x=>x.userId?ids.includes(x.userId):currentUser.role==='Command'),visits=db.visits.filter(v=>v.userId?ids.includes(v.userId):currentUser.role==='Command');const metrics=document.getElementById('fieldMetrics'),attendanceRows=document.getElementById('salesAttendanceRows'),visitRows=document.getElementById('salesVisitRows');if(metrics)metrics.innerHTML=[['Attendance sessions',sessions.length],['Client visits',visits.length],['Active clock-ins',sessions.filter(x=>!x.clockOut).length]].map(x=>`<div class="card metric"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');if(attendanceRows)attendanceRows.innerHTML=sessions.map(x=>`<tr><td>${esc(x.rep||userName(x.userId))}</td><td>${esc(x.territory||'—')}</td><td>${esc(x.clockIn?.timestamp||'—')}</td><td>${esc(x.clockOut?.timestamp||'—')}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No attendance records.</td></tr>';if(visitRows)visitRows.innerHTML=visits.map(v=>`<tr><td>${esc(v.date)}</td><td>${esc(v.business)}</td><td>${esc(v.rep)}</td><td>${v.gps?'GPS captured':'GPS unavailable'}</td><td>${esc(v.notes)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">No visits recorded.</td></tr>'}
-      function renderTasks(){let ids=visibleUserIds(),tasks=readTasks().filter(t=>ids.includes(t.assigneeId)||t.assignerId===currentUser.id);document.getElementById('taskAssignee').innerHTML=readUsers().filter(u=>canAssignTo(u)).map(u=>`<option value="${u.id}">${esc(u.name)} · ${u.role}</option>`).join('')||'<option value="">No eligible direct reports</option>';document.getElementById('taskRows').innerHTML=tasks.map(t=>`<tr><td>${esc(t.title)}</td><td>${esc(userName(t.assigneeId))}</td><td>${esc(t.due)}</td><td>${esc(t.priority)}</td><td>${esc(t.note)}</td><td><span class="pill">${esc(t.status)}</span></td><td>${t.assigneeId===currentUser.id?`<select onchange="updateTask('${t.id}',this.value)"><option ${t.status==='Assigned'?'selected':''}>Assigned</option><option ${t.status==='In progress'?'selected':''}>In progress</option><option ${t.status==='Completed'?'selected':''}>Completed</option></select>`:'—'}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">No delegated tasks.</td></tr>'}
+      function taskCoverageAreas(task){return Array.isArray(task?.coverageAreas)?task.coverageAreas.filter(a=>a&&a.name):[]}
+      function taskCoverageSummary(task,separator='<br>'){let areas=taskCoverageAreas(task);return areas.length?areas.map(a=>esc(a.name)).join(separator):'—'}
+      function renderTaskCoverageAreaPicker(){const picker=document.getElementById('taskCoverageAreas');if(!picker)return;const areas=Array.isArray(fmData?.areas)?fmData.areas:[];picker.innerHTML=areas.length?areas.map(a=>`<label><input type="checkbox" name="taskCoverageArea" value="${esc(a.id)}"><span>${esc(a.name)}<small class="muted"> · ${esc(a.type||'Coverage area')}${a.state?' · '+esc(a.state):''}</small></span></label>`).join(''):'<span class="muted">No saved coverage areas yet. Create one from Field monitoring → Coverage areas.</span>'}
+      function renderTasks(){let ids=visibleUserIds(),tasks=readTasks().filter(t=>ids.includes(t.assigneeId)||t.assignerId===currentUser.id);document.getElementById('taskAssignee').innerHTML=readUsers().filter(u=>canAssignTo(u)).map(u=>`<option value="${u.id}">${esc(u.name)} · ${u.role}</option>`).join('')||'<option value="">No eligible direct reports</option>';renderTaskCoverageAreaPicker();document.getElementById('taskRows').innerHTML=tasks.map(t=>`<tr><td>${esc(t.title)}</td><td>${esc(userName(t.assigneeId))}</td><td>${taskCoverageSummary(t)}</td><td>${esc(t.due)}</td><td>${esc(t.priority)}</td><td>${esc(t.note)}</td><td><span class="pill">${esc(t.status)}</span></td><td>${t.assigneeId===currentUser.id?`<select onchange="updateTask('${t.id}',this.value)"><option ${t.status==='Assigned'?'selected':''}>Assigned</option><option ${t.status==='In progress'?'selected':''}>In progress</option><option ${t.status==='Completed'?'selected':''}>Completed</option></select>`:'—'}</td></tr>`).join('')||'<tr><td colspan="8" class="empty">No delegated tasks.</td></tr>'}
       function renderTaskNotifications(){
         if(!currentUser)return;
         const notifications=readTaskNotifications().filter(n=>n.userId===currentUser.id).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
@@ -1831,7 +1880,7 @@
         const count=document.getElementById('taskNotificationCount');
         count.textContent=unread;
         count.style.display=unread?'inline-block':'none';
-        const taskItems=notifications.map(n=>`<div style="border-bottom:1px solid #f0e8e0;padding:9px 7px;background:${n.read?'#fff':'#fbf2ed'}"><b>A task has been assigned to you</b><div>${esc(n.message)}</div><small class="muted">${esc(n.date)}</small></div>`).join('');
+        const taskItems=notifications.map(n=>{const task=readTasks().find(t=>t.id===n.taskId);return `<div style="border-bottom:1px solid #f0e8e0;padding:9px 7px;background:${n.read?'#fff':'#fbf2ed'}"><b>A task has been assigned to you</b><div>${esc(n.message)}</div>${task?.coverageAreas?.length?`<small class="muted">Coverage: ${taskCoverageSummary(task,', ')}</small><br>`:''}${task?`<button class="btn secondary small" type="button" style="margin-top:7px" onclick="openTaskDialog('${task.id}')">View task</button><br>`:''}<small class="muted">${esc(n.date)}</small></div>`}).join('');
         const todoItems=completedTodos.length?`<div style="padding:9px 7px;border-bottom:1px solid #f0e8e0"><b>Completed to-do items</b>${completedTodos.map(t=>`<div style="margin-top:7px">✓ ${esc(t.message)}<br><small class="muted">${esc(t.completedAt||t.date)}</small></div>`).join('')}</div>`:'';
         document.getElementById('taskNotifications').innerHTML=(taskItems||todoItems)?taskItems+todoItems:'<div class="muted" style="padding:12px">No task notifications.</div>';
       }
@@ -1844,6 +1893,8 @@
       }
       function toggleTodo(id,completed){const todos=readTodos(),todo=todos.find(t=>t.id===id);if(!todo)return;todo.completed=!!completed;todo.completedAt=completed?date():'';writeTodos(todos);renderTodoPanel();renderTaskNotifications();}
       function deleteTodo(id){writeTodos(readTodos().filter(t=>t.id!==id));renderTodoPanel();renderTaskNotifications();}
+      function closeTaskDialog(){document.getElementById('taskDialog').classList.remove('open')}
+      function openTaskDialog(id){const task=readTasks().find(t=>t.id===id);if(!task||!currentUser||![task.assigneeId,task.assignerId].includes(currentUser.id))return;const isAssignee=task.assigneeId===currentUser.id;const areas=taskCoverageAreas(task);document.getElementById('taskDialogTitle').textContent=task.title||'Task details';document.getElementById('taskDialogContent').innerHTML=`<div class="field" style="margin-bottom:14px"><label>Assigned by</label><div>${esc(userName(task.assignerId))}</div></div><div class="formgrid"><div class="field"><label>Due date</label><div>${esc(task.due||'No due date')}</div></div><div class="field"><label>Priority</label><div>${esc(task.priority||'Normal')}</div></div></div><div class="field" style="margin-top:14px"><label>Instructions</label><div>${esc(task.note||'No additional instructions.')}</div></div><div class="field" style="margin-top:14px"><label>Saved coverage areas for this task</label>${areas.length?`<ul class="task-area-list">${areas.map(a=>`<li><b>${esc(a.name)}</b><br><small class="muted">${esc(a.type||'Coverage area')}${a.state?' · '+esc(a.state):''}</small></li>`).join('')}</ul>`:'<div class="muted">No saved coverage areas were assigned to this task.</div>'}</div><div class="field" style="margin-top:14px"><label>Status</label>${isAssignee?`<select onchange="updateTask('${task.id}',this.value);openTaskDialog('${task.id}')"><option ${task.status==='Assigned'?'selected':''}>Assigned</option><option ${task.status==='In progress'?'selected':''}>In progress</option><option ${task.status==='Completed'?'selected':''}>Completed</option></select>`:`<div><span class="pill">${esc(task.status)}</span></div>`}</div>`;document.getElementById('taskNotifications').style.display='none';document.getElementById('taskNotificationBtn').setAttribute('aria-expanded','false');document.getElementById('taskDialog').classList.add('open')}
       function renderQuiz(){let ids=visibleUserIds();document.getElementById('quizRows').innerHTML=readQuiz().filter(x=>ids.includes(x.userId)).map(x=>`<tr><td>${esc(x.name)}</td><td>${x.score}/3</td><td>${esc(x.date)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">No quiz submissions yet.</td></tr>'}
       function openMemberForm(){if(!canManage())return alert('Only supervisors can add members.');let users=readUsers();let roles=currentUser.role==='Command'?['Region','Sectors','Territory']:currentUser.role==='Region'?['Sectors','Territory']:['Territory'];let role=prompt('Member level: '+roles.join(', '),roles[0]);if(!roles.includes(role))return;let name=prompt('Full name:');if(!name)return;let email=prompt('Email address:');if(!email)return;let area=prompt('Area / region / sector / territory:')||'';let password=prompt('Temporary password (minimum 6 characters):');if(!password||password.length<6)return alert('Password must be at least 6 characters.');let u={id:'u'+Date.now(),name,email,password,role,area,managerId:currentUser.id};users.push(u);writeUsers(users);log('Sales team member added: '+name);save();renderSalesAll();}
       function editMember(id){let users=readUsers(),u=users.find(x=>x.id===id);if(!u||!canManage())return;let roles=currentUser.role==='Command'?['Region','Sectors','Territory']:currentUser.role==='Region'?['Sectors','Territory']:['Territory'];let role=prompt('Set level ('+roles.join(', ')+')',u.role);if(!roles.includes(role))return;let area=prompt('Area of responsibility',u.area||'')??u.area;u.role=role;u.area=area;writeUsers(users);renderSalesAll();}
@@ -1859,15 +1910,16 @@
         log('Sales team member removed: '+member.name);
         save();renderSalesAll();
       }
-      window.editMember=editMember;window.removeMember=removeMember;window.updateTask=(id,status)=>{let t=readTasks();let x=t.find(x=>x.id===id);if(x&&x.assigneeId===currentUser.id){x.status=status;writeTasks(t);renderTasks();}};
+      window.editMember=editMember;window.removeMember=removeMember;window.openTaskDialog=openTaskDialog;window.closeTaskDialog=closeTaskDialog;window.updateTask=(id,status)=>{let t=readTasks();let x=t.find(x=>x.id===id);if(x&&x.assigneeId===currentUser.id){x.status=status;writeTasks(t);renderTasks();}};
       document.getElementById('loginTab').onclick=()=>showAuth('login');document.getElementById('signupTab').onclick=()=>showAuth('signup');
       document.getElementById('signupForm').addEventListener('submit',e=>{e.preventDefault();let users=readUsers(),email=document.getElementById('signupEmail').value.trim().toLowerCase();if(!email){document.getElementById('signupError').textContent='Enter a valid email address.';return}if(users.some(u=>(u.email||'').toLowerCase()===email)){document.getElementById('signupError').textContent='An account with this email already exists.';return}let u={id:'u'+Date.now(),name:document.getElementById('signupName').value.trim(),email,password:document.getElementById('signupPassword').value,role:users.length?'Territory':'Command',area:users.length?'Unassigned':'All company operations',managerId:null};users.push(u);writeUsers(users);enterCRM(u);});
       document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();let email=document.getElementById('loginEmail').value.trim().toLowerCase(),password=document.getElementById('loginPassword').value,u=readUsers().find(x=>(x.email||'').toLowerCase()===email&&x.password===password);if(!u){document.getElementById('authError').textContent='Incorrect email or password.';return}enterCRM(u)});
       document.getElementById('logoutBtn').onclick=()=>{currentUser=null;showAuth('login')};
       document.getElementById('todoBtn').onclick=()=>{const panel=document.getElementById('todoPanel'),open=panel.style.display==='none';panel.style.display=open?'block':'none';document.getElementById('todoBtn').setAttribute('aria-expanded',String(open));if(open){renderTodoPanel();document.getElementById('taskNotifications').style.display='none'}};
       document.getElementById('taskNotificationBtn').onclick=()=>{const panel=document.getElementById('taskNotifications'),open=panel.style.display==='none';panel.style.display=open?'block':'none';document.getElementById('taskNotificationBtn').setAttribute('aria-expanded',String(open));document.getElementById('todoPanel').style.display='none';if(open&&currentUser){const notifications=readTaskNotifications();notifications.forEach(n=>{if(n.userId===currentUser.id)n.read=true});writeTaskNotifications(notifications);renderTaskNotifications();panel.style.display='block'}};
+      document.getElementById('taskDialog').addEventListener('click',e=>{if(e.target.id==='taskDialog')closeTaskDialog()});
       document.getElementById('salesToggle').onclick=()=>{let el=document.getElementById('salesSubmenu');el.hidden=!el.hidden;document.getElementById('salesToggle').setAttribute('aria-expanded',String(!el.hidden))};
-      document.getElementById('taskForm').addEventListener('submit',e=>{e.preventDefault();let assigneeId=document.getElementById('taskAssignee').value,note=document.getElementById('taskNote').value.trim();if(!assigneeId||!note)return alert('Select a team member and provide the mandatory note.');let task={id:'t'+Date.now(),title:document.getElementById('taskTitle').value,assigneeId,assignerId:currentUser.id,due:document.getElementById('taskDue').value,priority:document.getElementById('taskPriority').value,note,status:'Assigned'};let tasks=readTasks();tasks.unshift(task);writeTasks(tasks);let notifications=readTaskNotifications();notifications.unshift({id:'n'+Date.now(),userId:assigneeId,message:task.title,date:date(),read:false});writeTaskNotifications(notifications);log('Task delegated to '+userName(assigneeId));e.target.reset();renderTasks();renderTaskNotifications();});
+      document.getElementById('taskForm').addEventListener('submit',e=>{e.preventDefault();let assigneeId=document.getElementById('taskAssignee').value,note=document.getElementById('taskNote').value.trim();if(!assigneeId||!note)return alert('Select a team member and provide the mandatory note.');let coverageAreas=Array.from(document.querySelectorAll('input[name="taskCoverageArea"]:checked')).map(input=>fmData.areas.find(area=>area.id===input.value)).filter(Boolean).map(area=>({id:area.id,name:area.name,type:area.type||'',state:area.state||''}));let task={id:'t'+Date.now(),title:document.getElementById('taskTitle').value,assigneeId,assignerId:currentUser.id,due:document.getElementById('taskDue').value,priority:document.getElementById('taskPriority').value,note,coverageAreas,status:'Assigned'};let tasks=readTasks();tasks.unshift(task);writeTasks(tasks);let notifications=readTaskNotifications();notifications.unshift({id:'n'+Date.now(),taskId:task.id,userId:assigneeId,message:task.title,date:date(),read:false});writeTaskNotifications(notifications);log('Task delegated to '+userName(assigneeId)+(coverageAreas.length?' with '+coverageAreas.length+' coverage area'+(coverageAreas.length===1?'':'s'):''));e.target.reset();renderTasks();renderTaskNotifications();});
       document.getElementById('quizForm').addEventListener('submit',e=>{e.preventDefault();let fd=new FormData(e.target),score=['q1','q2','q3'].reduce((n,k)=>n+(fd.get(k)==='1'?1:0),0),q=readQuiz();q.unshift({userId:currentUser.id,name:currentUser.name,score,date:date()});writeQuiz(q);document.getElementById('quizResult').textContent='You scored '+score+' out of 3.';renderQuiz();});
       // Attach identity to new CRM activity and field records.
       const originalLog=log;log=function(msg){originalLog(msg);if(db.activity[0])db.activity[0].userId=currentUser?.id||null};
