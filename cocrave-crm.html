@@ -1892,7 +1892,7 @@
       const writeQuiz=q=>localStorage.setItem(QUIZ_KEY,JSON.stringify(q));
       const userName=id=>readUsers().find(u=>u.id===id)?.name||'Unassigned';
       function descendants(id){const users=readUsers(),out=[];let frontier=[id];while(frontier.length){let next=users.filter(u=>frontier.includes(u.managerId));out.push(...next);frontier=next.map(u=>u.id)}return out.map(u=>u.id)}
-      function visibleUserIds(){if(!currentUser)return[];return [currentUser.id,...(currentUser.role==='Command'?readUsers().map(u=>u.id):descendants(currentUser.id))]}
+      function visibleUserIds(){if(!currentUser)return[];let ids=currentUser.role==='Command'?readUsers().map(u=>u.id):descendants(currentUser.id);return [...new Set([currentUser.id,...ids])]}
       function canManage(){return currentUser&&['Command','Region','Sectors'].includes(currentUser.role)}
       function canAssignTo(u){if(!currentUser||!u||u.id===currentUser.id)return false;if(currentUser.role==='Command')return true;return descendants(currentUser.id).includes(u.id)}
       function showAuth(mode='login'){document.getElementById('authScreen').style.display='grid';document.getElementById('crmLayout').style.display='none';document.getElementById('loginForm').hidden=mode!=='login';document.getElementById('signupForm').hidden=mode!=='signup'}
