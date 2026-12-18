@@ -172,7 +172,14 @@
         border: 1px solid var(--line);
         border-radius: 12px;
         padding: 10px;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
       }
+      .icon {width:1em;height:1em;display:inline-block;vertical-align:-0.125em;flex-shrink:0}
+      .menu-btn .icon {width:22px;height:22px}
+      .ticker i .icon {width:18px;height:18px}
       .hero {
         padding: 54px 0 74px;
         overflow: hidden;
@@ -742,7 +749,7 @@
           display: flex;
         }
         .menu-btn {
-          display: block;
+          display: flex;
         }
         .nav-actions .btn {
           display: none;
@@ -895,7 +902,7 @@
           <a href="#about">Our Story</a><a href="#products">Fillicious Range</a><a href="#quality">Our Standards</a><a href="#innovation">What's Next</a><a href="#stockists">Trade & Retail</a><a href="#careers">Careers</a>
         </nav>
         <div class="nav-actions">
-          <a class="btn btn-primary" href="#stockists">Partner with us <span>↗</span></a><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+          <a class="btn btn-primary" href="#stockists">Partner with us <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button class="menu-btn" id="menuBtn" aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
       </div>
     </header>
@@ -930,7 +937,7 @@
       </section>
       <div class="ticker">
         <div class="wrap">
-          <span><i>✳</i> Thoughtful sourcing</span><span><i>✳</i> Everyday convenience</span><span><i>✳</i> Customer-led ideas</span><span><i>✳</i> Proudly Nigerian</span>
+          <span><i><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i> Thoughtful sourcing</span><span><i><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i> Everyday convenience</span><span><i><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i> Customer-led ideas</span><span><i><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i> Proudly Nigerian</span>
         </div>
       </div>
       <section class="section" id="about">
@@ -1111,7 +1118,7 @@
               </p>
             </div>
             <form class="poll-form" id="pollForm">
-              <select id="pollChoice" required><option value="">Choose a product idea</option><option>Nutrient-Enriched Pap</option><option>Unripe Plantain Chips</option><option>Plantain Flour Swallow</option></select><button class="btn btn-primary" type="submit">Submit interest ↗</button>
+              <select id="pollChoice" required><option value="">Choose a product idea</option><option>Nutrient-Enriched Pap</option><option>Unripe Plantain Chips</option><option>Plantain Flour Swallow</option></select><button class="btn btn-primary" type="submit">Submit interest <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <div class="success" id="pollSuccess" style="flex-basis:100%">
                 Thank you — your preference has been recorded in this browser preview.
               </div>
@@ -1236,7 +1243,7 @@
               <p>
                 Talk to our team about wholesale cartons, retail availability and distribution opportunities. Trade orders and outlet onboarding can be managed through the partner workflow.
               </p>
-              <a class="btn btn-primary" href="#contact">Enquire about wholesale ↗</a>
+              <a class="btn btn-primary" href="#contact">Enquire about wholesale <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               <div class="zone-list">
                 <div class="zone">
                   <span>Ado-Odo/Ota & Agbara</span><span>Core area</span>
@@ -1260,7 +1267,7 @@
               <p>
                 We welcome conversations with agricultural producers, raw-material suppliers, packaging partners and organisations interested in growing dependable local food systems.
               </p>
-              <a class="btn btn-outline" href="#contact">Become a supplier ↗</a>
+              <a class="btn btn-outline" href="#contact">Become a supplier <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               <p style="font-size:.8rem;margin-top:22px">
                 <b>Partner portal:</b> The integrated platform concept includes partner sign-in, carton order entry, FIFO checks and field outlet-visit logging. Live account access requires a connected backend.
               </p>
@@ -1327,7 +1334,7 @@
               <input type="file" id="file-upload" hidden>
               <p id="file-name">No file selected</p>
             </div>
-            <button class="btn btn-primary" type="submit">Register interest ↗</button>
+            <button class="btn btn-primary" type="submit">Register interest <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <div class="success" id="talentSuccess">
               Thank you. Your details have been captured in this browser preview only.
             </div>
@@ -1381,7 +1388,7 @@
               <p class="form-note">
                 Preview only. Connect this form to the production enquiry system before launch.
               </p>
-              <button class="btn btn-primary" type="submit">Submit ↗</button>
+              <button class="btn btn-primary" type="submit">Submit <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <div class="success" id="contactSuccess">
                 Thanks. Your enquiry has been captured in this browser preview.
               </div>
