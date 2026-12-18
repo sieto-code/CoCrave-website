@@ -1654,7 +1654,7 @@
       function areaTypeChanged(){
         let type=document.getElementById('areaType').value,region=document.getElementById('areaRegion'),sector=document.getElementById('areaSector');
         document.getElementById('areaRegionWrap').style.display=(type==='Sector'||type==='Territory')?'':'none';
-        document.getElementById('areaSectorWrap').style.display=(type==='Sector'||type==='Territory')?'':'none';
+        document.getElementById('areaSectorWrap').style.display=type==='Territory'?'':'none';
         region.disabled=!(type==='Sector'||type==='Territory');sector.disabled=true;
         region.innerHTML='<option value="">Select a region</option>'+savedCoverageRegionOptions().map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
         sector.innerHTML='<option value="">Select a sector</option>'+savedCoverageSectorOptions().map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
@@ -1665,12 +1665,12 @@
         let rid=document.getElementById('areaRegion').value,sector=document.getElementById('areaSector');
         sector.innerHTML='<option value="">Select a sector</option>'+savedCoverageSectorOptions().map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
         let type=document.getElementById('areaType').value;
-        sector.disabled=(type!=='Sector'&&type!=='Territory')||!rid;
+        sector.disabled=type!=='Territory'||!rid;
         areaValidateForm()
       }
       function areaValidateForm(){
         let type=document.getElementById('areaType').value,region=document.getElementById('areaRegion').value,sector=document.getElementById('areaSector').value;
-        let sectorRequired=(type==='Sector'||type==='Territory')&&document.getElementById('areaSector').options.length>1;
+        let sectorRequired=type==='Territory'&&document.getElementById('areaSector').options.length>1;
         let ok=!!document.getElementById('areaName').value.trim()&&!!type&&!!areaGeometry&&(type==='Region'||!!region)&&(!sectorRequired||!!sector);
         document.getElementById('areaSaveBtn').disabled=!ok
       }
