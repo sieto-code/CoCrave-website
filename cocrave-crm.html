@@ -1494,7 +1494,14 @@
         document.getElementById('topTitle').textContent=b.textContent.trim().replace(/^\S+\s*/, '');
         if(b.dataset.page==='salesField'&&currentUser)renderFieldMonitor()
         if(b.dataset.page==='delegate'&&currentUser)renderTasks()
+        if(window.matchMedia('(max-width:1000px)').matches)closeCrmMobileMenu()
       });
+      const crmMenuBtn=document.getElementById('crmMenuBtn');
+      const crmNav=document.getElementById('nav');
+      function closeCrmMobileMenu(){crmNav.classList.remove('crm-mobile-open');crmMenuBtn.classList.remove('open');crmMenuBtn.setAttribute('aria-expanded','false');crmMenuBtn.setAttribute('aria-label','Open menu')}
+      crmMenuBtn.addEventListener('click',()=>{const open=!crmNav.classList.contains('crm-mobile-open');crmNav.classList.toggle('crm-mobile-open',open);crmMenuBtn.classList.toggle('open',open);crmMenuBtn.setAttribute('aria-expanded',String(open));crmMenuBtn.setAttribute('aria-label',open?'Close menu':'Open menu')});
+      document.querySelectorAll('[data-mobile-action]').forEach(button=>button.addEventListener('click',()=>{closeCrmMobileMenu();document.getElementById(button.dataset.mobileAction)?.click()}));
+      window.addEventListener('resize',()=>{if(!window.matchMedia('(max-width:1000px)').matches)closeCrmMobileMenu()});
       function renderAll() {
         renderOverview();
         renderLeads();
