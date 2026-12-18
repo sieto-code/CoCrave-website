@@ -1907,10 +1907,11 @@
         if(!currentUser)return;
         const notifications=readTaskNotifications().filter(n=>n.userId===currentUser.id).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
         const completedTodos=readTodos().filter(t=>t.userId===currentUser.id&&t.completed);
-        const unread=notifications.filter(n=>!n.read).length;
+        const assignedTasks=readTasks().filter(t=>t.assigneeId===currentUser.id&&t.status!=='Completed').length;
         const count=document.getElementById('taskNotificationCount');
-        count.textContent=unread;
-        count.style.display=unread?'inline-block':'none';
+        count.textContent=assignedTasks;
+        count.style.display=assignedTasks?'inline-block':'none';
+        document.getElementById('taskNotificationBtn').setAttribute('aria-label',`${assignedTasks} active task${assignedTasks===1?'':'s'} assigned`);
         const taskItems=notifications.map(n=>{const task=readTasks().find(t=>t.id===n.taskId);return `<div style="border-bottom:1px solid #f0e8e0;padding:9px 7px;background:${n.read?'#fff':'#fbf2ed'}"><b>A task has been assigned to you</b><div>${esc(n.message)}</div>${task?.coverageAreas?.length?`<small class="muted">Coverage: ${taskCoverageSummary(task,', ')}</small><br>`:''}${task?`<button class="btn secondary small" type="button" style="margin-top:7px" onclick="openTaskDialog('${task.id}')">View task</button><br>`:''}<small class="muted">${esc(n.date)}</small></div>`}).join('');
         const todoItems=completedTodos.length?`<div style="padding:9px 7px;border-bottom:1px solid #f0e8e0"><b>Completed to-do items</b>${completedTodos.map(t=>`<div style="margin-top:7px">✓ ${esc(t.message)}<br><small class="muted">${esc(t.completedAt||t.date)}</small></div>`).join('')}</div>`:'';
         document.getElementById('taskNotifications').innerHTML=(taskItems||todoItems)?taskItems+todoItems:'<div class="muted" style="padding:12px">No task notifications.</div>';
@@ -1941,7 +1942,7 @@
         log('Sales team member removed: '+member.name);
         save();renderSalesAll();
       }
-      window.editMember=editMember;window.removeMember=removeMember;window.openTaskDialog=openTaskDialog;window.closeTaskDialog=closeTaskDialog;window.updateTask=(id,status)=>{let t=readTasks();let x=t.find(x=>x.id===id);if(x&&x.assigneeId===currentUser.id){x.status=status;writeTasks(t);renderTasks();}};
+      window.editMember=editMember;window.removeMember=removeMember;window.openTaskDialog=openTaskDialog;window.closeTaskDialog=closeTaskDialog;window.updateTask=(id,status)=>{let t=readTasks();let x=t.find(x=>x.id===id);if(x&&x.assigneeId===currentUser.id){x.status=status;writeTasks(t);renderTasks();renderTaskNotifications();}};
       document.getElementById('loginTab').onclick=()=>showAuth('login');document.getElementById('signupTab').onclick=()=>showAuth('signup');
       document.getElementById('signupForm').addEventListener('submit',e=>{e.preventDefault();let users=readUsers(),email=document.getElementById('signupEmail').value.trim().toLowerCase();if(!email){document.getElementById('signupError').textContent='Enter a valid email address.';return}if(users.some(u=>(u.email||'').toLowerCase()===email)){document.getElementById('signupError').textContent='An account with this email already exists.';return}let u={id:'u'+Date.now(),name:document.getElementById('signupName').value.trim(),email,password:document.getElementById('signupPassword').value,role:users.length?'Territory':'Command',area:users.length?'Unassigned':'All company operations',managerId:null};users.push(u);writeUsers(users);enterCRM(u);});
       document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();let email=document.getElementById('loginEmail').value.trim().toLowerCase(),password=document.getElementById('loginPassword').value,u=readUsers().find(x=>(x.email||'').toLowerCase()===email&&x.password===password);if(!u){document.getElementById('authError').textContent='Incorrect email or password.';return}enterCRM(u)});
