@@ -848,13 +848,13 @@
             <div class="fm-pane" id="fm-production"><div class="panel"><div class="toolbar"><div class="field"><label>Period</label><div class="fm-filter-pills" id="fmPeriod"><button class="active" data-period="daily">Daily</button><button data-period="monthly">Monthly</button><button data-period="cumulative">Cumulative</button></div></div><div class="field"><label>Sales member</label><input id="fmProdSearch" placeholder="Search members" oninput="renderFMProduction()"></div><div class="field"><label>Coverage area</label><select id="fmProdArea" onchange="renderFMProduction()"><option value="">All areas</option></select></div><div class="field"><label>Business type</label><select id="fmBusinessType" onchange="renderFMProduction()"><option value="">All business types</option><option>Supermarket</option><option>Wholesaler</option><option>Retailer</option><option>School Canteen</option><option>Office Hub</option><option>Transit Point</option></select></div></div><div class="cards" id="fmProdMetrics"></div><div id="fmProductionChart" class="fm-chart"></div><p class="muted">New uploads: new business listings. Verifications: approved ground checks. Price logs: recorded price sightings. Rejected: submissions rejected by a supervisor.</p></div><div class="panel"><h3>Sales by sales member</h3><div class="table-wrap"><table><thead><tr><th>Member</th><th>New uploads</th><th>Verifications</th><th>Price logs</th><th>Rejected</th><th>Area</th></tr></thead><tbody id="fmProdRows"></tbody></table></div></div></div>
             <div class="fm-pane" id="fm-audit"><div class="panel"><div class="fm-filter-pills" id="fmAuditFilters"><button class="active" data-filter="Needs review">Needs review</button><button data-filter="All flagged">All flagged</button><button data-filter="Passed">Passed</button><button data-filter="Rejected">Rejected</button><button data-filter="Everything">Everything</button></div><p class="muted">When a sales member adds a business, the CRM compares the device GPS position with the business location. Within 50 m passes; further away or weak GPS accuracy (worse than ±15 m) is flagged for review.</p><div class="grid2"><div class="panel"><h3>Location checks</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Member</th><th>Business</th><th>Distance</th><th>Accuracy</th><th>Result</th><th>Action</th></tr></thead><tbody id="fmAuditRows"></tbody></table></div></div><div class="panel"><h3>Selected check map</h3><div id="fmAuditMap" class="fm-map"><div class="empty">Select a location check to view its coordinates.</div></div></div></div></div></div>
             <div class="fm-pane" id="fm-areas">
-              <div class="area-intro panel"><h3>Coverage areas</h3><p>A coverage area is the place a contributor works. When they clock in, CoCrave checks that their phone is inside it. Create an area here, then assign it to a contributor from their profile on the <b>Contributors</b> tab.</p></div>
+              <div class="area-intro panel"><h3>Coverage Areas</h3><p>A coverage area is the place a contributor works. When they clock in, CoCrave checks that their phone is inside it. Create an area here, then assign it to a contributor from their profile on the <b>Contributors</b> tab.</p></div>
               <div class="area-builder">
-                <div class="area-form panel"><h3>Add an area</h3>
-                  <div class="field"><label for="areaName">Name of the area</label><input id="areaName" placeholder="e.g. Igbesa" autocomplete="off"></div>
-                  <div class="field"><label for="areaType">Type of area</label><select id="areaType" onchange="areaTypeChanged()"><option value="">Select area type</option><option>Region</option><option>Sector</option><option>Territory</option></select></div>
-                  <div class="field" id="areaRegionWrap"><label for="areaRegion">Assign to a region</label><select id="areaRegion" disabled onchange="areaRegionChanged()"><option value="">Select a region</option></select></div>
-                  <div class="field" id="areaSectorWrap"><label for="areaSector">Assign to a sector</label><select id="areaSector" disabled onchange="areaValidateForm()"><option value="">Select a sector</option></select></div>
+                <div class="area-form panel"><h3>Add an Area</h3>
+                  <div class="field"><label for="areaName">Name of the Area</label><input id="areaName" placeholder="e.g. Igbesa" autocomplete="off"></div>
+                  <div class="field"><label for="areaType">Type of Area</label><select id="areaType" onchange="areaTypeChanged()"><option value="">Select Area type</option><option>Region</option><option>Sector</option><option>Territory</option></select></div>
+                  <div class="field" id="areaRegionWrap"><label for="areaRegion">Assign to a Region</label><select id="areaRegion" disabled onchange="areaRegionChanged()"><option value="">Select a Region</option></select></div>
+                  <div class="field" id="areaSectorWrap"><label for="areaSector">Assign to a Sector</label><select id="areaSector" disabled onchange="areaValidateForm()"><option value="">Select a Sector</option></select></div>
                   <div class="field area-location-field"><label>Find the place</label><div class="area-location-selects"><select id="areaState" aria-label="State" onchange="areaStateChanged()"><option value="">State</option></select><select id="areaLgaPlace" aria-label="Local government area" disabled onchange="areaFindPlace()"><option value="">LGA</option></select></div><small class="muted">Note: You may also click the center of the area on the map.</small></div>
                   <div class="field"><label>Draw the boundaries of the area:</label><div class="area-types"><button type="button" class="area-type-card active" data-shape="circle" onclick="areaSetShape('circle')"><b>Circle</b><small>A centre and a distance</small></button><button type="button" class="area-type-card" data-shape="lga" onclick="areaSetShape('lga')"><b>Whole LGA</b><small>An entire local government area</small></button><button type="button" class="area-type-card" data-shape="polygon" onclick="areaSetShape('polygon')"><b>Drawn shape</b><small>Click the corners on the map</small></button></div></div>
                   <div class="field" id="areaRadiusWrap"><label for="areaRadius">Radius of coverage circle</label><select id="areaRadius" onchange="areaUpdateGeometry()"><option value="1000">1 Km</option><option value="3000">3 Km</option><option value="5000">5 Km</option><option value="10000">10 Km</option><option value="20000">20 Km</option><option value="50000">50 Km</option></select></div>
@@ -1239,7 +1239,7 @@
       const TODO_KEY='cocraveSalesTodo_v1';
       const QUIZ_KEY='cocraveSalesQuiz_v1';
       let currentUser=null;
-      const LEVELS={Command:'C.E.O',Region:'Sales lead',Sectors:'Business Development Executive',Territory:'Sales representative'};
+      const LEVELS={Command:'C.E.O',Region:'Sales Lead',Sectors:'Business Development Executive',Territory:' Sales Representative'};
       const stages=['New Lead',
       'Contacted / Qualified',
       'Sampling & Sensory Trial',
@@ -1322,7 +1322,7 @@
       db.attendanceSessions=db.attendanceSessions||[];
       if(db.attendance?.in&&!db.attendanceSessions.length) {
         db.attendanceSessions.push( {
-          id:Date.now(),rep:'Demo Sales Representative',territory:'Sango Ota Market',clockIn: {
+          id:Date.now(),rep:'Demo  Sales Representative',territory:'Sango Ota Market',clockIn: {
             timestamp:db.attendance.in,coords:db.attendance.location||'Legacy record',accuracy:null
           },clockOut:db.attendance.out? {
             timestamp:db.attendance.out,coords:db.attendance.outLocation||'Legacy record',accuracy:null
@@ -1466,7 +1466,7 @@
         let rows=[];
         db.attendanceSessions.slice().reverse().forEach(s=> {
           [['Clock in',s.clockIn],['Clock out',s.clockOut]].forEach(([label,event])=> {
-            if(event)rows.push(`<tr><td><span class="pill ${label==='Clock in'?'green':''}">${label}</span></td><td>${esc(formatAttendanceTime(event.timestamp))}</td><td>${esc(s.rep||'Demo Sales Representative')}</td><td>${esc(event.coords)}</td><td>${event.accuracy==null?'Not recorded':Math.round(event.accuracy)+' m'}</td><td>${esc(s.territory||'Sango Ota Market')}</td></tr>`)
+            if(event)rows.push(`<tr><td><span class="pill ${label==='Clock in'?'green':''}">${label}</span></td><td>${esc(formatAttendanceTime(event.timestamp))}</td><td>${esc(s.rep||'Demo  Sales Representative')}</td><td>${esc(event.coords)}</td><td>${event.accuracy==null?'Not recorded':Math.round(event.accuracy)+' m'}</td><td>${esc(s.territory||'Sango Ota Market')}</td></tr>`)
           })
         });
         document.getElementById('attendanceRows').innerHTML=rows.join('')||'<tr><td colspan="6" class="empty">No clock-in or clock-out records yet.</td></tr>'
