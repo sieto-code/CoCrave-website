@@ -734,6 +734,104 @@
       .area-location-field small{font-size:11px;color:var(--muted);margin-top:7px}
       .area-form .field>label{color:var(--cocoa)}
       @media(max-width:520px){.area-location-selects{grid-template-columns:1fr}}
+
+      .crm-logo-mobile,.crm-menu-btn,.mobile-account-actions{display:none}
+      @media(max-width:1000px){
+        .side{
+          display:block;
+          position:relative;
+          z-index:30;
+          padding:0;
+          background:#fbf8f3ed;
+          color:var(--cocoa);
+          border-bottom:1px solid var(--line);
+        }
+        .side .brand{
+          display:flex;
+          align-items:center;
+          justify-content:space-between;
+          min-height:78px;
+          padding:0 15px;
+        }
+        .side .brand small,.side .brand .crm-logo-desktop{display:none}
+        .side .brand .crm-logo-mobile{display:block;width:175px;height:58px;object-fit:contain;object-position:left center}
+        .crm-menu-btn{
+          display:grid;
+          place-items:center;
+          width:52px;
+          height:52px;
+          padding:0;
+          border:0;
+          background:transparent;
+          color:var(--terra);
+        }
+        .crm-menu-btn svg{width:32px;height:32px;overflow:visible}
+        .crm-menu-line{transform-box:fill-box;transform-origin:center;transition:transform .28s ease,opacity .18s ease}
+        .crm-menu-btn.open .crm-menu-line-top{transform:translateY(6px) rotate(45deg)}
+        .crm-menu-btn.open .crm-menu-line-middle{opacity:0;transform:scaleX(0)}
+        .crm-menu-btn.open .crm-menu-line-bottom{transform:translateY(-6px) rotate(-45deg)}
+        .side .nav{
+          display:none!important;
+          position:absolute;
+          top:77px;
+          left:0;
+          right:0;
+          width:100%;
+          min-width:0;
+          max-height:calc(100dvh - 77px);
+          overflow:auto;
+          padding:14px 15px 18px;
+          background:var(--ivory);
+          border-bottom:1px solid var(--line);
+          box-shadow:0 15px 28px #442b1c1a;
+        }
+        .side .nav.crm-mobile-open{display:grid!important}
+        .side .nav-group,.side .nav-submenu{min-width:0}
+        .side .nav button,.side .nav-toggle{
+          color:var(--cocoa);
+          background:transparent;
+        }
+        .side .nav button.active,.side .nav button:hover,.side .nav-toggle:hover{
+          background:#f3e6d6;
+          color:var(--cocoa);
+        }
+        .side .nav-toggle{background:#f3e6d6}
+        .side .nav-submenu{padding-left:10px}
+        .mobile-account-actions{
+          display:grid;
+          grid-template-columns:1fr 1fr;
+          gap:8px;
+          margin-top:8px;
+          padding-top:14px;
+          border-top:1px solid var(--line);
+        }
+        .side .mobile-account-actions button{
+          padding:10px;
+          text-align:center;
+          border:1px solid #ddcfc2;
+          background:#fff;
+          color:var(--cocoa);
+        }
+        .side .mobile-account-actions button:last-child{color:var(--red)}
+        .side-note{display:none}
+        .top{
+          height:0!important;
+          min-height:0!important;
+          padding:0!important;
+          border:0!important;
+          overflow:visible;
+        }
+        .top>strong,.top #signedInAs,.top>div>.btn{display:none!important}
+        .top>div{display:block!important;position:static!important;width:auto!important;height:0}
+        #profilePanel,#todoPanel,#taskNotifications{
+          position:fixed!important;
+          top:90px!important;
+          left:12px!important;
+          right:12px!important;
+          width:auto!important;
+          max-height:calc(100dvh - 102px)!important;
+        }
+      }
     </style>
   </head>
   <body>
@@ -741,7 +839,7 @@
     <div class="layout" id="crmLayout" style="display:none">
       <aside class="side">
         <div class="brand">
-          <a href="#home" aria-label="CoCrave-crm home"><img class="logo" src="https://res.cloudinary.com/krxfps0z/image/upload/v1797265512/Cocrave_logo-dark_background.png" alt="CoCrave Foods logo"></a><small>Commercial control tower</small>
+          <a href="#home" aria-label="CoCrave CRM home"><img class="logo crm-logo-desktop" src="https://res.cloudinary.com/krxfps0z/image/upload/v1797265512/Cocrave_logo-dark_background.png" alt="CoCrave Foods logo"><img class="logo crm-logo-mobile" src="https://res.cloudinary.com/krxfps0z/image/upload/v1797265512/Cocrave_logo-white_background.png" alt=""></a><small>Commercial control tower</small><button class="crm-menu-btn" id="crmMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path class="crm-menu-line crm-menu-line-top" d="M4 6h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="crm-menu-line crm-menu-line-middle" d="M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="crm-menu-line crm-menu-line-bottom" d="M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
         <nav class="nav" id="nav">
           <button class="active" data-page="overview">
@@ -772,6 +870,12 @@
           <button data-page="tickets">
             ◷ &nbsp; Support tickets
           </button>
+          <div class="mobile-account-actions" aria-label="Account actions">
+            <button type="button" data-mobile-action="editProfileBtn">Edit profile</button>
+            <button type="button" data-mobile-action="todoBtn">To do list</button>
+            <button type="button" data-mobile-action="taskNotificationBtn">Tasks</button>
+            <button type="button" data-mobile-action="logoutBtn">Sign out</button>
+          </div>
         </nav>
         <div class="side-note">
           Fillicious Snacks<br>Ado-Odo/Ota · Ogun State<br>
