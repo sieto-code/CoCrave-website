@@ -1823,7 +1823,38 @@
         areaShowAll();
       }
       function renderFMAreas(){let type=document.getElementById('areaTypeFilter')?.value||'',areas=fmData.areas.filter(a=>!type||a.type===type);document.getElementById('fmAreaRows').innerHTML=areas.map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${esc(a.type||'—')}</td><td>${esc(a.state||'—')}</td><td>${a.lat!==''?Number(a.lat).toFixed(5)+', '+Number(a.lon).toFixed(5):'—'}</td><td>${a.shape==='circle'?Number(a.radius/1000).toLocaleString()+' km':a.shape==='polygon'?'Drawn shape':a.shape==='lga'?'Whole LGA · '+esc(a.lga):Number(a.radius||0).toLocaleString()+' m'}</td><td>${readUsers().filter(u=>u.area===a.name&&visibleUserIds().includes(u.id)).length}</td><td>${canManage()?`<button class="btn secondary small" onclick="assignArea('${a.id}')">Assign</button> <button class="btn small" style="background:var(--red);color:#fff" onclick="deleteCoverageArea('${a.id}')">Delete</button>`:'—'}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">No coverage areas match this filter.</td></tr>';if(document.getElementById('areaCreateMap')){areaInitLocationSelects();areaMapInit()}}
-      function assignArea(id){let area=fmData.areas.find(a=>a.id===id),users=fmScopeUsers();let name=prompt('Enter exact sales member email to assign:\n'+users.map(u=>u.name+' ('+u.email+')').join('\n'));let u=users.find(x=>x.email===name||x.name===name);if(!u)return alert('Member not found in your reporting scope.');u.area=area.name;writeUsers(readUsers());fmHistory('Profile changed',`Assigned ${u.name} to ${area.name}`);renderFieldMonitor()}
+      function assignArea(id){
+        let area=fmData.areas.find(a=>a.id===id),users=fmScopeUsers();
+        if(!area)return;
+        let name=prompt('Enter exact sales member email to assign:\n'+users.map(u=>u.name+' ('+u.email+')').join('\n'));
+        let u=users.find(x=>x.email===name||x.name===name);
+        if(!u)return alert('Member not found in your reporting scope.');
+        let savedUsers=readUsers(),savedUser=savedUsers.find(x=>x.id===u.id);
+        if(!savedUser)return alert('Member account not found.');
+        savedUser.area=area.name;
+        writeUsers(savedUsers);
+        let task={
+          id:'t'+Date.now(),
+          title:'Coverage area assigned: '+area.name,
+          assigneeId:u.id,
+          assignerId:currentUser.id,
+          due:'',
+          priority:'Normal',
+          note:'You have been assigned the saved coverage area “'+area.name+'”. Review its details in this task.',
+          coverageAreas:[{id:area.id,name:area.name,type:area.type||'',state:area.state||''}],
+          status:'Assigned'
+        };
+        let tasks=readTasks();
+        tasks.unshift(task);
+        writeTasks(tasks);
+        let notifications=readTaskNotifications();
+        notifications.unshift({id:'n'+Date.now(),taskId:task.id,userId:u.id,message:task.title,date:date(),read:false});
+        writeTaskNotifications(notifications);
+        fmHistory('Profile changed',`Assigned ${u.name} to ${area.name} and created a coverage-area task`);
+        renderFieldMonitor();
+        renderTasks();
+        renderTaskNotifications();
+      }
       function deleteCoverageArea(id){let area=fmData.areas.find(a=>a.id===id);if(!area||!canManage())return;if(!confirm(`Delete coverage area “${area.name}”?`))return;let users=readUsers(),changed=false;users.forEach(u=>{if(u.area===area.name){u.area='';changed=true}});if(changed)writeUsers(users);fmData.areas=fmData.areas.filter(a=>a.id!==id);fmSave();fmHistory('Coverage area deleted',`Deleted coverage area “${area.name}”`);renderFieldMonitor();}
       function renderFMPoints(){let rows=fmScopeUsers().map(u=>{let a=fmData.submissions.filter(x=>x.userId===u.id),approved=a.filter(x=>x.status==='Approved').length,provisional=a.filter(x=>x.status==='Waiting for review').length,confirmed=approved*10,redeemed=fmData.redemptions.filter(x=>x.userId===u.id).reduce((n,x)=>n+x.points,0);return {u,rel:fmReliability(u.id),provisional:provisional*10,confirmed,redeemed,available:confirmed-redeemed,gate:a.length>=10&&fmReliability(u.id)>=70?'Eligible':'Probation '+a.length+'/10'}});document.getElementById('fmPointsRows').innerHTML=rows.map(x=>`<tr><td>${esc(x.u.name)}</td><td>${x.rel}%</td><td>${x.provisional}</td><td>${x.confirmed}</td><td>${x.redeemed}</td><td><b>${x.available}</b></td><td><span class="fm-status ${x.gate==='Eligible'?'good':''}">${x.gate}</span></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No sales members.</td></tr>';document.getElementById('fmRedemptionChart').innerHTML='<div class="empty">No voucher redemptions recorded yet.</div>';document.getElementById('fmRedemptions').textContent=fmData.redemptions.length?fmData.redemptions.map(x=>`${userName(x.userId)} · ${x.points} points · ${x.date}`).join('\n'):'No voucher redemptions yet.'}
       function renderFMHistory(){let q=document.getElementById('fmActionFilter')?.value||'',arr=fmData.history.filter(x=>!q||x.action===q);document.getElementById('fmHistoryRows').innerHTML=arr.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.admin)}</td><td>${esc(x.action)}</td><td>${esc(x.detail)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No admin actions recorded.</td></tr>';document.getElementById('fmHistoryCount').textContent=arr.length+' actions recorded'}
