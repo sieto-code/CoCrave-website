@@ -569,11 +569,11 @@
           justify-content:flex-end;
         }
         #profilePanel,#todoPanel,#taskNotifications{
-          position:fixed!important;
-          left:12px!important;
-          right:12px!important;
-          top:76px!important;
-          width:auto!important;
+          position:absolute!important;
+          top:calc(100% + 20px)!important;
+          left:auto!important;
+          right:0!important;
+          width:min(340px,calc(100vw - 24px))!important;
           max-height:min(70vh,420px)!important;
         }
         .dialog{
@@ -601,13 +601,40 @@
         .top #signedInAs{
           display:none;
         }
+        .top{
+          display:grid;
+          grid-template-columns:minmax(0,1fr);
+          align-items:start;
+          gap:10px;
+          padding:12px;
+        }
+        .top>strong{
+          min-width:0;
+          overflow:hidden;
+          text-overflow:ellipsis;
+          white-space:nowrap;
+        }
         .top>div{
-          gap:6px!important;
+          display:grid!important;
+          grid-template-columns:repeat(2,minmax(0,1fr));
+          gap:7px!important;
           width:100%;
+          align-items:stretch!important;
         }
         .top .btn.small{
-          padding:7px 8px;
+          width:100%;
+          min-height:36px;
+          white-space:nowrap;
+        }
+        .top .btn.small{
+          padding:7px 6px;
           font-size:11px;
+        }
+        #profilePanel,#todoPanel,#taskNotifications{
+          left:0!important;
+          right:0!important;
+          width:auto!important;
+          max-height:calc(100dvh - 154px)!important;
         }
         .wrap{
           padding:16px 12px;
