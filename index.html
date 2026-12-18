@@ -179,7 +179,22 @@
         color: var(--terra);
       }
       .icon {width:1em;height:1em;display:inline-block;vertical-align:-0.125em;flex-shrink:0}
-      .menu-btn .icon {width:32px;height:32px}
+      .menu-btn .icon {width:32px;height:32px;overflow:visible}
+      .menu-line {
+        transform-box: fill-box;
+        transform-origin: center;
+        transition: transform .28s ease, opacity .18s ease;
+      }
+      .menu-btn.open .menu-line-top {
+        transform: translateY(6px) rotate(45deg);
+      }
+      .menu-btn.open .menu-line-middle {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+      .menu-btn.open .menu-line-bottom {
+        transform: translateY(-6px) rotate(-45deg);
+      }
       .ticker i .icon {width:18px;height:18px}
       .hero {
         padding: 54px 0 74px;
@@ -1459,9 +1474,21 @@
       const menuBtn = document.getElementById('menuBtn');
       const navlinks = document.getElementById('navlinks');
 
-      menuBtn.addEventListener('click', () => navlinks.classList.toggle('open'));
+      const closeMobileMenu = () => {
+        navlinks.classList.remove('open');
+        menuBtn.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded','false');
+        menuBtn.setAttribute('aria-label','Open menu');
+      };
+      menuBtn.addEventListener('click', () => {
+        const open=!navlinks.classList.contains('open');
+        navlinks.classList.toggle('open',open);
+        menuBtn.classList.toggle('open',open);
+        menuBtn.setAttribute('aria-expanded',String(open));
+        menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');
+      });
       navlinks.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => navlinks.classList.remove('open'));
+        link.addEventListener('click', closeMobileMenu);
       });
 
       document.querySelectorAll('.filter').forEach((button) => {
