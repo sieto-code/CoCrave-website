@@ -1643,19 +1643,27 @@
           return true
         })
       }
+      function savedCoverageSectorOptions(){
+        const seen=new Set();
+        return fmData.areas.filter(a=>a.type==='Sector').map(a=>String(a.name||'').trim()).filter(name=>{
+          if(!name||seen.has(name.toLowerCase()))return false;
+          seen.add(name.toLowerCase());
+          return true
+        })
+      }
       function areaTypeChanged(){
         let type=document.getElementById('areaType').value,region=document.getElementById('areaRegion'),sector=document.getElementById('areaSector');
         document.getElementById('areaRegionWrap').style.display=(type==='Sector'||type==='Territory')?'':'none';
         document.getElementById('areaSectorWrap').style.display=(type==='Sector'||type==='Territory')?'':'none';
         region.disabled=!(type==='Sector'||type==='Territory');sector.disabled=true;
         region.innerHTML='<option value="">Select a region</option>'+savedCoverageRegionOptions().map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
-        sector.innerHTML='<option value="">Select a sector</option>';
+        sector.innerHTML='<option value="">Select a sector</option>'+savedCoverageSectorOptions().map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
         if(type==='Region'||type===''){region.value='';sector.value=''}
         areaValidateForm()
       }
       function areaRegionChanged(){
         let rid=document.getElementById('areaRegion').value,sector=document.getElementById('areaSector');
-        sector.innerHTML='<option value="">Select a sector</option>'+savedCoverageRegionOptions().filter(name=>name!==rid).map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
+        sector.innerHTML='<option value="">Select a sector</option>'+savedCoverageSectorOptions().map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
         let type=document.getElementById('areaType').value;
         sector.disabled=(type!=='Sector'&&type!=='Territory')||!rid;
         areaValidateForm()
@@ -1743,8 +1751,8 @@
         if(!canManage())return alert('Only supervisors can create coverage areas.');
         areaValidateForm();
         if(document.getElementById('areaSaveBtn').disabled)return alert('Complete the required fields and select the area boundary on the map.');
-        let type=document.getElementById('areaType').value,regionName=document.getElementById('areaRegion').value,sectorName=document.getElementById('areaSector').value,g=areaGeometry,name=document.getElementById('areaName').value.trim();
-        let area={id:'a'+Date.now(),name,type,regionId:'',region:regionName,sectorId:'',sector:sectorName,state:document.getElementById('areaState').value||'',lgaPlace:document.getElementById('areaLgaPlace').value||'',lat:g.lat??'',lon:g.lon??'',radius:g.radius||(g.type==='lga'?10000:0),shape:g.type,polygon:g.points||[],lga:g.lga||''};
+        let type=document.getElementById('areaType').value,regionName=document.getElementById('areaRegion').value,region=fmData.areas.find(a=>a.name===regionName),sectorName=document.getElementById('areaSector').value,sector=fmData.areas.find(a=>a.name===sectorName&&a.type==='Sector'),g=areaGeometry,name=document.getElementById('areaName').value.trim();
+        let area={id:'a'+Date.now(),name,type,regionId:region?.id||'',region:regionName,sectorId:sector?.id||'',sector:sectorName,state:document.getElementById('areaState').value||'',lgaPlace:document.getElementById('areaLgaPlace').value||'',lat:g.lat??'',lon:g.lon??'',radius:g.radius||(g.type==='lga'?10000:0),shape:g.type,polygon:g.points||[],lga:g.lga||''};
         try{
           fmData.areas.push(area);
           fmSave();
