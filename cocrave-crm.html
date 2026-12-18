@@ -1665,7 +1665,8 @@
       }
       function areaValidateForm(){
         let type=document.getElementById('areaType').value,region=document.getElementById('areaRegion').value,sector=document.getElementById('areaSector').value;
-        let ok=!!document.getElementById('areaName').value.trim()&&!!type&&!!areaGeometry&&(type==='Region'||!!region)&&((type!=='Sector'&&type!=='Territory')||!!sector);
+        let sectorRequired=(type==='Sector'||type==='Territory')&&document.getElementById('areaSector').options.length>1;
+        let ok=!!document.getElementById('areaName').value.trim()&&!!type&&!!areaGeometry&&(type==='Region'||!!region)&&(!sectorRequired||!!sector);
         document.getElementById('areaSaveBtn').disabled=!ok
       }
       const AREA_STATE_LGAS={
