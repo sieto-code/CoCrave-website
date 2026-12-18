@@ -745,6 +745,10 @@
           background:#fbf8f3ed;
           color:var(--cocoa);
           border-bottom:1px solid var(--line);
+          overflow:visible!important;
+        }
+        body.crm-mobile-menu-open{
+          overflow:hidden;
         }
         .side .brand{
           display:flex;
@@ -772,11 +776,11 @@
         .crm-menu-btn.open .crm-menu-line-bottom{transform:translateY(-6px) rotate(-45deg)}
         .side .nav{
           display:none!important;
-          position:absolute;
+          position:fixed;
           top:77px;
           left:0;
           right:0;
-          width:100%;
+          width:100vw;
           min-width:0;
           max-height:calc(100dvh - 77px);
           overflow:auto;
@@ -784,6 +788,7 @@
           background:var(--ivory);
           border-bottom:1px solid var(--line);
           box-shadow:0 15px 28px #442b1c1a;
+          z-index:100;
         }
         .side .nav.crm-mobile-open{display:grid!important}
         .side .nav-group,.side .nav-submenu{min-width:0}
@@ -1498,8 +1503,8 @@
       });
       const crmMenuBtn=document.getElementById('crmMenuBtn');
       const crmNav=document.getElementById('nav');
-      function closeCrmMobileMenu(){crmNav.classList.remove('crm-mobile-open');crmMenuBtn.classList.remove('open');crmMenuBtn.setAttribute('aria-expanded','false');crmMenuBtn.setAttribute('aria-label','Open menu')}
-      crmMenuBtn.addEventListener('click',()=>{const open=!crmNav.classList.contains('crm-mobile-open');crmNav.classList.toggle('crm-mobile-open',open);crmMenuBtn.classList.toggle('open',open);crmMenuBtn.setAttribute('aria-expanded',String(open));crmMenuBtn.setAttribute('aria-label',open?'Close menu':'Open menu')});
+      function closeCrmMobileMenu(){crmNav.classList.remove('crm-mobile-open');crmMenuBtn.classList.remove('open');crmMenuBtn.setAttribute('aria-expanded','false');crmMenuBtn.setAttribute('aria-label','Open menu');document.body.classList.remove('crm-mobile-menu-open')}
+      crmMenuBtn.addEventListener('click',()=>{const open=!crmNav.classList.contains('crm-mobile-open');crmNav.classList.toggle('crm-mobile-open',open);crmMenuBtn.classList.toggle('open',open);crmMenuBtn.setAttribute('aria-expanded',String(open));crmMenuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');document.body.classList.toggle('crm-mobile-menu-open',open)});
       document.querySelectorAll('[data-mobile-action]').forEach(button=>button.addEventListener('click',()=>{closeCrmMobileMenu();document.getElementById(button.dataset.mobileAction)?.click()}));
       window.addEventListener('resize',()=>{if(!window.matchMedia('(max-width:1000px)').matches)closeCrmMobileMenu()});
       function renderAll() {
