@@ -1666,7 +1666,19 @@
         sector.innerHTML='<option value="">Select a sector</option>'+savedCoverageSectorOptions().map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
         let type=document.getElementById('areaType').value;
         sector.disabled=type!=='Territory'||!rid;
+        syncAreaStateFromRegion(rid);
         areaValidateForm()
+      }
+      function syncAreaStateFromRegion(regionName){
+        const stateSelect=document.getElementById('areaState');
+        if(!stateSelect||!regionName)return;
+        if(stateSelect.options.length<=1)stateSelect.innerHTML='<option value="">State</option>'+AREA_STATES.map(x=>`<option>${esc(x)}</option>`).join('');
+        const normalize=value=>String(value||'').trim().toLowerCase();
+        const region=normalize(regionName);
+        const state=AREA_STATES.find(name=>normalize(name)==='fct' ? region==='fct'||region==='abuja'||region==='federal capital territory' : normalize(name)===region || region.includes(normalize(name)));
+        if(!state)return;
+        stateSelect.value=state;
+        areaStateChanged();
       }
       function areaValidateForm(){
         let type=document.getElementById('areaType').value,region=document.getElementById('areaRegion').value,sector=document.getElementById('areaSector').value;
