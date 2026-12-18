@@ -168,17 +168,18 @@
       }
       .menu-btn {
         display: none;
-        background: white;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 10px;
-        width: 44px;
-        height: 44px;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        width: 52px;
+        height: 52px;
         align-items: center;
         justify-content: center;
+        color: var(--terra);
       }
       .icon {width:1em;height:1em;display:inline-block;vertical-align:-0.125em;flex-shrink:0}
-      .menu-btn .icon {width:22px;height:22px}
+      .menu-btn .icon {width:32px;height:32px}
       .ticker i .icon {width:18px;height:18px}
       .hero {
         padding: 54px 0 74px;
@@ -732,10 +733,17 @@
         font-size: .75rem;
       }
       @media(max-width:980px) {
+        .nav {
+          height: 78px;
+        }
+        .logo {
+          width: 175px;
+          height: 58px;
+        }
         .navlinks {
           display: none;
           position: absolute;
-          top: 85px;
+          top: 77px;
           left: 0;
           right: 0;
           background: var(--ivory);
@@ -789,14 +797,14 @@
           text-align: center;
         }
         .nav {
-          height: 74px;
+          height:78px;
         }
         .logo {
-          width: 155px;
-          height: 54px;
+          width:175px;
+          height:58px;
         }
         .navlinks {
-          top: 73px;
+          top:77px;
         }
         .hero {
           padding: 25px 0 45px;
