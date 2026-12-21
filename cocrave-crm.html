@@ -1574,7 +1574,7 @@
         document.getElementById('accountRows').innerHTML=a.map(x=>`<tr><td><b>${esc(x.name)}</b><br><small>${esc(x.address||'Address not added')}</small></td><td>${esc(x.type)}</td><td>${esc(x.owner)}<br>${esc(x.phone)}</td><td>${esc(x.territory)}</td><td><span class="pill ${x.status==='Current'?'green':'red'}">${esc(x.status)}</span></td><td>${money(x.balance)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No matching accounts</td></tr>'
       }
       function renderOrders() {
-        document.getElementById('orderRows').innerHTML=db.orders.map((o,i)=>`<tr><td>CC-${String(o.id).slice(-5)}</td><td>${esc(o.business)}</td><td>${esc(o.product)}</td><td>${o.qty}</td><td>${money(o.value)}</td><td><span class="pill">${esc(o.status)}</span></td><td><select onchange="updateOrder(${o.id},this.value)">${['Submitted','Credit/Payment Approved','Allocated','Dispatched','Delivered & Confirmed','Cancelled/Returned'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No orders yet</td></tr>'
+        document.getElementById('orderRows').innerHTML=db.orders.map((o,i)=>`<tr><td>CC-${String(o.id).slice(-5)}</td><td>${esc(o.business)}</td><td>${esc(o.product)}</td><td>${o.qty}</td><td>${money(o.value)}</td><td><span class="pill">${esc(o.status)}</span></td><td><select onchange="updateOrder(${o.id},this.value)">${['Paid','Credit','Dispatched','Delivered & Confirmed','Cancelled/Returned'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No orders yet</td></tr>'
       }
       function updateOrder(id,s) {
         let o=db.orders.find(x=>x.id===id);
@@ -1731,7 +1731,7 @@
         ['status',
         'Order status',
         'select',
-        'Submitted|Credit/Payment Approved|Allocated|Dispatched|Delivered & Confirmed|Cancelled/Returned']]],
+        'Paid|Credit|Dispatched|Delivered & Confirmed|Cancelled/Returned']]],
         visit:['Log client visit',
         [['business',
         'Business account',
