@@ -976,9 +976,9 @@
             </div>
           </section>
           <section class="section" id="sales">
-            <div class="heading"><div><span class="eyebrow">People & reporting structure</span><h1>Sales Team</h1><div class="muted">Command → Region → Sectors → Territory. Team visibility follows the reporting line.</div></div><button class="btn" id="addMemberBtn" onclick="openMemberForm()">＋ Add sales member</button></div>
+            <div class="heading"><div><span class="eyebrow">People & reporting structure</span><h1>Sales Team</h1><div class="muted">Command → Region → Sector → Territory. Team visibility follows the reporting line.</div></div><button class="btn" id="addMemberBtn" onclick="openMemberForm()">＋ Add sales member</button></div>
             <div class="cards" id="salesMetrics"></div>
-            <div class="panel"><h3>Sales Hierarchy & Team</h3><div class="toolbar"><input id="salesSearch" placeholder="Search name, email or area…" oninput="renderSalesTeam()"><select id="salesRoleFilter" onchange="renderSalesTeam()"><option value="">All levels</option><option>Command</option><option>Region</option><option>Sectors</option><option>Territory</option></select></div><div class="table-wrap"><table><thead><tr><th>Member</th><th>Level / Position</th><th>Area of responsibility</th><th>Reports to</th><th>Team size</th><th>Status</th></tr></thead><tbody id="salesTeamRows"></tbody></table></div></div>
+            <div class="panel"><h3>Sales Hierarchy & Team</h3><div class="toolbar"><input id="salesSearch" placeholder="Search name, email or area…" oninput="renderSalesTeam()"><select id="salesRoleFilter" onchange="renderSalesTeam()"><option value="">All levels</option><option>Command</option><option>Region</option><option>Sector</option><option>Territory</option></select></div><div class="table-wrap"><table><thead><tr><th>Member</th><th>Level / Position</th><th>Area of responsibility</th><th>Reports to</th><th>Team size</th><th>Status</th></tr></thead><tbody id="salesTeamRows"></tbody></table></div></div>
             <div class="panel"><h3>Team activity & reporting</h3><div class="muted" id="salesScopeNote"></div><div class="table-wrap"><table><thead><tr><th>Activity</th><th>When</th><th>Recorded by</th></tr></thead><tbody id="salesActivityRows"></tbody></table></div></div>
           </section>
           <section class="section" id="salesField">
@@ -1013,7 +1013,7 @@
             <div class="fm-pane" id="fm-points"><div class="notice">Sales members earn points for approved field contributions. Confirmed points can be redeemed for rewards.</div><div class="panel"><h3>Points ledger</h3><div class="table-wrap"><table><thead><tr><th>Member</th><th>Reliability</th><th>Provisional</th><th>Confirmed</th><th>Redeemed</th><th>Available</th><th>Reward gate</th></tr></thead><tbody id="fmPointsRows"></tbody></table></div><small class="muted">Provisional = points pending submissions would earn if approved. Confirmed = points from approved submissions. Redeemed = points spent on rewards.</small></div><div class="grid2"><div class="panel"><h3>Weekly redemptions (last 12 weeks)</h3><div id="fmRedemptionChart" class="fm-chart"></div></div><div class="panel"><h3>Recent redemptions</h3><div id="fmRedemptions" class="empty">No voucher redemptions yet.</div></div></div></div>
             <div class="panel"><div class="heading"><div><h3>Admin action history</h3><div class="muted">Every decision taken on this page: who did it, when, and what changed. Entries cannot be edited or deleted.</div></div><div class="toolbar"><select id="fmActionFilter" onchange="renderFMHistory()"><option value="">All actions</option><option>Profile changed</option><option>Submission approved</option><option>Submission flagged</option><option>Coverage area created</option><option>Location decision</option></select><button class="btn secondary" onclick="exportFMCSV('history')">Export CSV</button></div></div><div class="table-wrap"><table><thead><tr><th>Date & time</th><th>Admin</th><th>Action</th><th>Details</th></tr></thead><tbody id="fmHistoryRows"></tbody></table></div><p class="muted" id="fmHistoryCount"></p></div>
           </section>
-          <section class="section" id="salesQuiz"><div class="heading"><div><span class="eyebrow">Learning & assessment</span><h1>Sales quiz</h1><div class="muted">Complete the sales knowledge check. Supervisors can review submitted scores.</div></div></div><div class="panel"><form id="quizForm"><div class="field"><label>1. What should be captured after a field visit?</label><select required name="q1"><option value="">Choose answer</option><option value="1">Visit notes, business and location</option><option value="0">Only the representative's name</option></select></div><div class="field" style="margin-top:14px"><label>2. Who does a Sales representative report to?</label><select required name="q2"><option value="">Choose answer</option><option value="1">Business Development Executive (Sectors)</option><option value="0">Directly to CEO</option></select></div><div class="field" style="margin-top:14px"><label>3. What is the correct escalation path?</label><select required name="q3"><option value="">Choose answer</option><option value="1">Territory → Sectors → Region → Command</option><option value="0">Region → Territory → Command → Sectors</option></select></div><button class="btn" style="margin-top:18px" type="submit">Submit quiz</button></form><p id="quizResult" class="muted"></p></div><div class="panel"><h3>Quiz submissions</h3><div class="table-wrap"><table><thead><tr><th>Member</th><th>Score</th><th>Submitted</th></tr></thead><tbody id="quizRows"></tbody></table></div></div></section>
+          <section class="section" id="salesQuiz"><div class="heading"><div><span class="eyebrow">Learning & assessment</span><h1>Sales quiz</h1><div class="muted">Complete the sales knowledge check. Supervisors can review submitted scores.</div></div></div><div class="panel"><form id="quizForm"><div class="field"><label>1. What should be captured after a field visit?</label><select required name="q1"><option value="">Choose answer</option><option value="1">Visit notes, business and location</option><option value="0">Only the representative's name</option></select></div><div class="field" style="margin-top:14px"><label>2. Who does a Sales representative report to?</label><select required name="q2"><option value="">Choose answer</option><option value="1">Business Development Executive (Sector)</option><option value="0">Directly to CEO</option></select></div><div class="field" style="margin-top:14px"><label>3. What is the correct escalation path?</label><select required name="q3"><option value="">Choose answer</option><option value="1">Territory → Sector → Region → Command</option><option value="0">Region → Territory → Command → Sector</option></select></div><button class="btn" style="margin-top:18px" type="submit">Submit quiz</button></form><p id="quizResult" class="muted"></p></div><div class="panel"><h3>Quiz submissions</h3><div class="table-wrap"><table><thead><tr><th>Member</th><th>Score</th><th>Submitted</th></tr></thead><tbody id="quizRows"></tbody></table></div></div></section>
           <section class="section" id="delegate"><div class="heading"><div><span class="eyebrow">Work allocation</span><h1>Delegate task</h1><div class="muted">Assign work down the reporting structure. Notes are mandatory.</div></div></div><div class="panel"><h3>Create task</h3><form id="taskForm" class="formgrid"><div class="field"><label for="taskTitle">Task title</label><input id="taskTitle" required></div><div class="field"><label for="taskAssignee">Assign to</label><select id="taskAssignee" required></select></div><div class="field"><label for="taskDue">Due date</label><input id="taskDue" type="date" required></div><div class="field"><label for="taskPriority">Priority</label><select id="taskPriority"><option>Normal</option><option>High</option><option>Urgent</option></select></div><div class="field full"><label>Saved coverage areas <span class="muted">(optional)</span></label><div id="taskCoverageAreas" class="task-coverage-picker" aria-describedby="taskCoverageHelp"></div><small class="muted" id="taskCoverageHelp">Select every saved coverage area this member should cover for this task. This does not change their permanent coverage area.</small></div><div class="field full"><label for="taskNote">Note (mandatory)</label><textarea id="taskNote" required placeholder="Provide instructions and expected outcome…"></textarea></div><div class="field full"><button class="btn" type="submit">Assign task</button></div></form></div><div class="panel"><h3>Delegated tasks</h3><div class="table-wrap"><table><thead><tr><th>Task</th><th>Assigned to</th><th>Coverage areas</th><th>Due</th><th>Priority</th><th>Note</th><th>Status</th><th>Update</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></section>
           <section class="section" id="leads">
             <div class="heading">
@@ -1154,7 +1154,7 @@
                 Field attendance
               </h3>
               <p class="muted">
-                Representative: <b>Demo Sales Representative</b> · Territory: Sango Ota Market
+                Representative: <b id="fieldRepresentative">User</b> · Territory: Sango Ota Market
               </p>
               <div class="actions">
                 <button class="btn" id="clockIn" onclick="clock('in')">
@@ -1383,17 +1383,17 @@
       const TODO_KEY='cocraveSalesTodo_v1';
       const QUIZ_KEY='cocraveSalesQuiz_v1';
       let currentUser=null;
-      const LEVELS={Command:'C.E.O',Region:'Sales Lead',Sectors:'Business Development Executive',Territory:' Sales Representative'};
+      const LEVELS={Command:'C.E.O',Region:'Sales Lead',Sector:'Business Development Executive',Territory:' Sales Representative'};
       const stages=['New Lead',
       'Contacted / Qualified',
       'Sampling & Sensory Trial',
       'Terms & Margin Negotiation',
       'Closed-Won',
       'Closed-Lost'];
-      const products=['Fillicious Peanuts 50g',
-      'Fillicious Ripe Plantain Chips 50g',
-      'Fillicious Unripe Plantain Chips 50g',
-      'Fillicious Potato Chips 50g'];
+      const products=['Fillicious Peanuts 15g',
+      'Fillicious Ripe Plantain Chips 20g',
+      'Fillicious Unripe Plantain Chips 20g',
+      'Fillicious Potato Chips 30g'];
       const seed= {
         leads:[ {
           id:1,
@@ -1553,7 +1553,7 @@
         document.getElementById('recent').innerHTML=db.activity.length?db.activity.slice(0,6).map(a=>`<p style="margin:7px 0;border-bottom:1px solid #f1e9e2;padding-bottom:8px"><b>${esc(a.msg)}</b><br><small class="muted">${esc(a.date)}</small></p>`).join(''):'<div class="empty">No activity yet. Add a lead, account or order to get started.</div>'
       }
       function renderLeads() {
-        document.getElementById('kanban').innerHTML=stages.map(s=>`<div class="lane"><h4>${s} · ${db.leads.filter(x=>x.stage===s).length}</h4>${db.leads.filter(x=>x.stage===s).map(l=>`<div class="lead"><b>${esc(l.name)}</b><small>${esc(l.type)} · ${esc(l.territory)}</small><p style="margin:6px 0;font-size:11px">Contact: ${esc(l.contact)}<br>Est. cartons/week: ${l.volume} · Score: <b>${l.score}/100</b></p><select onchange="moveLead(${l.id},this.value)">${stages.map(t=>`<option ${t===s?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')||'<small class="muted">No prospects</small>'}</div>`).join('')
+        document.getElementById('kanban').innerHTML=stages.map(s=>`<div class="lane"><h4>${s} · ${db.leads.filter(x=>x.stage===s).length}</h4>${db.leads.filter(x=>x.stage===s).map(l=>`<div class="lead"><b>${esc(l.name)}</b><small>${esc(l.type)} · ${esc(l.territory)}</small><p style="margin:6px 0;font-size:11px">Contact: ${esc(l.contact)}<br>Est. Packs/week: ${l.volume} · Score: <b>${l.score}/100</b></p><select onchange="moveLead(${l.id},this.value)">${stages.map(t=>`<option ${t===s?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')||'<small class="muted">No prospects</small>'}</div>`).join('')
       }
       function moveLead(id,stage) {
         let l=db.leads.find(x=>x.id===id);
@@ -1644,13 +1644,13 @@
           };
           if(which==='in') {
             db.attendanceSessions.push( {
-              id:Date.now(),rep:'Demo Sales Representative',territory:'Sango Ota Market',clockIn:event,clockOut:null
+              id:Date.now(),rep:currentUser?.name||'Field representative',territory:currentUser?.area||'Sango Ota Market',clockIn:event,clockOut:null
             });
-            log('Demo representative clocked in; GPS '+coords)
+            log((currentUser?.name||'Field representative')+' clocked in; GPS '+coords)
           }
           else {
             active.clockOut=event;
-            log('Demo representative clocked out; GPS '+coords)
+            log((currentUser?.name||'Field representative')+' clocked out; GPS '+coords)
           }
           save()
         },err=> {
@@ -1681,7 +1681,7 @@
         'select',
         'Sango Ota Market|Agbara Industrial Route|Ikeja Zone|Victoria Island Supermarkets|Other'],
         ['volume',
-        'Estimated cartons per week',
+        'Estimated Packs per week',
         'number'],
         ['score',
         'Lead score (0–100)',
@@ -1723,7 +1723,7 @@
         'select',
         products.join('|')],
         ['qty',
-        'Quantity (cartons)',
+        'Quantity (Packs)',
         'number'],
         ['unit',
         'Unit price per carton (₦)',
@@ -1739,7 +1739,7 @@
         ['rep',
         'Sales representative',
         'text',
-        'Demo Sales Representative'],
+        ''],
         ['notes',
         'Visit notes',
         'textarea']]],
@@ -1854,10 +1854,28 @@
         let [title,
         fields]=specs[type];
         document.getElementById('modalTitle').textContent=title;
-        document.getElementById('formFields').innerHTML=fields.map(([id,label,kind,opts])=> {
-          let input=kind==='select'||kind==='selectAccounts'?`<select id="f_${id}" required>${(kind==='selectAccounts'?db.accounts.map(a=>a.name):opts.split('|')).map(v=>`<option>${esc(v)}</option>`).join('')}</select>`:kind==='textarea'?`<textarea id="f_${id}" required></textarea>`:`<input id="f_${id}" type="${kind}" ${kind==='number'?'min="0"':''} ${kind==='number'?'step="any"':''} ${opts&&kind!=='number'?'value="'+esc(opts)+'"':''} required>`;
-          return `<div class="field ${kind==='textarea'?'full':''}"><label for="f_${id}">${label}</label>${input}</div>`
-        }).join('');
+        if(type==='order') {
+          orderItemIndex=0;
+          document.getElementById('formFields').innerHTML=fields.map(([id,label,kind,opts])=> {
+            if(['product','qty','unit'].includes(id))return '';
+            let input=kind==='select'||kind==='selectAccounts'?`<select id="f_${id}" required>${(kind==='selectAccounts'?db.accounts.map(a=>a.name):opts.split('|')).map(v=>`<option>${esc(v)}</option>`).join('')}</select>`:`<input id="f_${id}" type="${kind}" required>`;
+            return `<div class="field ${kind==='textarea'?'full':''}"><label for="f_${id}">${label}</label>${input}</div>`
+          }).join('');
+          const businessField=document.querySelector('#formFields .field');
+          const items=document.createElement('div');
+          items.className='field full';
+          items.id='orderItems';
+          items.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px"><label style="margin:0">Fillicious SKU items</label><button type="button" class="btn secondary small" id="addOrderItem">＋ Add another item</button></div><div id="orderItemRows"></div>`;
+          businessField?.after(items);
+          document.getElementById('addOrderItem').addEventListener('click',addOrderItem);
+          addOrderItem();
+        } else {
+          document.getElementById('formFields').innerHTML=fields.map(([id,label,kind,opts])=> {
+            const effectiveOpts=id==='rep'&&opts===''?(currentUser?.name||''):opts;
+            let input=kind==='select'||kind==='selectAccounts'?`<select id="f_${id}" required>${(kind==='selectAccounts'?db.accounts.map(a=>a.name):opts.split('|')).map(v=>`<option>${esc(v)}</option>`).join('')}</select>`:kind==='textarea'?`<textarea id="f_${id}" required></textarea>`:`<input id="f_${id}" type="${kind}" ${kind==='number'?'min="0"':''} ${kind==='number'?'step="any"':''} ${effectiveOpts&&kind!=='number'?'value="'+esc(effectiveOpts)+'"':''} required>`;
+            return `<div class="field ${kind==='textarea'?'full':''}"><label for="f_${id}">${label}</label>${input}</div>`
+          }).join('');
+        }
         document.getElementById('modal').classList.add('open');
         if(type==='account') {
           const gpsBox=document.createElement('div');
@@ -1874,6 +1892,19 @@
           detectVisitGPS()
         }
       }
+      let orderItemIndex=0;
+      function addOrderItem(){
+        const index=orderItemIndex++;
+        const row=document.createElement('div');
+        row.className='order-item-row';
+        row.dataset.index=index;
+        row.style.cssText='display:grid;grid-template-columns:minmax(220px,2fr) minmax(100px,.7fr) minmax(120px,.8fr) auto;gap:8px;align-items:end;margin-top:8px';
+        row.innerHTML=`<div><label for="orderProduct_${index}">Fillicious SKU</label><select id="orderProduct_${index}" required>${products.map(product=>`<option>${esc(product)}</option>`).join('')}</select></div><div><label for="orderQty_${index}">Quantity (Packs)</label><input id="orderQty_${index}" type="number" min="0" step="any" required></div><div><label for="orderUnit_${index}">Unit price per carton (₦)</label><input id="orderUnit_${index}" type="number" min="0" step="any" required></div><button type="button" class="btn secondary small remove-order-item" aria-label="Remove item">Remove</button>`;
+        document.getElementById('orderItemRows').appendChild(row);
+        row.querySelector('.remove-order-item').addEventListener('click',()=>{
+          if(document.querySelectorAll('.order-item-row').length>1)row.remove();
+        });
+      }
       function closeModal() {
         document.getElementById('modal').classList.remove('open')
       }
@@ -1882,7 +1913,10 @@
         let data= {
           id:Date.now()
         };
-        specs[current][1].forEach(([id])=>data[id]=document.getElementById('f_'+id).value);
+        specs[current][1].forEach(([id])=>{
+          const field=document.getElementById('f_'+id);
+          if(field)data[id]=field.value;
+        });
         if(current==='lead') {
           data.volume=+data.volume;
           data.score=Math.max(0,Math.min(100,+data.score));
@@ -1902,10 +1936,19 @@
           log('Business account added'+(data.latitude?' with GPS location':' without GPS location')+': '+data.name)
         }
         if(current==='order') {
-          data.qty=+data.qty;
-          data.value=data.qty*Number(data.unit);
-          delete data.unit;
-          db.orders.push(data);
+          document.querySelectorAll('.order-item-row').forEach((row,index)=>{
+            const rowIndex=row.dataset.index;
+            const qty=+document.getElementById('orderQty_'+rowIndex).value;
+            const unit=Number(document.getElementById('orderUnit_'+rowIndex).value);
+            db.orders.push({
+              id:Date.now()+index,
+              business:data.business,
+              product:document.getElementById('orderProduct_'+rowIndex).value,
+              qty,
+              value:qty*unit,
+              status:data.status
+            });
+          });
           log('Order created for '+data.business)
         }
         if(current==='visit') {
@@ -2216,11 +2259,11 @@
       const userName=id=>readUsers().find(u=>u.id===id)?.name||'Unassigned';
       function descendants(id){const users=readUsers(),out=[];let frontier=[id];while(frontier.length){let next=users.filter(u=>frontier.includes(u.managerId));out.push(...next);frontier=next.map(u=>u.id)}return out.map(u=>u.id)}
       function visibleUserIds(){if(!currentUser)return[];let ids=currentUser.role==='Command'?readUsers().map(u=>u.id):descendants(currentUser.id);return [...new Set([currentUser.id,...ids])]}
-      function canManage(){return currentUser&&['Command','Region','Sectors'].includes(currentUser.role)}
+      function canManage(){return currentUser&&['Command','Region','Sector'].includes(currentUser.role)}
       function canAssignTo(u){if(!currentUser||!u||u.id===currentUser.id)return false;if(currentUser.role==='Command')return true;return descendants(currentUser.id).includes(u.id)}
       function showAuth(mode='login'){document.getElementById('authScreen').style.display='grid';document.getElementById('crmLayout').style.display='none';document.getElementById('loginForm').hidden=mode!=='login';document.getElementById('signupForm').hidden=mode!=='signup'}
       const SALES_REP_PAGES=['overview','leads','accounts','orders','field','feedback','tickets'];
-      function enterCRM(u){currentUser=u;document.getElementById('authScreen').style.display='none';document.getElementById('crmLayout').style.display='grid';document.getElementById('signedInAs').textContent=u.name+' · '+LEVELS[u.role];applyRoleAccess();renderSalesAll();renderFieldMonitor();renderTaskNotifications();renderTodoPanel();renderProfilePanel();const firstPage=u.role==='Territory'?'overview':'sales';const first=document.querySelector('.nav button[data-page="'+firstPage+'"]');if(first)first.click()}
+      function enterCRM(u){currentUser=u;document.getElementById('authScreen').style.display='none';document.getElementById('crmLayout').style.display='grid';document.getElementById('signedInAs').textContent=u.name+' · '+LEVELS[u.role];const fieldRepresentative=document.getElementById('fieldRepresentative');if(fieldRepresentative)fieldRepresentative.textContent=u.name;applyRoleAccess();renderSalesAll();renderFieldMonitor();renderTaskNotifications();renderTodoPanel();renderProfilePanel();const firstPage=u.role==='Territory'?'overview':'sales';const first=document.querySelector('.nav button[data-page="'+firstPage+'"]');if(first)first.click()}
       function renderProfilePanel(){
         if(!currentUser)return;
         const positions=Object.keys(LEVELS);
@@ -2237,6 +2280,7 @@
           writeUsers(users);
           currentUser=saved;
           document.getElementById('signedInAs').textContent=saved.name+' · '+LEVELS[saved.role];
+          document.getElementById('fieldRepresentative').textContent=saved.name;
           applyRoleAccess();renderSalesAll();renderFieldMonitor();renderTaskNotifications();renderTodoPanel();
           document.getElementById('profilePanel').style.display='none';
         };
@@ -2284,8 +2328,8 @@
       function closeTaskDialog(){document.getElementById('taskDialog').classList.remove('open')}
       function openTaskDialog(id){const task=readTasks().find(t=>t.id===id);if(!task||!currentUser||![task.assigneeId,task.assignerId].includes(currentUser.id))return;const isAssignee=task.assigneeId===currentUser.id;const areas=taskCoverageAreas(task);document.getElementById('taskDialogTitle').textContent=task.title||'Task details';document.getElementById('taskDialogContent').innerHTML=`<div class="field" style="margin-bottom:14px"><label>Assigned by</label><div>${esc(userName(task.assignerId))}</div></div><div class="formgrid"><div class="field"><label>Due date</label><div>${esc(task.due||'No due date')}</div></div><div class="field"><label>Priority</label><div>${esc(task.priority||'Normal')}</div></div></div><div class="field" style="margin-top:14px"><label>Instructions</label><div>${esc(task.note||'No additional instructions.')}</div></div><div class="field" style="margin-top:14px"><label>Saved coverage areas for this task</label>${areas.length?`<ul class="task-area-list">${areas.map(a=>`<li><b>${esc(a.name)}</b><br><small class="muted">${esc(a.type||'Coverage area')}${a.state?' · '+esc(a.state):''}</small></li>`).join('')}</ul>`:'<div class="muted">No saved coverage areas were assigned to this task.</div>'}</div><div class="field" style="margin-top:14px"><label>Status</label>${isAssignee?`<select onchange="updateTask('${task.id}',this.value);openTaskDialog('${task.id}')"><option ${task.status==='Assigned'?'selected':''}>Assigned</option><option ${task.status==='In progress'?'selected':''}>In progress</option><option ${task.status==='Completed'?'selected':''}>Completed</option></select><div style="margin-top:8px"><span class="pill ${taskStatusClass(task.status)}">${esc(task.status)}</span></div>`:`<div><span class="pill ${taskStatusClass(task.status)}">${esc(task.status)}</span></div>`}</div>`;document.getElementById('taskNotifications').style.display='none';document.getElementById('taskNotificationBtn').setAttribute('aria-expanded','false');document.getElementById('taskDialog').classList.add('open')}
       function renderQuiz(){let ids=visibleUserIds();document.getElementById('quizRows').innerHTML=readQuiz().filter(x=>ids.includes(x.userId)).map(x=>`<tr><td>${esc(x.name)}</td><td>${x.score}/3</td><td>${esc(x.date)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">No quiz submissions yet.</td></tr>'}
-      function openMemberForm(){if(!canManage())return alert('Only supervisors can add members.');let users=readUsers();let roles=currentUser.role==='Command'?['Region','Sectors','Territory']:currentUser.role==='Region'?['Sectors','Territory']:['Territory'];let role=prompt('Member level: '+roles.join(', '),roles[0]);if(!roles.includes(role))return;let name=prompt('Full name:');if(!name)return;let email=prompt('Email address:');if(!email)return;let area=prompt('Area / region / sector / territory:')||'';let password=prompt('Temporary password (minimum 6 characters):');if(!password||password.length<6)return alert('Password must be at least 6 characters.');let u={id:'u'+Date.now(),name,email,password,role,area,managerId:currentUser.id};users.push(u);writeUsers(users);log('Sales team member added: '+name);save();renderSalesAll();}
-      function editMember(id){let users=readUsers(),u=users.find(x=>x.id===id);if(!u||!canManage())return;let roles=currentUser.role==='Command'?['Region','Sectors','Territory']:currentUser.role==='Region'?['Sectors','Territory']:['Territory'];let role=prompt('Set level ('+roles.join(', ')+')',u.role);if(!roles.includes(role))return;let area=prompt('Area of responsibility',u.area||'')??u.area;u.role=role;u.area=area;writeUsers(users);renderSalesAll();}
+      function openMemberForm(){if(!canManage())return alert('Only supervisors can add members.');let users=readUsers();let roles=currentUser.role==='Command'?['Region','Sector','Territory']:currentUser.role==='Region'?['Sector','Territory']:['Territory'];let role=prompt('Member level: '+roles.join(', '),roles[0]);if(!roles.includes(role))return;let name=prompt('Full name:');if(!name)return;let email=prompt('Email address:');if(!email)return;let area=prompt('Area / region / sector / territory:')||'';let password=prompt('Temporary password (minimum 6 characters):');if(!password||password.length<6)return alert('Password must be at least 6 characters.');let u={id:'u'+Date.now(),name,email,password,role,area,managerId:currentUser.id};users.push(u);writeUsers(users);log('Sales team member added: '+name);save();renderSalesAll();}
+      function editMember(id){let users=readUsers(),u=users.find(x=>x.id===id);if(!u||!canManage())return;let roles=currentUser.role==='Command'?['Region','Sector','Territory']:currentUser.role==='Region'?['Sector','Territory']:['Territory'];let role=prompt('Set level ('+roles.join(', ')+')',u.role);if(!roles.includes(role))return;let area=prompt('Area of responsibility',u.area||'')??u.area;u.role=role;u.area=area;writeUsers(users);renderSalesAll();}
       function removeMember(id){
         if(!currentUser||!canManage())return alert('Only supervisors can remove sales members.');
         if(id===currentUser.id)return alert('You cannot remove your own account.');
