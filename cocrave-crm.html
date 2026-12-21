@@ -2307,6 +2307,30 @@
       document.getElementById('todoBtn').onclick=()=>{const panel=document.getElementById('todoPanel'),open=panel.style.display==='none';panel.style.display=open?'block':'none';document.getElementById('todoBtn').setAttribute('aria-expanded',String(open));document.getElementById('profilePanel').style.display='none';if(open){renderTodoPanel();document.getElementById('taskNotifications').style.display='none'}};
       document.getElementById('taskNotificationBtn').onclick=()=>{const panel=document.getElementById('taskNotifications'),open=panel.style.display==='none';panel.style.display=open?'block':'none';document.getElementById('taskNotificationBtn').setAttribute('aria-expanded',String(open));document.getElementById('todoPanel').style.display='none';document.getElementById('profilePanel').style.display='none';if(open&&currentUser){const notifications=readTaskNotifications();notifications.forEach(n=>{if(n.userId===currentUser.id)n.read=true});writeTaskNotifications(notifications);renderTaskNotifications();panel.style.display='block'}};
       document.getElementById('taskDialog').addEventListener('click',e=>{if(e.target.id==='taskDialog')closeTaskDialog()});
+      document.addEventListener('click',e=>{
+        const popoverPanels=[
+          document.getElementById('profilePanel'),
+          document.getElementById('todoPanel'),
+          document.getElementById('taskNotifications')
+        ];
+        const popoverTriggers=[
+          document.getElementById('editProfileBtn'),
+          document.getElementById('todoBtn'),
+          document.getElementById('taskNotificationBtn')
+        ];
+        popoverPanels.forEach((panel,index)=>{
+          if(panel&&panel.style.display==='block'&&!panel.contains(e.target)&&!popoverTriggers[index]?.contains(e.target)&&!popoverTriggers.includes(e.target)){
+            panel.style.display='none';
+            popoverTriggers[index]?.setAttribute('aria-expanded','false');
+          }
+        });
+        const salesSubmenu=document.getElementById('salesSubmenu');
+        const salesToggle=document.getElementById('salesToggle');
+        if(salesSubmenu&&!salesSubmenu.hidden&&!salesSubmenu.contains(e.target)&&e.target!==salesToggle&&!salesToggle?.contains(e.target)){
+          salesSubmenu.hidden=true;
+          salesToggle?.setAttribute('aria-expanded','false');
+        }
+      });
       document.getElementById('salesToggle').onclick=()=>{let el=document.getElementById('salesSubmenu');el.hidden=!el.hidden;document.getElementById('salesToggle').setAttribute('aria-expanded',String(!el.hidden))};
       document.getElementById('taskForm').addEventListener('submit',e=>{e.preventDefault();let assigneeId=document.getElementById('taskAssignee').value,note=document.getElementById('taskNote').value.trim();if(!assigneeId||!note)return alert('Select a team member and provide the mandatory note.');let coverageAreas=Array.from(document.querySelectorAll('input[name="taskCoverageArea"]:checked')).map(input=>fmData.areas.find(area=>area.id===input.value)).filter(Boolean).map(area=>({id:area.id,name:area.name,type:area.type||'',state:area.state||''}));let task={id:'t'+Date.now(),title:document.getElementById('taskTitle').value,assigneeId,assignerId:currentUser.id,due:document.getElementById('taskDue').value,priority:document.getElementById('taskPriority').value,note,coverageAreas,status:'Assigned'};let tasks=readTasks();tasks.unshift(task);writeTasks(tasks);let notifications=readTaskNotifications();notifications.unshift({id:'n'+Date.now(),taskId:task.id,userId:assigneeId,message:task.title,date:date(),read:false});writeTaskNotifications(notifications);log('Task delegated to '+userName(assigneeId)+(coverageAreas.length?' with '+coverageAreas.length+' coverage area'+(coverageAreas.length===1?'':'s'):''));e.target.reset();renderTasks();renderTaskNotifications();});
       document.getElementById('quizForm').addEventListener('submit',e=>{e.preventDefault();let fd=new FormData(e.target),score=['q1','q2','q3'].reduce((n,k)=>n+(fd.get(k)==='1'?1:0),0),q=readQuiz();q.unshift({userId:currentUser.id,name:currentUser.name,score,date:date()});writeQuiz(q);document.getElementById('quizResult').textContent='You scored '+score+' out of 3.';renderQuiz();});
