@@ -1409,7 +1409,7 @@
                 </div>
               </div>
               <p class="form-note">
-                Preview only. Connect this form to the production enquiry system before launch.
+                Submitted enquiries are automatically recorded as support tickets in this browser's mini-CRM.
               </p>
               <button class="btn btn-primary" type="submit">Submit <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <div class="success" id="contactSuccess">
@@ -1510,7 +1510,45 @@
 
       previewSubmit('pollForm', 'pollSuccess');
       previewSubmit('talentForm', 'talentSuccess');
-      previewSubmit('contactForm', 'contactSuccess');
+      document.getElementById('contactForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const name=document.getElementById('contactName').value.trim();
+        const email=document.getElementById('contactEmail').value.trim();
+        const type=document.getElementById('contactType').value;
+        const message=document.getElementById('contactMessage').value.trim();
+        const crmKey='cocraveMiniCRM_v1';
+        let crm;
+        try {
+          crm=JSON.parse(localStorage.getItem(crmKey)||'null');
+        } catch (error) {
+          console.error('Could not read CRM data:', error);
+          crm=null;
+        }
+        if (!crm || typeof crm !== 'object') {
+          crm={tickets:[],activity:[]};
+        }
+        if (!Array.isArray(crm.tickets))crm.tickets=[];
+        if (!Array.isArray(crm.activity))crm.activity=[];
+        const timestamp=new Date();
+        const ticket={
+          id:Date.now(),
+          business:name,
+          issue:`${type}: ${message}\nFrom: ${name}${email?' <'+email+'>':''}`,
+          priority:type==='Place an order'?'High':'Normal',
+          team:type==='Supplier partnership'?'Procurement':type==='Careers'?'Human Resources':'Customer Care',
+          status:'Open',
+          source:'Website enquiry',
+          enquiryType:type,
+          email,
+          createdAt:timestamp.toISOString()
+        };
+        crm.tickets.unshift(ticket);
+        crm.activity.unshift({msg:`Website enquiry ticket created: ${type} — ${name}`,date:timestamp.toLocaleString(),userId:null});
+        crm.activity=crm.activity.slice(0,12);
+        localStorage.setItem(crmKey,JSON.stringify(crm));
+        document.getElementById('contactSuccess').style.display='block';
+        event.currentTarget.reset();
+      });
       document.getElementById('year').textContent = new Date().getFullYear();
     </script>
   </body>

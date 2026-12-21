@@ -1581,6 +1581,9 @@
         activity:[]
       };
       let db=JSON.parse(localStorage.getItem(KEY)||'null')||seed;
+      Object.keys(seed).forEach(key=>{
+        if(db[key]===undefined||db[key]===null)db[key]=seed[key];
+      });
       db.attendanceSessions=db.attendanceSessions||[];
       if(db.attendance?.in&&!db.attendanceSessions.length) {
         db.attendanceSessions.push( {
