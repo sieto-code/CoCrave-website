@@ -885,7 +885,7 @@
           </button>
           <div class="mobile-account-actions" aria-label="Account actions">
             <button type="button" data-mobile-action="editProfileBtn">Edit profile</button>
-            <button type="button" data-mobile-action="todoBtn">To do list</button>
+            <button type="button" data-mobile-action="todoBtn">Reminder</button>
             <button type="button" data-mobile-action="taskNotificationBtn">Tasks</button>
             <button type="button" data-mobile-action="logoutBtn">Sign out</button>
           </div>
@@ -976,7 +976,7 @@
             </div>
           </section>
           <section class="section" id="sales">
-            <div class="heading"><div><span class="eyebrow">People & reporting structure</span><h1>Dashboard</h1><div class="muted">Command → Region → Sectors → Territory. Team visibility follows the reporting line.</div></div><button class="btn" id="addMemberBtn" onclick="openMemberForm()">＋ Add sales member</button></div>
+            <div class="heading"><div><span class="eyebrow">People & reporting structure</span><h1>Sales Team</h1><div class="muted">Command → Region → Sectors → Territory. Team visibility follows the reporting line.</div></div><button class="btn" id="addMemberBtn" onclick="openMemberForm()">＋ Add sales member</button></div>
             <div class="cards" id="salesMetrics"></div>
             <div class="panel"><h3>Sales Hierarchy & Team</h3><div class="toolbar"><input id="salesSearch" placeholder="Search name, email or area…" oninput="renderSalesTeam()"><select id="salesRoleFilter" onchange="renderSalesTeam()"><option value="">All levels</option><option>Command</option><option>Region</option><option>Sectors</option><option>Territory</option></select></div><div class="table-wrap"><table><thead><tr><th>Member</th><th>Level / Position</th><th>Area of responsibility</th><th>Reports to</th><th>Team size</th><th>Status</th></tr></thead><tbody id="salesTeamRows"></tbody></table></div></div>
             <div class="panel"><h3>Team activity & reporting</h3><div class="muted" id="salesScopeNote"></div><div class="table-wrap"><table><thead><tr><th>Activity</th><th>When</th><th>Recorded by</th></tr></thead><tbody id="salesActivityRows"></tbody></table></div></div>
@@ -985,7 +985,7 @@
             <div class="heading"><div><span class="eyebrow">Sales execution & oversight</span><h1>Field monitoring</h1><div class="muted">Sales roster, attendance, submissions, location checks, coverage and performance. All times are Lagos time (WAT).</div></div><div class="toolbar"><select id="fmState"><option value="">All states / areas</option></select><button class="btn secondary" onclick="renderFieldMonitor()">Refresh</button></div></div>
             <div class="fm-rules"><span>Location match within <b>50 m</b></span><span>Phone accuracy <b>±15 m</b> or better</span><span>Sales members reach active status at <b>70% reliability after 10 submissions</b></span><span>Nearby-business alerts within <b>250 m</b></span><span id="fmUpdated">Updated just now</span></div>
             <div class="cards" id="fmMetrics"></div><div class="actions" style="margin:0 0 14px"><button class="btn" onclick="fmAddSubmission()">＋ Add field submission</button></div>
-            <div class="fm-tabs" id="fmTabs"><button class="active" data-fm="roster">Sales members</button><button data-fm="review">Review queue</button><button data-fm="attendance">Attendance & map</button><button data-fm="production">Production</button><button data-fm="audit">Location audit</button><button data-fm="areas">Coverage areas</button><button data-fm="points">Points & payouts</button></div>
+            <div class="fm-tabs" id="fmTabs"><button class="active" data-fm="roster">Sales members</button><button data-fm="review">Review queue</button><button data-fm="attendance">Attendance & map</button><button data-fm="production">Dashboard</button><button data-fm="audit">Location audit</button><button data-fm="areas">Coverage areas</button><button data-fm="points">Points & payouts</button></div>
             <div class="fm-pane active" id="fm-roster"><div class="panel"><div class="fm-filter-pills" id="fmRosterFilters"><button class="active" data-filter="all">All</button><button data-filter="in">Clocked in</button><button data-filter="out">Clocked out</button><button data-filter="active">Active field</button><button data-filter="suspended">Suspended</button><button data-filter="unassigned">No area yet</button></div><div class="toolbar"><input id="fmSearch" placeholder="Name, email, phone or area" oninput="renderFMRoster()"><select id="fmAreaFilter" onchange="renderFMRoster()"><option value="">All areas</option></select><select id="fmPerPage" onchange="renderFMRoster()"><option>10</option><option selected>25</option><option>50</option><option>100</option></select><button class="btn secondary" onclick="exportFMCSV('roster')">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Sales member</th><th>Coverage area</th><th>Status</th><th>Uploads</th><th>Verified</th><th>Reliability</th><th>1st-time pass</th><th>Points</th><th>Last 7 days</th><th>Action</th></tr></thead><tbody id="fmRosterRows"></tbody></table></div><p class="muted" id="fmRosterFoot"></p><small class="muted">Reliability = approved submissions ÷ total submissions × 100, less 5 points per price anomaly. Members qualify for active field status after 10 submissions and 70% reliability.</small></div></div>
             <div class="fm-pane" id="fm-review"><div class="panel"><div class="fm-filter-pills" id="fmReviewFilters"><button class="active" data-filter="Waiting for review">Waiting for review</button><button data-filter="Price outside usual range">Price outside usual range</button><button data-filter="Flagged">Flagged</button><button data-filter="Approved">Approved</button><button data-filter="Rejected">Rejected</button><button data-filter="Everything">Everything</button></div><p class="muted">New field submissions are held here until a supervisor reviews them. Approving confirms the submission and awards points; flagging marks a price or location anomaly for review.</p><div class="toolbar"><select id="fmReviewType"><option value="">All types</option><option>New listing</option><option>Price log</option><option>Verification</option></select><button class="btn secondary" onclick="exportFMCSV('review')">Export CSV</button></div><div class="actions"><button class="btn small" onclick="bulkReview('Approved')">Approve selected</button><button class="btn secondary small" onclick="bulkReview('Flagged')">Flag selected</button></div><div class="table-wrap"><table><thead><tr><th><input type="checkbox" id="fmSelectAll" onchange="document.querySelectorAll('.fm-check').forEach(x=>x.checked=this.checked)"></th><th>Date</th><th>Member</th><th>Type</th><th>Business / item</th><th>Area</th><th>Location match</th><th>Price</th><th>Status</th><th>Decision</th></tr></thead><tbody id="fmReviewRows"></tbody></table></div></div></div>
             <div class="fm-pane" id="fm-attendance"><div class="attendance-filters"><div class="field"><label>FROM (WAT)</label><input type="date" id="fmFrom"></div><div class="field"><label>DAYS</label><select id="fmDays"><option value="1" selected>1 day</option><option value="7">7 days</option><option value="30">30 days</option><option value="90">90 days</option></select></div><div class="field"><label>COVERAGE AREA</label><select id="fmAttendanceArea"><option value="">All areas</option></select></div><label class="attendance-check"><input type="checkbox" id="fmOutOnly"> Out of coverage only</label><button class="attendance-refresh" onclick="renderFMAttendance()">Refresh</button><div class="attendance-load-error" id="fmAttendanceError" role="status">Couldn't load who is on shift.</div></div><div class="attendance-grid"><div class="attendance-card map-card"><div class="attendance-card-head"><h3>On shift now (<span id="fmOnShift">0</span>)</h3><div class="attendance-legend"><span><i class="dot in"></i>In their area</span><span><i class="dot out"></i>Out of coverage</span><span><i class="dot assigned"></i>Assigned area</span></div></div><div id="fmMap" class="fm-map"><iframe title="Coverage map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=2.65%2C6.35%2C4.0%2C6.85&layer=mapnik"></iframe></div><p class="attendance-footnote">Nobody is clocked in right now. Pins appear when contributors clock in from their dashboard.</p></div><div class="attendance-card shift-card"><div class="attendance-card-head"><h3>Shift log</h3><span id="fmShiftSummary" class="shift-summary">0 shifts · 0m · 0 out of coverage</span></div><div class="shift-empty" id="fmShiftEmpty">No shifts for this period.</div><div class="table-wrap attendance-table-wrap"><table><thead><tr><th>Member</th><th>Clock in</th><th>Clock out</th><th>Duration</th><th>Area check</th></tr></thead><tbody id="fmShiftRows"></tbody></table></div><p class="shift-explainer">Clock-in is checked against the contributor's assigned area. Out-of-area clock-ins are saved and flagged, not blocked. “From centre” is the distance from the area's centre at clock-in. Precise positions are reduced to about 1 km after 90 days.</p></div></div></div>
@@ -2018,34 +2018,50 @@
           return true
         })
       }
+      function savedCoverageSectorOptionsForState(state){
+        const normalized=String(state||'').trim().toLowerCase();
+        if(!normalized)return [];
+        const seen=new Set();
+        return fmData.areas.filter(a=>a.type==='Sector'&&String(a.state||'').trim().toLowerCase()===normalized).map(a=>String(a.name||'').trim()).filter(name=>{
+          if(!name||seen.has(name.toLowerCase()))return false;
+          seen.add(name.toLowerCase());
+          return true
+        })
+      }
       function areaTypeChanged(){
         let type=document.getElementById('areaType').value,region=document.getElementById('areaRegion'),sector=document.getElementById('areaSector');
         document.getElementById('areaRegionWrap').style.display=(type==='Sector'||type==='Territory')?'':'none';
         document.getElementById('areaSectorWrap').style.display=type==='Territory'?'':'none';
         region.disabled=!(type==='Sector'||type==='Territory');sector.disabled=true;
         region.innerHTML='<option value="">Select a region</option>'+savedCoverageRegionOptions().map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
-        sector.innerHTML='<option value="">Select a sector</option>'+savedCoverageSectorOptions().map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
+        sector.innerHTML='<option value="">Select a sector</option>';
         if(type==='Region'||type===''){region.value='';sector.value=''}
         areaValidateForm()
       }
       function areaRegionChanged(){
         let rid=document.getElementById('areaRegion').value,sector=document.getElementById('areaSector');
-        sector.innerHTML='<option value="">Select a sector</option>'+savedCoverageSectorOptions().map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
         let type=document.getElementById('areaType').value;
-        sector.disabled=type!=='Territory'||!rid;
-        syncAreaStateFromRegion(rid);
+        const regionArea=fmData.areas.find(a=>a.type==='Region'&&a.name===rid);
+        const matchedState=syncAreaStateFromRegion(rid)||String(regionArea?.state||'').trim();
+        const state=String(regionArea?.state||matchedState||document.getElementById('areaState')?.value||'').trim();
+        const sectorOptions=savedCoverageSectorOptionsForState(state);
+        sector.innerHTML='<option value="">Select a sector</option>'+sectorOptions.map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join('');
+        sector.disabled=type!=='Territory'||!rid||sectorOptions.length===0;
         areaValidateForm()
       }
       function syncAreaStateFromRegion(regionName){
         const stateSelect=document.getElementById('areaState');
-        if(!stateSelect||!regionName)return;
+        if(!stateSelect||!regionName)return '';
         if(stateSelect.options.length<=1)stateSelect.innerHTML='<option value="">State</option>'+AREA_STATES.map(x=>`<option>${esc(x)}</option>`).join('');
+        const regionArea=fmData.areas.find(a=>a.type==='Region'&&a.name===regionName);
+        if(regionArea?.state){stateSelect.value=regionArea.state;areaStateChanged();return regionArea.state}
         const normalize=value=>String(value||'').trim().toLowerCase();
         const region=normalize(regionName);
         const state=AREA_STATES.find(name=>normalize(name)==='fct' ? region==='fct'||region==='abuja'||region==='federal capital territory' : normalize(name)===region || region.includes(normalize(name)));
-        if(!state)return;
+        if(!state)return '';
         stateSelect.value=state;
         areaStateChanged();
+        return state;
       }
       function areaValidateForm(){
         let type=document.getElementById('areaType').value,region=document.getElementById('areaRegion').value,sector=document.getElementById('areaSector').value;
