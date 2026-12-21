@@ -419,6 +419,105 @@
         margin: 0;
         font-size: 20px;
       }
+      #modal.order-modal .dialog {
+        width: min(860px, 100%);
+      }
+      #modal.order-modal #recordForm {
+        display: grid;
+        gap: 16px;
+      }
+      .order-modal-layout {
+        display: grid;
+        gap: 14px;
+      }
+      .order-section {
+        border: 1px solid #eadfd6;
+        border-radius: 12px;
+        padding: 16px;
+        background: #fff;
+      }
+      .order-section-head,
+      .order-items-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .order-section-head h3,
+      .order-items-head h3 {
+        margin: 0;
+        font-size: 14px;
+      }
+      .order-section-head p,
+      .order-items-head p {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .order-details-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 12px;
+      }
+      #orderItemRows {
+        display: grid;
+        gap: 10px;
+      }
+      .order-item-row {
+        display: grid;
+        grid-template-columns: minmax(220px, 2fr) minmax(105px, .7fr) minmax(145px, .9fr) 38px;
+        gap: 10px;
+        align-items: end;
+        padding: 12px;
+        border: 1px solid #eadfd6;
+        border-radius: 10px;
+        background: #fffaf7;
+      }
+      .order-item-row .order-item-number {
+        grid-column: 1/-1;
+        color: var(--terra);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+      .order-item-row .field {
+        gap: 6px;
+      }
+      .order-remove {
+        width: 38px;
+        height: 38px;
+        border: 1px solid #decfc3;
+        border-radius: 8px;
+        background: #fff;
+        color: #9b4738;
+        cursor: pointer;
+        font-size: 17px;
+      }
+      .order-remove:disabled {
+        opacity: .35;
+        cursor: not-allowed;
+      }
+      .order-summary {
+        display: flex;
+        justify-content: flex-end;
+        gap: 22px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #eadfd6;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .order-summary strong {
+        color: var(--cocoa);
+        font-size: 14px;
+      }
+      #modal.order-modal #recordForm > .actions {
+        justify-content: flex-end;
+        margin: 0 !important;
+        padding-top: 2px;
+      }
       .close {
         border: 0;
         background: #f2e9e1;
@@ -495,6 +594,20 @@
       @media(max-width:560px) {
         .cards {
           grid-template-columns: 1fr 1fr;
+        }
+        .order-details-grid,
+        .order-item-row {
+          grid-template-columns: 1fr;
+        }
+        .order-item-row .order-item-number {
+          grid-column: 1;
+        }
+        .order-remove {
+          width: 100%;
+        }
+        .order-summary {
+          justify-content: space-between;
+          gap: 10px;
         }
         .metric {
           padding: 12px;
@@ -1854,19 +1967,28 @@
         let [title,
         fields]=specs[type];
         document.getElementById('modalTitle').textContent=title;
+        document.getElementById('modal').classList.toggle('order-modal',type==='order');
         if(type==='order') {
           orderItemIndex=0;
-          document.getElementById('formFields').innerHTML=fields.map(([id,label,kind,opts])=> {
-            if(['product','qty','unit'].includes(id))return '';
-            let input=kind==='select'||kind==='selectAccounts'?`<select id="f_${id}" required>${(kind==='selectAccounts'?db.accounts.map(a=>a.name):opts.split('|')).map(v=>`<option>${esc(v)}</option>`).join('')}</select>`:`<input id="f_${id}" type="${kind}" required>`;
-            return `<div class="field ${kind==='textarea'?'full':''}"><label for="f_${id}">${label}</label>${input}</div>`
-          }).join('');
-          const businessField=document.querySelector('#formFields .field');
-          const items=document.createElement('div');
-          items.className='field full';
-          items.id='orderItems';
-          items.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px"><label style="margin:0">Fillicious SKU items</label><button type="button" class="btn secondary small" id="addOrderItem">＋ Add another item</button></div><div id="orderItemRows"></div>`;
-          businessField?.after(items);
+          const businessField=fields.find(([id])=>id==='business');
+          const statusField=fields.find(([id])=>id==='status');
+          const businessOptions=db.accounts.map(a=>a.name).map(v=>`<option>${esc(v)}</option>`).join('');
+          const statusOptions=statusField[3].split('|').map(v=>`<option>${esc(v)}</option>`).join('');
+          document.getElementById('formFields').innerHTML=`
+            <div class="order-modal-layout">
+              <section class="order-section">
+                <div class="order-section-head"><div><h3>Order details</h3><p>Choose the customer and current order status.</p></div></div>
+                <div class="order-details-grid">
+                  <div class="field"><label for="f_business">${businessField[1]}</label><select id="f_business" required>${businessOptions}</select></div>
+                  <div class="field"><label for="f_status">${statusField[1]}</label><select id="f_status" required>${statusOptions}</select></div>
+                </div>
+              </section>
+              <section class="order-section">
+                <div class="order-items-head"><div><h3>Fillicious SKU items</h3><p>Add one or more products to this order.</p></div><button type="button" class="btn secondary small" id="addOrderItem">＋ Add item</button></div>
+                <div id="orderItemRows"></div>
+                <div class="order-summary"><span><span id="orderItemCount">0</span> item(s)</span><span>Total <strong id="orderTotal">₦0</strong></span></div>
+              </section>
+            </div>`;
           document.getElementById('addOrderItem').addEventListener('click',addOrderItem);
           addOrderItem();
         } else {
@@ -1898,15 +2020,32 @@
         const row=document.createElement('div');
         row.className='order-item-row';
         row.dataset.index=index;
-        row.style.cssText='display:grid;grid-template-columns:minmax(220px,2fr) minmax(100px,.7fr) minmax(120px,.8fr) auto;gap:8px;align-items:end;margin-top:8px';
-        row.innerHTML=`<div><label for="orderProduct_${index}">Fillicious SKU</label><select id="orderProduct_${index}" required>${products.map(product=>`<option>${esc(product)}</option>`).join('')}</select></div><div><label for="orderQty_${index}">Quantity (Packs)</label><input id="orderQty_${index}" type="number" min="0" step="any" required></div><div><label for="orderUnit_${index}">Unit price per carton (₦)</label><input id="orderUnit_${index}" type="number" min="0" step="any" required></div><button type="button" class="btn secondary small remove-order-item" aria-label="Remove item">Remove</button>`;
+        row.innerHTML=`<div class="order-item-number">Item ${index+1}</div><div class="field"><label for="orderProduct_${index}">Fillicious SKU</label><select id="orderProduct_${index}" required>${products.map(product=>`<option>${esc(product)}</option>`).join('')}</select></div><div class="field"><label for="orderQty_${index}">Quantity (packs)</label><input id="orderQty_${index}" type="number" min="1" step="1" required></div><div class="field"><label for="orderUnit_${index}">Unit price / carton (₦)</label><input id="orderUnit_${index}" type="number" min="0" step="any" required></div><button type="button" class="order-remove remove-order-item" aria-label="Remove item" title="Remove item">×</button>`;
         document.getElementById('orderItemRows').appendChild(row);
-        row.querySelector('.remove-order-item').addEventListener('click',()=>{
-          if(document.querySelectorAll('.order-item-row').length>1)row.remove();
-        });
+        row.querySelectorAll('input').forEach(input=>input.addEventListener('input',updateOrderSummary));
+        row.querySelector('.remove-order-item').addEventListener('click',()=>{if(document.querySelectorAll('.order-item-row').length>1){row.remove();renumberOrderItems();updateOrderSummary()}});
+        renumberOrderItems();
+        updateOrderSummary();
+      }
+      function renumberOrderItems(){
+        document.querySelectorAll('.order-item-row').forEach((row,index)=>row.querySelector('.order-item-number').textContent='Item '+(index+1));
+        document.querySelectorAll('.remove-order-item').forEach(button=>button.disabled=document.querySelectorAll('.order-item-row').length===1);
+      }
+      function updateOrderSummary(){
+        const rows=Array.from(document.querySelectorAll('.order-item-row'));
+        const total=rows.reduce((sum,row)=>{
+          const index=row.dataset.index;
+          const qty=Number(document.getElementById('orderQty_'+index)?.value||0);
+          const unit=Number(document.getElementById('orderUnit_'+index)?.value||0);
+          return sum+(qty*unit);
+        },0);
+        const count=document.getElementById('orderItemCount');
+        const totalElement=document.getElementById('orderTotal');
+        if(count)count.textContent=rows.length;
+        if(totalElement)totalElement.textContent=money(total);
       }
       function closeModal() {
-        document.getElementById('modal').classList.remove('open')
+        document.getElementById('modal').classList.remove('open','order-modal')
       }
       document.getElementById('recordForm').addEventListener('submit',e=> {
         e.preventDefault();
