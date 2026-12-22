@@ -1402,6 +1402,9 @@
                   <label for="contactEmail">Email *</label><input id="contactEmail" type="email" required>
                 </div>
                 <div class="field full">
+                  <label for="contactPhone">Phone number</label><input id="contactPhone" type="tel">
+                </div>
+                <div class="field full">
                   <label for="contactType">Enquiry type</label><select id="contactType"><option>General enquiry</option><option>Wholesale / retail</option><option>Supplier partnership</option><option>Consumer care</option><option>Careers</option><option>Place an order</option></select>
                 </div>
                 <div class="field full">
@@ -1514,6 +1517,7 @@
         event.preventDefault();
         const name=document.getElementById('contactName').value.trim();
         const email=document.getElementById('contactEmail').value.trim();
+        const phone=document.getElementById('contactPhone').value.trim();
         const type=document.getElementById('contactType').value;
         const message=document.getElementById('contactMessage').value.trim();
         const crmKey='cocraveMiniCRM_v1';
@@ -1533,13 +1537,14 @@
         const ticket={
           id:Date.now(),
           business:name,
-          issue:`${type}: ${message}\nFrom: ${name}${email?' <'+email+'>':''}`,
+          issue:`${type}: ${message}\nFrom: ${name}${email?' <'+email+'>':''}${phone?' · Phone: '+phone:''}`,
           priority:type==='Place an order'?'High':'Normal',
           team:type==='Supplier partnership'?'Procurement':type==='Careers'?'Human Resources':'Customer Care',
           status:'Open',
           source:'Website enquiry',
           enquiryType:type,
           email,
+          phone,
           createdAt:timestamp.toISOString()
         };
         crm.tickets.unshift(ticket);
