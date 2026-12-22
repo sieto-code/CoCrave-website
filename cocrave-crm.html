@@ -79,6 +79,11 @@
         color: #d7c7bd;
         font-weight: 600;
       }
+      #supportTicketsNav {
+        display: flex;
+        align-items: center;
+        width: 100%;
+      }
       .nav button.active,.nav button:hover {
         background: #ffffff16;
         color: white;
@@ -998,8 +1003,8 @@
           <button data-page="feedback">
             <span class="nav-desktop-icon" aria-hidden="true">✳ &nbsp;</span><svg class="nav-mobile-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Product feedback
           </button>
-          <button data-page="tickets">
-            ◷ &nbsp; Support tickets
+          <button data-page="tickets" id="supportTicketsNav">
+            ◷ &nbsp; Support tickets <span id="supportTicketCount" class="pill red" aria-label="Open support ticket count" style="margin-left:auto">0</span>
           </button>
           <div class="mobile-account-actions" aria-label="Account actions">
             <button type="button" data-mobile-action="editProfileBtn">Edit profile</button>
@@ -1585,6 +1590,19 @@
         if(db[key]===undefined||db[key]===null)db[key]=seed[key];
       });
       db.attendanceSessions=db.attendanceSessions||[];
+      window.addEventListener('storage',event=>{
+        if(event.key!==KEY||!event.newValue)return;
+        try{
+          const updated=JSON.parse(event.newValue);
+          if(updated&&typeof updated==='object'){
+            db=updated;
+            Object.keys(seed).forEach(key=>{
+              if(db[key]===undefined||db[key]===null)db[key]=seed[key];
+            });
+            renderAll();
+          }
+        }catch(error){console.error('Could not refresh CRM data:',error)}
+      });
       if(db.attendance?.in&&!db.attendanceSessions.length) {
         db.attendanceSessions.push( {
           id:Date.now(),rep:'Demo  Sales Representative',territory:'Sango Ota Market',clockIn: {
@@ -1715,6 +1733,13 @@
       }
       function renderTickets() {
         document.getElementById('ticketRows').innerHTML=db.tickets.map(t=>`<tr><td>QA-${String(t.id).slice(-5)}</td><td>${esc(t.business)}</td><td>${esc(t.issue)}</td><td><span class="pill ${['High','Critical'].includes(t.priority)?'red':''}">${esc(t.priority)}</span></td><td>${esc(t.team)}</td><td><select onchange="ticketStatus(${t.id},this.value)">${['Open','In Progress','Resolved'].map(s=>`<option ${t.status===s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No support tickets</td></tr>'
+        const openCount=db.tickets.filter(ticket=>ticket.status!=='Resolved').length;
+        const badge=document.getElementById('supportTicketCount');
+        if(badge){
+          badge.textContent=openCount;
+          badge.style.display=openCount?'inline-flex':'none';
+          badge.setAttribute('aria-label',`${openCount} open support ticket${openCount===1?'':'s'}`);
+        }
       }
       function ticketStatus(id,s) {
         db.tickets.find(t=>t.id===id).status=s;
