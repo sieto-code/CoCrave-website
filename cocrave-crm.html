@@ -1801,6 +1801,7 @@
         document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page));
         document.getElementById('topTitle').textContent=b.textContent.trim().replace(/^\S+\s*/, '');
         if(b.dataset.page==='overview'&&currentUser)renderOverview();
+        if(b.dataset.page==='accounts'&&currentUser)renderAccounts();
         if(b.dataset.page==='allLeads'&&currentUser)renderAllLeads()
         if(b.dataset.page==='salesField'&&currentUser)renderFieldMonitor()
         if(b.dataset.page==='delegate'&&currentUser)renderTasks()
@@ -1916,7 +1917,10 @@
       function renderAccounts() {
         let q=(document.getElementById('accountSearch')?.value||'').toLowerCase(),
         t=document.getElementById('accountType')?.value||'';
-        let a=db.accounts.filter(x=>(currentUser?.role!=='Customer'||x.userId===currentUser.id)&&(!t||x.type===t)&&[x.name,x.owner,x.phone].join(' ').toLowerCase().includes(q));
+        let a=db.accounts.filter(x=>{
+          const ownedByCustomer=currentUser?.role==='Customer'&&[x.userId,x.createdBy,x.ownerUserId].includes(currentUser.id);
+          return (currentUser?.role!=='Customer'||ownedByCustomer)&&(!t||x.type===t)&&[x.name,x.owner,x.phone].join(' ').toLowerCase().includes(q);
+        });
         document.getElementById('accountRows').innerHTML=a.map(x=>`<tr><td><b>${esc(x.name)}</b><br><small>${esc(x.address||'Address not added')}</small></td><td>${esc(x.type)}</td><td>${esc(x.owner)}<br>${esc(x.phone)}</td><td>${esc(x.territory)}</td><td><span class="pill ${x.status==='Current'?'green':'red'}">${esc(x.status)}</span></td><td>${money(x.balance)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No matching accounts</td></tr>'
       }
       function renderOrders() {
@@ -2309,6 +2313,8 @@
           data.balance=0;
           data.status='Current';
           data.userId=currentUser?.id||null;
+          data.createdBy=currentUser?.id||null;
+          data.ownerUserId=currentUser?.id||null;
           data.latitude=document.getElementById('f_latitude')?.value||'';
           data.longitude=document.getElementById('f_longitude')?.value||'';
           data.gpsAccuracy=document.getElementById('f_accuracy')?.value||'';
@@ -2869,7 +2875,7 @@
       document.getElementById('quizForm').addEventListener('submit',e=>{e.preventDefault();let fd=new FormData(e.target),score=['q1','q2','q3'].reduce((n,k)=>n+(fd.get(k)==='1'?1:0),0),q=readQuiz();q.unshift({userId:currentUser.id,name:currentUser.name,score,date:date()});writeQuiz(q);document.getElementById('quizResult').textContent='You scored '+score+' out of 3.';renderQuiz();});
       // Attach identity to new CRM activity and field records.
       const originalLog=log;log=function(msg){originalLog(msg);if(db.activity[0])db.activity[0].userId=currentUser?.id||null};
-      const originalSubmit=document.getElementById('recordForm');originalSubmit.addEventListener('submit',()=>{setTimeout(()=>{let collection=current==='lead'?'leads':current==='account'?'accounts':current==='order'?'orders':current==='visit'?'visits':current==='feedback'?'feedback':'tickets';let arr=db[collection];if(arr?.length)arr[arr.length-1].userId=currentUser?.id||null;storageSet(KEY,JSON.stringify(db));renderSalesAll()},0)});
+      const originalSubmit=document.getElementById('recordForm');originalSubmit.addEventListener('submit',()=>{setTimeout(()=>{let collection=current==='lead'?'leads':current==='account'?'accounts':current==='order'?'orders':current==='visit'?'visits':current==='feedback'?'feedback':'tickets';let arr=db[collection];if(arr?.length){const record=arr[arr.length-1];record.userId=currentUser?.id||null;if(collection==='accounts'){record.createdBy=currentUser?.id||null;record.ownerUserId=currentUser?.id||null}}storageSet(KEY,JSON.stringify(db));renderSalesAll();if(collection==='accounts')renderAccounts()},0)});
       const originalClock=clock;clock=function(which){originalClock(which);setTimeout(()=>{let a=activeAttendance();if(a){a.userId=currentUser?.id||null;a.rep=currentUser?.name||a.rep;a.territory=currentUser?.area||a.territory;storageSet(KEY,JSON.stringify(db));renderSalesAll()}},100)};
       // Render CRM data only after readUsers/writeUsers and all dependent helpers exist.
       try{renderAll()}catch(err){console.error('Initial CRM rendering failed:',err)}
