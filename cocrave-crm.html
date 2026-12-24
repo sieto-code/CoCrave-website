@@ -1047,6 +1047,13 @@
       .inline-move-leads{display:grid;grid-template-columns:minmax(260px,1fr) minmax(150px,180px) auto auto;align-items:center;gap:10px;width:100%;}
       .inline-move-leads>span{min-width:0;}
       .inline-move-leads select{width:100%;min-width:0;max-width:180px;height:40px;min-height:40px;box-sizing:border-box;border-radius:14px;font-size:15px;padding-left:12px;padding-right:28px;}
+      .inline-move-leads select option[value="__unassigned__"]{font-size:12px;}
+      .lead-view-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+      .lead-view-toggle{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px}
+      .lead-view-toggle button{border:0;background:transparent;color:var(--cocoa);padding:7px 12px;border-radius:7px;font-weight:700}
+      .lead-view-toggle button.active{background:#fff;box-shadow:0 1px 5px #442b1c1f}
+      .lead-board{display:grid;grid-template-columns:repeat(6,minmax(180px,1fr));gap:10px;overflow:auto;padding-bottom:8px}
+      .lead-board .lane{min-width:180px}
       .inline-move-leads button{height:40px;min-height:40px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border-radius:10px;line-height:1;font-size:12px;}
       .inline-move-leads .inline-move-confirm{background:var(--brand,#B85F45);color:#fff;border:1px solid var(--brand,#B85F45);font-weight:700;white-space:nowrap;}
       .inline-move-leads .inline-move-cancel{background:#EBC9AA;color:#49372B;border:1px solid #DDB895;white-space:nowrap;transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease;}
@@ -1239,18 +1246,22 @@
                   Move prospects through the six commercial stages.
                 </div>
               </div>
-              <button class="btn" onclick="openModal('lead')">
-                ＋ Add lead
-              </button>
+              <div class="lead-view-actions">
+                <div class="lead-view-toggle" aria-label="Lead pipeline view">
+                  <button type="button" data-pipeline-view="table">Table</button>
+                  <button type="button" class="active" data-pipeline-view="board">Board</button>
+                </div>
+                <button class="btn" onclick="openModal('lead')">＋ Add lead</button>
+              </div>
             </div>
             <div class="notice">
               Lead scoring is a manual preview score (0–100). The PRD's automated scoring requires connected territory, volume and engagement data.
             </div>
-            <div class="kanban" id="kanban">
-            </div>
+            <div class="table-wrap" id="pipelineTableView" style="display:none"></div>
+            <div class="kanban" id="kanban"></div>
           </section>
           <section class="section" id="allLeads">
-            <div class="heading"><div><span class="eyebrow">Prospect management</span><h1>All leads</h1><div class="muted">Search, filter and review every prospect in your reporting scope.</div></div><button class="btn" onclick="openModal('lead')">＋ Add lead</button></div>
+            <div class="heading"><div><span class="eyebrow">Prospect management</span><h1>All leads</h1><div class="muted">Search, filter and review every prospect in your reporting scope.</div></div><div class="lead-view-actions"><div class="lead-view-toggle" aria-label="All leads view"><button type="button" class="active" data-allleads-view="table">Table</button><button type="button" data-allleads-view="board">Board</button></div><button class="btn" onclick="openModal('lead')">＋ Add lead</button></div></div>
             <div class="panel all-leads-panel">
               <div class="all-leads-filter-panel">
                 <input id="allLeadsSearch" type="search" placeholder="Search name, business, phone, email, area…" aria-label="Search all leads">
@@ -1263,7 +1274,8 @@
               <div class="all-leads-quick-filters">
                 <button type="button" class="btn secondary" data-lead-quick="due">Follow-up due</button><button type="button" class="btn secondary" data-lead-quick="notContacted">Not contacted</button><button type="button" class="btn secondary" data-lead-quick="hot">Hot only</button><button type="button" class="btn secondary" data-lead-quick="unassigned">Unassigned</button>
               </div>
-              <div class="table-wrap all-leads-table"><table><thead><tr><th>Lead</th><th>Score</th><th>Status</th><th>Source</th><th>Interest</th><th>Owner</th><th>Follow-up</th><th>Received</th></tr></thead><tbody id="allLeadsRows"></tbody></table></div>
+              <div class="table-wrap all-leads-table" id="allLeadsTableView"><table><thead><tr><th>Lead</th><th>Score</th><th>Status</th><th>Source</th><th>Interest</th><th>Owner</th><th>Follow-up</th><th>Received</th></tr></thead><tbody id="allLeadsRows"></tbody></table></div>
+              <div class="lead-board" id="allLeadsBoardView" style="display:none"></div>
               <p class="muted" id="allLeadsCount" style="margin:12px 0 0"></p>
             </div>
           </section>
@@ -1860,8 +1872,19 @@
         document.getElementById('recent').innerHTML=recent.length?recent.slice(0,6).map(a=>`<p style="margin:7px 0;border-bottom:1px solid #f1e9e2;padding-bottom:8px"><b>${esc(a.msg)}</b><br><small class="muted">${esc(a.date)}</small></p>`).join(''):'<div class="empty">No recent activity.</div>'
       }
       function renderLeads() {
-        document.getElementById('kanban').innerHTML=stages.map(s=>`<div class="lane"><h4>${s} · ${db.leads.filter(x=>x.stage===s).length}</h4>${db.leads.filter(x=>x.stage===s).map(l=>`<div class="lead"><b>${esc(l.name)}</b><small>${esc(l.type)} · ${esc(l.territory)}</small><p style="margin:6px 0;font-size:11px">Contact: ${esc(l.contact)}<br>Est. Packs/week: ${l.volume} · Score: <b>${l.score}/100</b></p><select onchange="moveLead(${l.id},this.value)">${stages.map(t=>`<option ${t===s?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')||'<small class="muted">No prospects</small>'}</div>`).join('')
+        document.getElementById('kanban').innerHTML=stages.map(s=>`<div class="lane" ondragover="event.preventDefault()" ondrop="dropLead(event,'${esc(s)}')"><h4>${s} · ${db.leads.filter(x=>x.stage===s).length}</h4>${db.leads.filter(x=>x.stage===s).map(l=>`<div class="lead" draggable="true" ondragstart="dragLead(event,'${l.id}')"><b>${esc(l.name)}</b><small>${esc(l.type)} · ${esc(l.territory)}</small><p style="margin:6px 0;font-size:11px">Contact: ${esc(l.contact)}<br>Est. Packs/week: ${l.volume} · Score: <b>${l.score}/100</b></p><select onchange="moveLead(${l.id},this.value)">${stages.map(t=>`<option ${t===s?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')||'<small class="muted">No prospects</small>'}</div>`).join('');
+        document.getElementById('pipelineTableView').innerHTML=`<table><thead><tr><th>Lead</th><th>Stage</th><th>Type</th><th>Territory</th><th>Score</th><th>Contact</th></tr></thead><tbody>${db.leads.map(l=>`<tr><td><b>${esc(l.name)}</b></td><td>${esc(l.stage||'New Lead')}</td><td>${esc(l.type||'—')}</td><td>${esc(l.territory||'—')}</td><td>${Number(l.score)||0}/100</td><td>${esc(l.contact||l.phone||'—')}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No leads yet.</td></tr>'}</tbody></table>`;
       }
+      function dragLead(event,id){event.dataTransfer.setData('text/plain',String(id));}
+      function dropLead(event,stage){event.preventDefault();const id=event.dataTransfer.getData('text/plain');if(id){moveLead(id,stage);renderLeads();}}
+      window.dragLead=dragLead;window.dropLead=dropLead;
+      let pipelineView='board';
+      document.querySelectorAll('[data-pipeline-view]').forEach(button=>button.addEventListener('click',()=>{
+        pipelineView=button.dataset.pipelineView;
+        document.querySelectorAll('[data-pipeline-view]').forEach(b=>b.classList.toggle('active',b===button));
+        document.getElementById('kanban').style.display=pipelineView==='board'?'grid':'none';
+        document.getElementById('pipelineTableView').style.display=pipelineView==='table?'block':'none';
+      }));
       let allLeadsQuickFilter='';
       function leadStatus(l) {
         const map={'New Lead':'New','Contacted':'Contacted','Qualified':'Qualified','Proposal Sent':'Proposal / Quote','Closed-Won':'Won','Closed-Lost':'Lost'};
@@ -1897,9 +1920,21 @@
         rows.sort((a,b)=>sort==='oldest'?(Number(a.id)||0)-(Number(b.id)||0):sort==='scoreHigh'?(Number(b.score)||0)-(Number(a.score)||0):sort==='followup'?String(a.followUpDate||'9999').localeCompare(String(b.followUpDate||'9999')):sort==='updated'?(Number(b.updatedAt||b.id)||0)-(Number(a.updatedAt||a.id)||0):(Number(b.id)||0)-(Number(a.id)||0));
         const body=document.getElementById('allLeadsRows');
         if(body)body.innerHTML=rows.map(l=>{const st=leadStatus(l),sc=Number(l.score)||0,src=l.source||'Added manually',interest=leadRating(l),ownerName=l.owner||'Unassigned',follow=l.followUpDate?new Date(l.followUpDate).toLocaleDateString('en-NG'):'—';return `<tr><td><b>${esc(l.name||'—')}</b><br><small class="muted">${esc(l.contact||l.phone||'')}</small></td><td>${sc}/100</td><td><span class="pill">${esc(st)}</span></td><td>${esc(src)}</td><td>${interest==='hot'?'Hot':interest==='warm'?'Warm':'Cold'}</td><td>${esc(ownerName)}</td><td>${esc(follow)}</td><td>${l.id?esc(new Date(Number(l.id)).toLocaleDateString('en-NG')):'—'}</td></tr>`}).join('')||'<tr><td colspan="8" class="empty">No leads yet. Website enquiries and businesses registered by the sales team will land here.</td></tr>';
+        const board=document.getElementById('allLeadsBoardView');
+        if(board)board.innerHTML=stages.map(stage=>{
+          const stageLeads=rows.filter(l=> (l.stage||stages[0])===stage);
+          return `<div class="lane"><h4>${esc(stage)} · ${stageLeads.length}</h4>${stageLeads.map(l=>`<div class="lead"><b>${esc(l.name||'—')}</b><small>${esc(l.owner||'Unassigned')} · ${esc(l.source||'Added manually')}</small><p style="margin:6px 0;font-size:11px">Score: <b>${Number(l.score)||0}/100</b><br>${esc(l.contact||l.phone||'No contact')}</p></div>`).join('')||'<small class="muted">Empty</small>'}</div>`;
+        }).join('');
         const count=document.getElementById('allLeadsCount');if(count)count.textContent=`Showing ${rows.length} of ${db.leads.length} leads`;
         document.querySelectorAll('[data-lead-quick]').forEach(b=>b.classList.toggle('active',b.dataset.leadQuick===allLeadsQuickFilter));
       }
+      let allLeadsView='table';
+      document.querySelectorAll('[data-allleads-view]').forEach(button=>button.addEventListener('click',()=>{
+        allLeadsView=button.dataset.allleadsView;
+        document.querySelectorAll('[data-allleads-view]').forEach(b=>b.classList.toggle('active',b===button));
+        document.getElementById('allLeadsTableView').style.display=allLeadsView==='table'? 'block':'none';
+        document.getElementById('allLeadsBoardView').style.display=allLeadsView==='board'? 'grid':'none';
+      }));
       ['allLeadsSearch','allLeadsStatus','allLeadsRating','allLeadsSource','allLeadsOwner','allLeadsSort'].forEach(id=>document.getElementById(id)?.addEventListener(id==='allLeadsSearch'?'input':'change',renderAllLeads));
       document.querySelectorAll('[data-lead-quick]').forEach(b=>b.addEventListener('click',()=>{allLeadsQuickFilter=allLeadsQuickFilter===b.dataset.leadQuick?'':b.dataset.leadQuick;renderAllLeads()}));
       function moveLead(id,stage) {
