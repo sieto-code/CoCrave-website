@@ -323,15 +323,28 @@
         padding: 18px 0;
         overflow: hidden;
       }
-      .ticker .wrap {
+      .ticker-track {
         display: flex;
-        justify-content: space-between;
+        width: max-content;
+        animation: ticker-marquee 24s linear infinite;
+      }
+      .ticker-group {
+        display: flex;
+        align-items: center;
         gap: 22px;
-        flex-wrap: wrap;
+        flex-shrink: 0;
+        padding-right: 22px;
         font-size: .78rem;
         letter-spacing: .1em;
         text-transform: uppercase;
         font-weight: 700;
+      }
+      @keyframes ticker-marquee {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ticker-track { animation: none; }
       }
       .ticker i {
         font-style: normal;
@@ -863,9 +876,6 @@
           left: 15px;
           bottom: 18px;
         }
-        .ticker .wrap {
-          justify-content: center;
-        }
         .pillars {
           grid-template-columns: 1fr;
         }
@@ -974,9 +984,22 @@
           </div>
         </div>
       </section>
-      <div class="ticker">
-        <div class="wrap">
-          <span><i><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i> Thoughtful sourcing</span><span><i><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i> Everyday convenience</span><span><i><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i> Customer-led ideas</span><span><i><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i> Proudly Nigerian</span>
+      <div class="ticker" aria-label="CoCrave products and qualities">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span><i><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i> Peanuts</span>
+            <span><i><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i> Ripe plantain</span>
+            <span><i><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i> Unripe plantain</span>
+            <span><i><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i> Potato chips</span>
+            <span>Fresh</span><span>Crispy</span><span>Convenient</span>
+          </div>
+          <div class="ticker-group" aria-hidden="true">
+            <span><i><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i> Peanuts</span>
+            <span><i><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i> Ripe plantain</span>
+            <span><i><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i> Unripe plantain</span>
+            <span><i><svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i> Potato chips</span>
+            <span>Fresh</span><span>Crispy</span><span>Convenient</span>
+          </div>
         </div>
       </div>
       <section class="section" id="about">
@@ -1161,7 +1184,7 @@
               <label class="poll-interest"><input type="checkbox" id="earlySamplesInterest" name="earlySamplesInterest"> I'm interested in early samples or preordering when new flavors launch.</label>
               <button class="btn btn-primary" type="submit">Submit interest <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <div class="success" id="pollSuccess" style="flex-basis:100%">
-                Thank you — your preference has been recorded in this browser preview.
+                Thank you — your preference has been received.
               </div>
             </form>
           </div>
