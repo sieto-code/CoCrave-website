@@ -1886,7 +1886,7 @@
         pipelineView=button.dataset.pipelineView;
         document.querySelectorAll('[data-pipeline-view]').forEach(b=>b.classList.toggle('active',b===button));
         document.getElementById('kanban').style.display=pipelineView==='board'?'grid':'none';
-        document.getElementById('pipelineTableView').style.display=pipelineView==='table?'block':'none';
+        document.getElementById('pipelineTableView').style.display=pipelineView==='table'?'block':'none';
       }));
       let allLeadsQuickFilter='';
       function leadStatus(l) {
