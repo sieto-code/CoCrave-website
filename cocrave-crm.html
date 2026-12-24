@@ -1662,10 +1662,13 @@
         error.textContent='';
         const email=document.getElementById('loginEmail').value.trim().toLowerCase();
         const password=document.getElementById('loginPassword').value;
-        const user=readUsers().find(x=>(x.email||'').trim().toLowerCase()===email&&x.password===password);
-        if(!user){error.textContent='Email or password is incorrect. Check your details or create an account.';return}
+        const users=readUsers();
+        const account=users.find(x=>(x.email||'').trim().toLowerCase()===email);
+        if(!account){error.textContent='No account was found for this email on this browser/device. Create an account or use the email used when signing up.';return}
+        if(account.password!==password){error.textContent='The password does not match this account. Check it and try again.';return}
+        const user=account;
         if(user.suspended){error.textContent='This account has been suspended. Please contact your CRM administrator.';return}
-        try{enterCRM(user)}catch(err){error.textContent=err.message||'Unable to sign in. Please refresh and try again.'}
+        try{enterCRM(user)}catch(err){console.error('Login handoff failed:',err);error.textContent=err.message||'Unable to open the CRM after login. Please refresh and try again.'}
       });
       // Storage access can throw in restricted file://, private-browsing or embedded-browser contexts.
       // Keep the app usable for the current tab even when persistent browser storage is unavailable.
