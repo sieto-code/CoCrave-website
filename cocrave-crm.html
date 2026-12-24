@@ -1123,14 +1123,14 @@
                   A snapshot of your leads, customers, orders and field execution.
                 </div>
               </div>
-              <button class="btn" onclick="openModal('lead')">
+              <button class="btn" id="overviewAddLeadBtn" onclick="openModal('lead')">
                 ＋ Add new lead
               </button>
             </div>
             <div class="cards" id="metrics">
             </div>
             <div class="grid2">
-              <div class="panel">
+              <div class="panel" id="overviewPipelinePanel">
                 <h3>
                   Lead pipeline
                 </h3>
@@ -1800,6 +1800,7 @@
         document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));
         document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.page));
         document.getElementById('topTitle').textContent=b.textContent.trim().replace(/^\S+\s*/, '');
+        if(b.dataset.page==='overview'&&currentUser)renderOverview();
         if(b.dataset.page==='allLeads'&&currentUser)renderAllLeads()
         if(b.dataset.page==='salesField'&&currentUser)renderFieldMonitor()
         if(b.dataset.page==='delegate'&&currentUser)renderTasks()
@@ -1842,12 +1843,20 @@
         ['Open tickets',
         db.tickets.filter(x=>x.status!=='Resolved').length,
         'Needs attention']];
+        if(currentUser?.role==='Customer'){
+          m=m.filter(x=>!['Open leads','Business accounts','Open tickets'].includes(x[0]));
+        }
         document.getElementById('metrics').innerHTML=m.map(x=>`<div class="card metric"><span>${x[0]}</span><strong>${x[1]}</strong><small>${x[2]}</small></div>`).join('');
+        const pipelinePanel=document.getElementById('overviewPipelinePanel');
+        if(pipelinePanel)pipelinePanel.style.display=currentUser?.role==='Customer'?'none':'';
+        const overviewAddLead=document.getElementById('overviewAddLeadBtn');
+        if(overviewAddLead)overviewAddLead.style.display=currentUser?.role==='Customer'?'none':'';
         document.getElementById('pipelineBars').innerHTML=stages.map(s=> {
           let n=db.leads.filter(x=>x.stage===s).length,p=db.leads.length?100*n/db.leads.length:0;
           return `<div class="barrow"><span>${s}</span><div class="track"><div class="fill" style="width:${p}%"></div></div><b>${n}</b></div>`
         }).join('');
-        document.getElementById('recent').innerHTML=db.activity.length?db.activity.slice(0,6).map(a=>`<p style="margin:7px 0;border-bottom:1px solid #f1e9e2;padding-bottom:8px"><b>${esc(a.msg)}</b><br><small class="muted">${esc(a.date)}</small></p>`).join(''):'<div class="empty">No activity yet. Add a lead, account or order to get started.</div>'
+        const recent=db.activity.filter(a=>currentUser?.role!=='Customer'||a.userId===currentUser.id);
+        document.getElementById('recent').innerHTML=recent.length?recent.slice(0,6).map(a=>`<p style="margin:7px 0;border-bottom:1px solid #f1e9e2;padding-bottom:8px"><b>${esc(a.msg)}</b><br><small class="muted">${esc(a.date)}</small></p>`).join(''):'<div class="empty">No recent activity.</div>'
       }
       function renderLeads() {
         document.getElementById('kanban').innerHTML=stages.map(s=>`<div class="lane"><h4>${s} · ${db.leads.filter(x=>x.stage===s).length}</h4>${db.leads.filter(x=>x.stage===s).map(l=>`<div class="lead"><b>${esc(l.name)}</b><small>${esc(l.type)} · ${esc(l.territory)}</small><p style="margin:6px 0;font-size:11px">Contact: ${esc(l.contact)}<br>Est. Packs/week: ${l.volume} · Score: <b>${l.score}/100</b></p><select onchange="moveLead(${l.id},this.value)">${stages.map(t=>`<option ${t===s?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')||'<small class="muted">No prospects</small>'}</div>`).join('')
@@ -1907,7 +1916,7 @@
       function renderAccounts() {
         let q=(document.getElementById('accountSearch')?.value||'').toLowerCase(),
         t=document.getElementById('accountType')?.value||'';
-        let a=db.accounts.filter(x=>(!t||x.type===t)&&[x.name,x.owner,x.phone].join(' ').toLowerCase().includes(q));
+        let a=db.accounts.filter(x=>(currentUser?.role!=='Customer'||x.userId===currentUser.id)&&(!t||x.type===t)&&[x.name,x.owner,x.phone].join(' ').toLowerCase().includes(q));
         document.getElementById('accountRows').innerHTML=a.map(x=>`<tr><td><b>${esc(x.name)}</b><br><small>${esc(x.address||'Address not added')}</small></td><td>${esc(x.type)}</td><td>${esc(x.owner)}<br>${esc(x.phone)}</td><td>${esc(x.territory)}</td><td><span class="pill ${x.status==='Current'?'green':'red'}">${esc(x.status)}</span></td><td>${money(x.balance)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No matching accounts</td></tr>'
       }
       function renderOrders() {
@@ -2299,6 +2308,7 @@
         if(current==='account') {
           data.balance=0;
           data.status='Current';
+          data.userId=currentUser?.id||null;
           data.latitude=document.getElementById('f_latitude')?.value||'';
           data.longitude=document.getElementById('f_longitude')?.value||'';
           data.gpsAccuracy=document.getElementById('f_accuracy')?.value||'';
