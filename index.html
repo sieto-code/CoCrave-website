@@ -562,6 +562,22 @@
         border-radius: 12px;
         background: white;
       }
+      .poll-interest {
+        flex-basis: 100%;
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: .86rem;
+        line-height: 1.4;
+      }
+      .poll-interest input {
+        margin-top: 3px;
+      }
+      .product-meta .btn {
+        padding: 7px 12px;
+        font-size: .75rem;
+        text-decoration: none;
+      }
       .quality-grid {
         display: grid;
         grid-template-columns: .8fr 1.2fr;
@@ -1043,7 +1059,7 @@
                   Ripe plantain slices prepared to deliver a familiar sweet note with a crisp finish.
                 </p>
                 <div class="product-meta">
-                  <span>Fillicious range</span><span>Ready to enjoy</span>
+                  <span>Fillicious range</span><a class="btn btn-primary" href="#stockists">Find it</a>
                 </div>
               </div>
             </article>
@@ -1060,7 +1076,7 @@
                   Thinly sliced unripe plantain, fried for a crisp, savoury everyday snack.
                 </p>
                 <div class="product-meta">
-                  <span>Fillicious range</span><span>Ready to enjoy</span>
+                  <span>Fillicious range</span><a class="btn btn-primary" href="#stockists">Find it</a>
                 </div>
               </div>
             </article>
@@ -1077,7 +1093,7 @@
                   Familiar potato slices prepared for a golden crunch and convenient snacking.
                 </p>
                 <div class="product-meta">
-                  <span>Fillicious range</span><span>Ready to enjoy</span>
+                  <span>Fillicious range</span><a class="btn btn-primary" href="#stockists">Find it</a>
                 </div>
               </div>
             </article>
@@ -1141,7 +1157,9 @@
               </p>
             </div>
             <form class="poll-form" id="pollForm">
-              <select id="pollChoice" required><option value="">Choose a product idea</option><option>Nutrient-Enriched Pap</option><option>Coconut Chips</option><option>Plantain Flour Swallow</option></select><button class="btn btn-primary" type="submit">Submit interest <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <select id="pollChoice" required><option value="">Choose a product idea</option><option>Nutrient-Enriched Pap</option><option>Coconut Chips</option><option>Plantain Flour Swallow</option></select>
+              <label class="poll-interest"><input type="checkbox" id="earlySamplesInterest" name="earlySamplesInterest"> I'm interested in early samples or preordering when new flavors launch.</label>
+              <button class="btn btn-primary" type="submit">Submit interest <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <div class="success" id="pollSuccess" style="flex-basis:100%">
                 Thank you — your preference has been recorded in this browser preview.
               </div>
