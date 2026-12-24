@@ -2688,14 +2688,14 @@
         // A successful in-memory write is enough to complete signup in this tab.
         return true;
       };
-      const readTasks=()=>JSON.parse(localStorage.getItem(TASK_KEY)||'[]');
-      const writeTasks=t=>localStorage.setItem(TASK_KEY,JSON.stringify(t));
-      const readTaskNotifications=()=>{try{let n=JSON.parse(localStorage.getItem(TASK_NOTIFICATION_KEY)||'[]');return Array.isArray(n)?n:[]}catch(err){console.error('Could not read task notifications:',err);return []}};
-      const writeTaskNotifications=n=>localStorage.setItem(TASK_NOTIFICATION_KEY,JSON.stringify(Array.isArray(n)?n:n));
-      const readTodos=()=>{try{let items=JSON.parse(localStorage.getItem(TODO_KEY)||'[]');return Array.isArray(items)?items:[]}catch(err){console.error('Could not read to-do list:',err);return []}};
-      const writeTodos=items=>localStorage.setItem(TODO_KEY,JSON.stringify(Array.isArray(items)?items:[]));
-      const readQuiz=()=>JSON.parse(localStorage.getItem(QUIZ_KEY)||'[]');
-      const writeQuiz=q=>localStorage.setItem(QUIZ_KEY,JSON.stringify(q));
+      const readTasks=()=>{try{let items=JSON.parse(storageGet(TASK_KEY)||'[]');return Array.isArray(items)?items:[]}catch(err){console.error('Could not read tasks:',err);return []}};
+      const writeTasks=t=>storageSet(TASK_KEY,JSON.stringify(Array.isArray(t)?t:[]));
+      const readTaskNotifications=()=>{try{let n=JSON.parse(storageGet(TASK_NOTIFICATION_KEY)||'[]');return Array.isArray(n)?n:[]}catch(err){console.error('Could not read task notifications:',err);return []}};
+      const writeTaskNotifications=n=>storageSet(TASK_NOTIFICATION_KEY,JSON.stringify(Array.isArray(n)?n:n));
+      const readTodos=()=>{try{let items=JSON.parse(storageGet(TODO_KEY)||'[]');return Array.isArray(items)?items:[]}catch(err){console.error('Could not read to-do list:',err);return []}};
+      const writeTodos=items=>storageSet(TODO_KEY,JSON.stringify(Array.isArray(items)?items:[]));
+      const readQuiz=()=>{try{let items=JSON.parse(storageGet(QUIZ_KEY)||'[]');return Array.isArray(items)?items:[]}catch(err){console.error('Could not read quiz submissions:',err);return []}};
+      const writeQuiz=q=>storageSet(QUIZ_KEY,JSON.stringify(Array.isArray(q)?q:[]));
       const userName=id=>readUsers().find(u=>u.id===id)?.name||'Unassigned';
       function descendants(id){const users=readUsers(),out=[];let frontier=[id];while(frontier.length){let next=users.filter(u=>frontier.includes(u.managerId));out.push(...next);frontier=next.map(u=>u.id)}return out.map(u=>u.id)}
       function visibleUserIds(){if(!currentUser)return[];let ids=currentUser.role==='Command'?readUsers().map(u=>u.id):descendants(currentUser.id);return [...new Set([currentUser.id,...ids])]}
@@ -2718,26 +2718,18 @@
         if(!u||!u.id||!u.email)throw new Error('This account is incomplete. Please contact your CRM administrator.');
         u.role=LEVELS[u.role]?u.role:'Territory';
         currentUser=u;
-        try{
-          document.getElementById('signedInAs').textContent=(u.name||u.email)+' · '+LEVELS[u.role];
-          const fieldRepresentative=document.getElementById('fieldRepresentative');
-          if(fieldRepresentative)fieldRepresentative.textContent=u.name||u.email;
-          applyRoleAccess();
-          renderSalesAll();
-          renderFieldMonitor();
-          renderTaskNotifications();
-          renderTodoPanel();
-          renderProfilePanel();
-          const firstPage=(u.role==='Territory'||u.role==='Customer')?'overview':'sales';
-          const first=document.querySelector('.nav button[data-page="'+firstPage+'"]');
-          if(first)first.click();
-          document.getElementById('authScreen').style.display='none';
-          document.getElementById('crmLayout').style.display='grid';
-        }catch(err){
-          currentUser=null;
-          console.error('CRM sign-in initialisation failed:',err);
-          throw new Error('Your details were accepted, but the CRM could not finish loading. Refresh the page and try again.');
-        }
+        const signedInAs=document.getElementById('signedInAs');
+        if(signedInAs)signedInAs.textContent=(u.name||u.email)+' · '+LEVELS[u.role];
+        const fieldRepresentative=document.getElementById('fieldRepresentative');
+        if(fieldRepresentative)fieldRepresentative.textContent=u.name||u.email;
+        [applyRoleAccess,renderSalesAll,renderFieldMonitor,renderTaskNotifications,renderTodoPanel,renderProfilePanel].forEach(fn=>{
+          try{fn()}catch(err){console.error('CRM panel initialisation warning:',err)}
+        });
+        const firstPage=(u.role==='Territory'||u.role==='Customer')?'overview':'sales';
+        const first=document.querySelector('.nav button[data-page="'+firstPage+'"]');
+        if(first){try{first.click()}catch(err){console.error('Could not open the first CRM page:',err)}}
+        document.getElementById('authScreen').style.display='none';
+        document.getElementById('crmLayout').style.display='grid';
       }
       function renderProfilePanel(){
         if(!currentUser)return;
@@ -2762,14 +2754,18 @@
         };
       }
       function applyRoleAccess(){
-        document.getElementById('addMemberBtn').style.display=canManage()?'':'none';
-        document.getElementById('salesScopeNote').textContent=currentUser.role==='Command'?'CEO view: organisation-wide visibility across all sales levels and activities.':'Showing your reporting scope and the members reporting within your team.';
+        const addMemberBtn=document.getElementById('addMemberBtn');
+        if(addMemberBtn)addMemberBtn.style.display=canManage()?'':'none';
+        const salesScopeNote=document.getElementById('salesScopeNote');
+        if(salesScopeNote)salesScopeNote.textContent=currentUser.role==='Command'?'CEO view: organisation-wide visibility across all sales levels and activities.':'Showing your reporting scope and the members reporting within your team.';
         const rep=currentUser.role==='Territory';
         const customer=currentUser.role==='Customer';
         document.querySelectorAll('.nav button[data-page]').forEach(b=>{b.style.display=customer?(CUSTOMER_PAGES.includes(b.dataset.page)?'':'none'):rep?(SALES_REP_PAGES.includes(b.dataset.page)?'':'none'):''});
-        document.querySelector('.nav-group').style.display=(rep||customer)?'none':'';
+        const navGroup=document.querySelector('.nav-group');
+        if(navGroup)navGroup.style.display=(rep||customer)?'none':'';
         document.querySelectorAll('.section').forEach(section=>{const allowed=customer?CUSTOMER_PAGES.includes(section.id):rep?SALES_REP_PAGES.includes(section.id):true;if(!allowed){section.classList.remove('active');section.style.display='none'}else{section.style.display=''}});
-        document.getElementById('taskAssignee').disabled=false;
+        const taskAssignee=document.getElementById('taskAssignee');
+        if(taskAssignee)taskAssignee.disabled=false;
       }
       function renderSalesAll(){renderSalesTeam();renderSalesActivity();renderSalesField();renderTasks();renderQuiz();}
       let moveLeadsFromId=null;
